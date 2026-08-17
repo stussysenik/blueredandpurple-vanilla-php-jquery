@@ -4,11 +4,19 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "/index.php?route=api&page=$1"
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/design",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/",
+      "dest": "/store.html"
     },
     {
       "src": "/(.*)",
-      "dest": "/index.html"
+      "dest": "/store.html"
     }
   ]
 }
