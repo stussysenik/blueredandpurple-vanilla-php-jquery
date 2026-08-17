@@ -1,0 +1,9 @@
+#controls h3 { font-size: var(--t2); font-weight: var(--w2); margin: var(--s4) 0 var(--s2); text-transform: uppercase; letter-spacing: 0.05em; }
+.palette { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.palette button { padding: var(--s1) var(--s2); border: 1px solid var(--line); background: var(--bg); border-radius: var(--r2); cursor: pointer; font-size: var(--t2); }
+.palette button:hover { border-color: var(--c1); color: var(--c1); }
+#prop-list { display: flex; flex-direction: column; gap: var(--s1); }
+#prop-list label { display: flex; justify-content: space-between; align-items: center; font-size: var(--t2); }
+#prop-list input { padding: var(--s1); border: 1px solid var(--line); border-radius: var(--r2); font-size: var(--t2); }
+#json-view { width: 100%; font-family: monospace; font-size: var(--t1); border: 1px solid var(--line); padding: var(--s1); }
+#btn-apply, #btn-undo, #btn-redo { padding: var(--s1) var(--s2); border: 1px solid var(--line); background: var(--bg); border-radius: var(--r2); cursor: pointer; margin-top: var(--s1); }

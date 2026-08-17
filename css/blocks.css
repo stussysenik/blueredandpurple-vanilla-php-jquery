@@ -1,0 +1,8 @@
+[data-kind="page"] { min-height: 100vh; }
+[data-kind="section"] { padding: var(--s5); }
+[data-kind="text"] { margin: 0; }
+[data-kind="button"] { display: inline-block; padding: var(--s2) var(--s4); border: 0; border-radius: var(--r2); cursor: pointer; font-weight: var(--w2); }
+[data-kind="image"] { max-width: 100%; display: block; }
+[data-kind="list"] { list-style: none; }
+[data-kind="grid"] { display: grid; gap: var(--s3); }
+[data-kind="form"] { display: flex; flex-direction: column; gap: var(--s2); }

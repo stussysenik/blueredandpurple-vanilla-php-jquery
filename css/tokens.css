@@ -1,0 +1,38 @@
+:root {
+  --u: 8px;
+  --s1: calc(var(--u));
+  --s2: calc(var(--u) * 2);
+  --s3: calc(var(--u) * 4);
+  --s4: calc(var(--u) * 6);
+  --s5: calc(var(--u) * 8);
+  --s6: calc(var(--u) * 12);
+
+  --t1: 12px;
+  --t2: 14px;
+  --t3: 16px;
+  --t4: 20px;
+  --t5: 24px;
+  --t6: 32px;
+  --t7: 48px;
+
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #666666;
+  --line: #e5e5e5;
+  --c1: #2563eb;
+  --c2: #dc2626;
+  --c3: #16a34a;
+  --c4: #d97706;
+
+  --w1: 400;
+  --w2: 600;
+  --w3: 700;
+
+  --r1: 0;
+  --r2: 4px;
+  --r3: 8px;
+  --r4: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: var(--t3); color: var(--fg); background: var(--bg); line-height: 1.5; }
