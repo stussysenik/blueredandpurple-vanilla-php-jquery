@@ -9,66 +9,51 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 
-  <!-- Tachyons CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/tachyons@4.12.0/css/tachyons.min.css">
-
-  <!-- UnoCSS (Play CDN) -->
-  <script src="https://unpkg.com/@unocss/runtime@0.58.0/uno.global.js"></script>
-
-  <!-- UnoCSS Config -->
-  <script>
-    window.__unocss = {
-      theme: {
-        colors: {
-          'br-blue': '#3b82f6',
-          'br-red': '#ef4444',
-          'br-purple': '#8b5cf6',
-          'br-green': '#10b981',
-          'br-dark': '#090a0f',
-          'br-surface': '#11131a',
-          'br-surface2': '#181b24',
-          'br-border': '#232838',
-          'br-muted': '#64748b',
-        }
-      }
-    };
-  </script>
-
-  <!-- Custom Store Styles -->
+  <!-- Custom Store Styles (includes tokens) -->
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/store.css">
 </head>
 <body class="bg-br-dark">
 
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 ph4 pv3" style="background: rgba(9,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--br-border);">
+  <nav class="fixed top-0 left-0 right-0 z-50 ph4 pv3">
     <div class="mw9 center flex items-center justify-between">
-      <a href="#top" class="flex items-center gap2 white no-underline">
-        <span class="gradient-bg dib br-100" style="width:32px;height:32px;line-height:32px;text-align:center;font-weight:800;color:#fff;">⚡</span>
-        <span class="f4 fw7 white">BlueWorldAndRed</span>
+      <a href="#top" class="flex items-center gap2 br-ink no-underline">
+        <span class="gradient-bg dib" style="width:28px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span class="icon icon-sm" style="color:var(--paper)" data-svg="brand"></span></span>
+        <span class="f4 fw6 br-ink">BlueWorldAndRed</span>
       </a>
       <div class="flex items-center gap4 dn db-l">
-        <a href="#capabilities" class="br-muted hover-white f6 no-underline transition-colors">Capabilities</a>
-        <a href="#generator" class="br-muted hover-white f6 no-underline transition-colors">Generator</a>
-        <a href="#templates" class="br-muted hover-white f6 no-underline transition-colors">Templates</a>
-        <a href="#process" class="br-muted hover-white f6 no-underline transition-colors">Process</a>
-        <a href="#pricing" class="br-muted hover-white f6 no-underline transition-colors">Pricing</a>
+        <a href="#capabilities" class="br-muted hover-br-ink f6 no-underline transition-colors">Capabilities</a>
+        <a href="#generator" class="br-muted hover-br-ink f6 no-underline transition-colors">Generator</a>
+        <a href="#templates" class="br-muted hover-br-ink f6 no-underline transition-colors">Templates</a>
+        <a href="#process" class="br-muted hover-br-ink f6 no-underline transition-colors">Process</a>
+        <a href="#pricing" class="br-muted hover-br-ink f6 no-underline transition-colors">Pricing</a>
       </div>
-      <a href="#generator" class="gradient-bg white fw6 f6 ph3 pv2 br3 no-underline" style="font-size:13px;">Start Generating →</a>
+      <a href="#generator" class="cta-button f6 no-underline">Start Generating <span class="icon icon-xs" data-svg="right"></span></a>
     </div>
   </nav>
+
+  <!-- Construction Grid -->
+  <div class="grid-rig" aria-hidden="true">
+    <span class="grid-rig__v grid-rig__v--1"></span>
+    <span class="grid-rig__v grid-rig__v--2"></span>
+    <span class="grid-rig__v grid-rig__v--3"></span>
+    <span class="grid-rig__h grid-rig__h--1"></span>
+    <span class="grid-rig__h grid-rig__h--2"></span>
+  </div>
 
   <!-- Hero Section -->
   <section id="top" class="pt6 pb5 relative noise-overlay" style="min-height:100vh; display:flex; align-items:center;">
     <div class="mw8 center ph4 relative" style="z-index:1;">
       <div class="fade-in-up">
-        <div class="inline-flex items-center gap2 ph3 pv1 br-full f7 fw6 mb4" style="background:rgba(59,130,246,0.12); color:var(--br-blue); border:1px solid rgba(59,130,246,0.2);">
-          <span class="pulse-dot" style="width:6px;height:6px;background:var(--br-green);border-radius:50%;display:inline-block;"></span>
+        <div class="inline-flex items-center gap2 ph3 pv1 br-full f7 fw6 mb4" style="background:var(--accent-faint); color:var(--accent); border:1px solid var(--accent-subtle);">
+          <span class="pulse-dot" style="width:5px;height:5px;background:var(--accent);border-radius:50%;display:inline-block;"></span>
           Frontend JIT Agency — Now Accepting B2B Clients
         </div>
 
-        <h1 class="f-headline fw9 white lh-title mb3" style="letter-spacing:-0.03em;">
+        <h1 class="f-headline fw7 br-ink lh-title mb3" style="letter-spacing:-0.03em; font-weight: 300;">
           We build your frontend<br>
           <span class="gradient-text">on demand.</span>
         </h1>
@@ -79,10 +64,10 @@
         </p>
 
         <div class="flex flex-wrap gap3 items-center mb5">
-          <a href="#generator" class="gradient-bg white fw7 f4 ph4 pv3 br3 no-underline glow-blue" style="font-size:15px;">
-            ⚡ Generate Your Frontend
+          <a href="#generator" class="cta-button f4 no-underline">
+            <span class="icon icon-sm" data-svg="spark"></span> Generate Your Frontend
           </a>
-          <a href="#process" class="br-muted hover-white f4 ph4 pv3 br3 no-underline" style="border:1px solid var(--br-border);font-size:15px;">
+          <a href="#process" class="btn-secondary f4 no-underline">
             See How It Works
           </a>
         </div>
@@ -104,55 +89,52 @@
         </div>
       </div>
     </div>
-
-    <!-- Decorative grid -->
-    <div class="absolute inset-0" style="background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px); background-size:64px 64px; pointer-events:none;"></div>
   </section>
 
   <!-- Capabilities Section -->
   <section id="capabilities" class="pv6" style="background:var(--br-surface);">
     <div class="mw9 center ph4">
       <div class="tc mb5">
-        <span class="blue fw6 f7">CAPABILITIES</span>
-        <h2 class="f2 fw8 white lh-title mt2 mb3">A visual frontend bridge for modern teams</h2>
+        <span class="section-label" style="color:var(--accent)">CAPABILITIES</span>
+        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">A visual frontend bridge for modern teams</h2>
         <p class="br-muted f4 mw6 center lh-copy">From startup MVPs to enterprise design systems — we deliver pixel-perfect, production-ready frontend at the speed of thought.</p>
       </div>
 
-      <div class="grid gap4 mt5 stagger-children" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+      <div class="grid gap4 mt5 stagger-children" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
         <!-- Card 1 -->
-        <div class="card-lift br3 p4" style="background:var(--br-surface-2); border:1px solid var(--br-border);">
-          <div class="f3 mb3 gradient-text" style="font-size:28px;">🎨</div>
-          <h3 class="f4 fw7 white mb2">Visual Iteration Engine</h3>
+        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
+          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="brush"></span></div>
+          <h3 class="f4 fw6 br-ink mb2">Visual Iteration Engine</h3>
           <p class="br-muted f6 lh-copy">Prompt your vision, receive multiple high-fidelity visual directions. Iterate until pixel-perfect. No design tools needed.</p>
         </div>
         <!-- Card 2 -->
-        <div class="card-lift br3 p4" style="background:var(--br-surface-2); border:1px solid var(--br-border);">
-          <div class="f3 mb3 gradient-text" style="font-size:28px;">⚡</div>
-          <h3 class="f4 fw7 white mb2">Production-Grade Output</h3>
-          <p class="br-muted f6 lh-copy">Clean HTML5, semantic CSS with UnoCSS/Tachyons, vanilla JS. Zero bloat. Lighthouse 100. Accessible by default.</p>
+        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
+          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="code"></span></div>
+          <h3 class="f4 fw6 br-ink mb2">Production-Grade Output</h3>
+          <p class="br-muted f6 lh-copy">Clean HTML5, semantic CSS, vanilla JS. Zero bloat. Lighthouse 100. Accessible by default.</p>
         </div>
         <!-- Card 3 -->
-        <div class="card-lift br3 p4" style="background:var(--br-surface-2); border:1px solid var(--br-border);">
-          <div class="f3 mb3 gradient-text" style="font-size:28px;">🚀</div>
-          <h3 class="f4 fw7 white mb2">Edge Deployment in Hours</h3>
+        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
+          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="zap"></span></div>
+          <h3 class="f4 fw6 br-ink mb2">Edge Deployment in Hours</h3>
           <p class="br-muted f6 lh-copy">From prompt to live URL in under 24 hours. Vercel edge network. SSL. Global CDN. Your frontend, worldwide, instantly.</p>
         </div>
         <!-- Card 4 -->
-        <div class="card-lift br3 p4" style="background:var(--br-surface-2); border:1px solid var(--br-border);">
-          <div class="f3 mb3 gradient-text" style="font-size:28px;">🏢</div>
-          <h3 class="f4 fw7 white mb2">B2B & Enterprise Ready</h3>
+        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
+          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="users"></span></div>
+          <h3 class="f4 fw6 br-ink mb2">B2B & Enterprise Ready</h3>
           <p class="br-muted f6 lh-copy">White-label capable. SOW contracts. NDAs. Dedicated pipelines for agencies, consultancies, and in-house teams.</p>
         </div>
         <!-- Card 5 -->
-        <div class="card-lift br3 p4" style="background:var(--br-surface-2); border:1px solid var(--br-border);">
-          <div class="f3 mb3 gradient-text" style="font-size:28px;">🧩</div>
-          <h3 class="f4 fw7 white mb2">Design System Integration</h3>
+        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
+          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="layers"></span></div>
+          <h3 class="f4 fw6 br-ink mb2">Design System Integration</h3>
           <p class="br-muted f6 lh-copy">We train on your existing templates, brand guidelines, and component libraries. Consistent output that feels like yours.</p>
         </div>
         <!-- Card 6 -->
-        <div class="card-lift br3 p4" style="background:var(--br-surface-2); border:1px solid var(--br-border);">
-          <div class="f3 mb3 gradient-text" style="font-size:28px;">🔄</div>
-          <h3 class="f4 fw7 white mb2">Continuous Iteration</h3>
+        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
+          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="reset"></span></div>
+          <h3 class="f4 fw6 br-ink mb2">Continuous Iteration</h3>
           <p class="br-muted f6 lh-copy">Not happy? Regenerate. Change direction entirely. Our JIT model means zero sunk cost on any single iteration.</p>
         </div>
       </div>
@@ -163,8 +145,8 @@
   <section id="generator" class="pv6 relative">
     <div class="mw9 center ph4">
       <div class="tc mb5">
-        <span class="purple fw6 f7">THE GENERATOR</span>
-        <h2 class="f2 fw8 white lh-title mt2 mb3">Describe what you need.<br><span class="gradient-text">Watch it materialize.</span></h2>
+        <span class="section-label" style="color:var(--accent)">THE GENERATOR</span>
+        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">Describe what you need.<br><span class="gradient-text">Watch it materialize.</span></h2>
         <p class="br-muted f4 mw6 center lh-copy">Our AI has been trained on hundreds of high-converting B2B templates. Tell it what to build — it generates multiple visual directions instantly.</p>
       </div>
 
@@ -215,8 +197,8 @@
   <section id="templates" class="pv6" style="background:var(--br-surface);">
     <div class="mw9 center ph4">
       <div class="tc mb5">
-        <span class="green fw6 f7">TEMPLATE LIBRARY</span>
-        <h2 class="f2 fw8 white lh-title mt2 mb3">Pre-built B2B architectures</h2>
+        <span class="section-label" style="color:var(--accent)">TEMPLATE LIBRARY</span>
+        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">Pre-built B2B architectures</h2>
         <p class="br-muted f4 mw6 center lh-copy">Production-ready templates trained into our AI. Generate variations or use as-is.</p>
       </div>
 
@@ -230,44 +212,44 @@
   <section id="process" class="pv6">
     <div class="mw8 center ph4">
       <div class="tc mb5">
-        <span class="red fw6 f7">PROCESS</span>
-        <h2 class="f2 fw8 white lh-title mt2 mb3">From brief to live in 24 hours</h2>
+        <span class="section-label" style="color:var(--accent)">PROCESS</span>
+        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">From brief to live in 24 hours</h2>
         <p class="br-muted f4 mw6 center lh-copy">Our JIT pipeline is deterministic. No ambiguity. No scope creep. Just shipping.</p>
       </div>
 
       <div class="flex flex-column gap4 mt5" style="position:relative;">
         <!-- Vertical line -->
-        <div class="absolute" style="left:24px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--br-blue),var(--br-purple),var(--br-red));"></div>
+        <div class="absolute" style="left:19px;top:0;bottom:0;width:1px;background:var(--br-line);"></div>
 
         <!-- Step 1 -->
         <div class="flex gap4 items-start" style="position:relative;">
-          <div class="gradient-bg br-0 white fw7 f5 flex items-center justify-center shrink-0" style="width:50px;height:50px;border-radius:50%;z-index:1;">1</div>
+          <div class="br-ink fw6 f5 flex items-center justify-center shrink-0" style="width:40px;height:40px;border-radius:50%;z-index:1;border:1px solid var(--br-line);background:var(--br-paper);font-family:var(--font-mono);">1</div>
           <div class="pl2">
-            <h3 class="f4 fw7 white mb1">You describe it</h3>
+            <h3 class="f4 fw6 br-ink mb1">You describe it</h3>
             <p class="br-muted f6 lh-copy">Prompt your vision in plain language. Industry, audience, tone, key sections. The more specific, the better the output.</p>
           </div>
         </div>
         <!-- Step 2 -->
         <div class="flex gap4 items-start" style="position:relative;">
-          <div class="gradient-bg br-0 white fw7 f5 flex items-center justify-center shrink-0" style="width:50px;height:50px;border-radius:50%;z-index:1;">2</div>
+          <div class="br-ink fw6 f5 flex items-center justify-center shrink-0" style="width:40px;height:40px;border-radius:50%;z-index:1;border:1px solid var(--br-line);background:var(--br-paper);font-family:var(--font-mono);">2</div>
           <div class="pl2">
-            <h3 class="f4 fw7 white mb1">AI generates iterations</h3>
+            <h3 class="f4 fw6 br-ink mb1">AI generates iterations</h3>
             <p class="br-muted f6 lh-copy">Our engine produces multiple complete visual directions. Each is a fully-formed, responsive HTML document with inline CSS.</p>
           </div>
         </div>
         <!-- Step 3 -->
         <div class="flex gap4 items-start" style="position:relative;">
-          <div class="gradient-bg br-0 white fw7 f5 flex items-center justify-center shrink-0" style="width:50px;height:50px;border-radius:50%;z-index:1;">3</div>
+          <div class="br-ink fw6 f5 flex items-center justify-center shrink-0" style="width:40px;height:40px;border-radius:50%;z-index:1;border:1px solid var(--br-line);background:var(--br-paper);font-family:var(--font-mono);">3</div>
           <div class="pl2">
-            <h3 class="f4 fw7 white mb1">You choose & refine</h3>
+            <h3 class="f4 fw6 br-ink mb1">You choose & refine</h3>
             <p class="br-muted f6 lh-copy">Pick your favorite direction. Request tweaks — colors, layout, copy. Iterate until it's exactly right. Unlimited rounds included.</p>
           </div>
         </div>
         <!-- Step 4 -->
         <div class="flex gap4 items-start" style="position:relative;">
-          <div class="gradient-bg br-0 white fw7 f5 flex items-center justify-center shrink-0" style="width:50px;height:50px;border-radius:50%;z-index:1;">4</div>
+          <div class="br-ink fw6 f5 flex items-center justify-center shrink-0" style="width:40px;height:40px;border-radius:50%;z-index:1;border:1px solid var(--br-line);background:var(--br-paper);font-family:var(--font-mono);">4</div>
           <div class="pl2">
-            <h3 class="f4 fw7 white mb1">Deploy & handoff</h3>
+            <h3 class="f4 fw6 br-ink mb1">Deploy & handoff</h3>
             <p class="br-muted f6 lh-copy">One click to Vercel edge. Live URL in seconds. Clean source code for your team. Design tokens documented. You own everything.</p>
           </div>
         </div>
@@ -279,64 +261,64 @@
   <section id="pricing" class="pv6" style="background:var(--br-surface);">
     <div class="mw9 center ph4">
       <div class="tc mb5">
-        <span class="amber fw6 f7" style="color:var(--br-amber);">PRICING</span>
-        <h2 class="f2 fw8 white lh-title mt2 mb3">Simple, transparent, B2B-ready</h2>
+        <span class="section-label" style="color:var(--accent)">PRICING</span>
+        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">Simple, transparent, B2B-ready</h2>
         <p class="br-muted f4 mw6 center lh-copy">No subscriptions. Pay per project or engage our retainer for continuous delivery.</p>
       </div>
 
       <div class="grid gap4 mw8 center" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
         <!-- Single Project -->
-        <div class="card-lift br3 p4" style="background:var(--br-surface-2); border:1px solid var(--br-border);">
-          <h3 class="f5 fw7 white mb1">Single Project</h3>
+        <div class="card-lift br3 p4" style="background:var(--br-paper); border:1px solid var(--br-line);">
+          <h3 class="f5 fw6 br-ink mb1">Single Project</h3>
           <p class="br-muted f7 mb3">One landing page or frontend</p>
           <div class="mb4">
-            <span class="f2 fw8 white">$1,500</span>
+            <span class="f2 fw4 br-ink">$1,500</span>
             <span class="br-muted f6">/project</span>
           </div>
           <ul class="list pl0 mb4">
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ 4 visual iterations</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ Unlimited refinement rounds</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ Production HTML/CSS/JS</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ Vercel edge deployment</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ 4 visual iterations</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Unlimited refinement rounds</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Production HTML/CSS/JS</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Vercel edge deployment</li>
             <li class="br-muted f7 pv2">✓ 24h delivery</li>
           </ul>
-          <a href="#generator" class="db tc br3 pv3 f6 fw6 white no-underline" style="background:var(--br-surface);border:1px solid var(--br-border);">Get Started →</a>
+          <a href="#generator" class="db tc br3 pv3 f6 fw6 br-ink no-underline" style="background:transparent;border:1px solid var(--br-line);">Get Started <span class="icon icon-xs" data-svg="right"></span></a>
         </div>
 
         <!-- Retainer (Highlighted) -->
-        <div class="card-lift br3 p4 relative" style="background:var(--br-surface-2); border:2px solid var(--br-blue);">
-          <div class="absolute top-0 right-0 ph3 pv1 br-bl3 br-br3 f7 fw6 white" style="background:var(--br-blue);font-size:11px;">POPULAR</div>
-          <h3 class="f5 fw7 white mb1">Monthly Retainer</h3>
+        <div class="card-lift br3 p4 relative" style="background:var(--br-paper); border:1px solid var(--accent);">
+          <div class="absolute top-0 right-0 ph3 pv1 br-bl3 br-br3 f7 fw6" style="background:var(--accent);color:var(--paper);font-size:11px;">POPULAR</div>
+          <h3 class="f5 fw6 br-ink mb1">Monthly Retainer</h3>
           <p class="br-muted f7 mb3">Continuous frontend delivery</p>
           <div class="mb4">
-            <span class="f2 fw8 white">$5,000</span>
+            <span class="f2 fw4 br-ink">$5,000</span>
             <span class="br-muted f6">/month</span>
           </div>
           <ul class="list pl0 mb4">
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ 8 projects per month</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ Priority queue & same-day delivery</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ Custom template training</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ Dedicated pipeline</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ 8 projects per month</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Priority queue & same-day delivery</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Custom template training</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Dedicated pipeline</li>
             <li class="br-muted f7 pv2">✓ White-label capable</li>
           </ul>
-          <a href="#generator" class="db tc br3 pv3 f6 fw7 white no-underline gradient-bg glow-blue">Start Retainer →</a>
+          <a href="#generator" class="db tc br3 pv3 f6 fw6 no-underline cta-button">Start Retainer <span class="icon icon-xs" data-svg="right"></span></a>
         </div>
 
         <!-- Enterprise -->
-        <div class="card-lift br3 p4" style="background:var(--br-surface-2); border:1px solid var(--br-border);">
-          <h3 class="f5 fw7 white mb1">Enterprise</h3>
+        <div class="card-lift br3 p4" style="background:var(--br-paper); border:1px solid var(--br-line);">
+          <h3 class="f5 fw6 br-ink mb1">Enterprise</h3>
           <p class="br-muted f7 mb3">Custom SOW & team integration</p>
           <div class="mb4">
-            <span class="f2 fw8 white">Custom</span>
+            <span class="f2 fw4 br-ink">Custom</span>
           </div>
           <ul class="list pl0 mb4">
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ Unlimited projects</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ Custom design system training</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ NDA & SOW contracts</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-border);">✓ Slack/Teams integration</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Unlimited projects</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Custom design system training</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ NDA & SOW contracts</li>
+            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Slack/Teams integration</li>
             <li class="br-muted f7 pv2">✓ Dedicated account lead</li>
           </ul>
-          <a href="mailto:hello@blueredandpurple.world" class="db tc br3 pv3 f6 fw6 white no-underline" style="background:var(--br-surface);border:1px solid var(--br-border);">Contact Sales →</a>
+          <a href="mailto:hello@blueredandpurple.world" class="db tc br3 pv3 f6 fw6 br-ink no-underline" style="background:transparent;border:1px solid var(--br-line);">Contact Sales <span class="icon icon-xs" data-svg="right"></span></a>
         </div>
       </div>
     </div>
@@ -345,23 +327,23 @@
   <!-- CTA Section -->
   <section class="pv6 tc">
     <div class="mw7 center ph4">
-      <h2 class="f1 fw9 white lh-title mb3" style="letter-spacing:-0.02em;">Ready to ship?</h2>
+      <h2 class="f1 fw3 br-ink lh-title mb3" style="letter-spacing:-0.02em;font-weight:300">Ready to ship?</h2>
       <p class="br-muted f4 lh-copy mb4">Stop briefing agencies. Stop waiting weeks. Describe what you need and get a production frontend by tomorrow.</p>
-      <a href="#generator" class="gradient-bg white fw7 f3 ph5 pv4 br3 no-parallel glow-blue dib" style="font-size:18px;text-decoration:none;">
-        ⚡ Start Generating Now
+      <a href="#generator" class="cta-button f3 no-underline dib">
+        <span class="icon icon-sm" data-svg="spark"></span> Start Generating Now
       </a>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="pv4" style="border-top:1px solid var(--br-border);">
+  <footer class="pv4">
     <div class="mw9 center ph4 flex flex-wrap justify-between items-center gap3">
       <div class="flex items-center gap2">
-        <span class="gradient-text fw8 f5">⚡ BlueWorldAndRed</span>
+        <span class="br-ink fw6 f5">BlueWorldAndRed</span>
         <span class="br-muted f7">— Frontend JIT Agency</span>
       </div>
       <div class="flex gap4">
-        <a href="mailto:hello@blueredandpurple.world" class="br-muted hover-white f7 no-underline">hello@blueredandpurple.world</a>
+        <a href="mailto:hello@blueredandpurple.world" class="br-muted hover-br-ink f7 no-underline">hello@blueredandpurple.world</a>
         <span class="br-muted f7">© 2026</span>
       </div>
     </div>
@@ -384,9 +366,19 @@
 
   <!-- Scripts -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="src/icons.js"></script>
   <script src="src/store.js"></script>
   <script>
-    $(document).ready(function() { StoreApp.init(); });
+    $(document).ready(function() {
+      // Render SVG icons
+      $("[data-svg]").each(function () {
+        const name = $(this).data("svg");
+        if (typeof svg === "function" && svg(name)) {
+          $(this).html(svg(name));
+        }
+      });
+      StoreApp.init();
+    });
   </script>
 </body>
 </html>

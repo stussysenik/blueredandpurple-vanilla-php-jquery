@@ -35,7 +35,10 @@ const App = {
     App.bindNavigation();
     App.bindKeyboardShortcuts();
 
-    // 5. Route check via URL query param
+    // 5. Render SVG icons
+    App.renderIcons();
+
+    // 6. Route check via URL query param
     const urlParams = new URLSearchParams(window.location.search);
     const viewParam = urlParams.get("view");
     if (viewParam && $(`#view-${viewParam}`).length) {
@@ -201,15 +204,26 @@ const App = {
 
     // Theme Switcher
     $("#btn-toggle-theme").on("click", function () {
-      const isLight = document.body.dataset.theme === "light";
-      if (isLight) {
-        delete document.body.dataset.theme;
-        App.toast("Switched to Obsidian Dark Theme", "info");
+      const isDark = document.documentElement.dataset.theme === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("brp-theme", "light");
+        App.toast("Light mode", "info");
       } else {
-        document.body.dataset.theme = "light";
-        App.toast("Switched to Crisp Light Theme", "info");
+        document.documentElement.dataset.theme = "dark";
+        localStorage.setItem("brp-theme", "dark");
+        App.toast("Dark mode", "info");
       }
     });
+
+    // Restore saved theme
+    const savedTheme = localStorage.getItem("brp-theme");
+    if (savedTheme) {
+      document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "";
+      if (savedTheme !== "dark") document.documentElement.removeAttribute("data-theme");
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.dataset.theme = "dark";
+    }
   },
 
   bindKeyboardShortcuts() {
@@ -232,6 +246,15 @@ const App = {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "e") {
         e.preventDefault();
         App.switchView("inspector");
+      }
+    });
+  },
+
+  renderIcons() {
+    $("[data-svg]").each(function () {
+      const name = $(this).data("svg");
+      if (typeof svg === "function" && svg(name)) {
+        $(this).html(svg(name));
       }
     });
   },

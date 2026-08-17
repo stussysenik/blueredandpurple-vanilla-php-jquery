@@ -60,15 +60,15 @@ function _applyTokens(el, node) {
     }
   }
 
-  // Color tokens
+  // Color tokens — essentialist palette (no blue/red/purple)
   if (props.color) {
     const colorMap = {
-      primary: "var(--c-blue)",
+      primary: "var(--accent)",
       secondary: "var(--fg-secondary)",
-      muted: "var(--muted)",
-      accent: "var(--c-purple)",
-      danger: "var(--c-red)",
-      inverse: "#ffffff"
+      muted: "var(--fg-muted)",
+      accent: "var(--accent)",
+      danger: "var(--warning)",
+      inverse: "var(--paper)"
     };
     style.color = colorMap[props.color] || props.color;
   }

@@ -6,41 +6,50 @@
   <title>BlueWorldAndRed — Digital Design OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/blocks.css">
   <link rel="stylesheet" href="css/chrome.css">
 </head>
 <body>
   <div id="app">
+    <!-- Construction Grid (decorative) -->
+    <div class="grid-rig" aria-hidden="true">
+      <span class="grid-rig__v grid-rig__v--1"></span>
+      <span class="grid-rig__v grid-rig__v--2"></span>
+      <span class="grid-rig__v grid-rig__v--3"></span>
+      <span class="grid-rig__h grid-rig__h--1"></span>
+      <span class="grid-rig__h grid-rig__h--2"></span>
+    </div>
+
     <!-- Top Header Bar -->
     <header id="topbar">
       <div class="brand-section">
-        <div class="brand-badge">
-          <div class="brand-logo-icon">⚡</div>
+        <a class="brand-badge" href="#" aria-label="BlueWorldAndRed Home">
+          <div class="brand-logo-icon"><span class="icon icon-sm" data-svg="brand"></span></div>
           <span>BlueWorldAndRed</span>
-        </div>
-        <span class="brand-tag">DESIGN OS v1.0</span>
+        </a>
+        <span class="brand-tag">DESIGN OS</span>
       </div>
 
       <!-- Navigation Tree Tabs -->
       <nav class="nav-tabs" aria-label="Main Navigation">
-        <button class="nav-tab active" data-view="studio">🎨 Visual Studio</button>
-        <button class="nav-tab" data-view="pipeline">⚡ Agentic Pipeline</button>
-        <button class="nav-tab" data-view="components">🧩 Components</button>
-        <button class="nav-tab" data-view="templates">📂 Templates</button>
-        <button class="nav-tab" data-view="tokens">🎛️ Tokens</button>
-        <button class="nav-tab" data-view="handoff">👁️ Client Handoff</button>
-        <button class="nav-tab" data-view="inspector">💻 Code & IR</button>
+        <button class="nav-tab active" data-view="studio"><span class="icon icon-sm" data-svg="studio"></span> Studio</button>
+        <button class="nav-tab" data-view="pipeline"><span class="icon icon-sm" data-svg="pipeline"></span> Pipeline</button>
+        <button class="nav-tab" data-view="components"><span class="icon icon-sm" data-svg="components"></span> Components</button>
+        <button class="nav-tab" data-view="templates"><span class="icon icon-sm" data-svg="templates"></span> Templates</button>
+        <button class="nav-tab" data-view="tokens"><span class="icon icon-sm" data-svg="tokens"></span> Tokens</button>
+        <button class="nav-tab" data-view="handoff"><span class="icon icon-sm" data-svg="handoff"></span> Handoff</button>
+        <button class="nav-tab" data-view="inspector"><span class="icon icon-sm" data-svg="inspector"></span> Inspector</button>
       </nav>
 
       <!-- Header Actions -->
       <div class="header-actions">
-        <button class="icon-btn" id="btn-undo" title="Undo (Cmd+Z)" disabled>↶</button>
-        <button class="icon-btn" id="btn-redo" title="Redo (Cmd+Shift+Z)" disabled>↷</button>
-        <button class="icon-btn" id="btn-toggle-theme" title="Toggle Light/Dark Theme">◐</button>
-        <button class="btn-secondary-sm" id="btn-reset-doc">↺ Reset</button>
-        <button class="btn-primary-sm" onclick="App.switchView('pipeline'); App.switchPhaseStep('ship');">🚀 Deploy & Ship</button>
+        <button class="icon-btn" id="btn-undo" title="Undo (Cmd+Z)"><span class="icon icon-sm" data-svg="undo"></span></button>
+        <button class="icon-btn" id="btn-redo" title="Redo (Cmd+Shift+Z)"><span class="icon icon-sm" data-svg="redo"></span></button>
+        <button class="icon-btn" id="btn-toggle-theme" title="Toggle Light/Dark Theme"><span class="icon icon-sm" data-svg="theme"></span></button>
+        <button class="btn-secondary-sm" id="btn-reset-doc"><span class="icon icon-xs" data-svg="reset"></span> Reset</button>
+        <button class="btn-primary-sm" onclick="App.switchView('pipeline'); App.switchPhaseStep('ship');"><span class="icon icon-xs" data-svg="deploy"></span> Ship</button>
       </div>
     </header>
 
@@ -68,10 +77,10 @@
         <section id="canvas-stage">
           <div class="stage-toolbar">
             <div class="device-switcher">
-              <button class="device-btn active" data-device="desktop">🖥 Desktop</button>
-              <button class="device-btn" data-device="laptop">💻 Laptop</button>
-              <button class="device-btn" data-device="tablet">📱 Tablet</button>
-              <button class="device-btn" data-device="mobile">📱 Mobile</button>
+              <button class="device-btn active" data-device="desktop" title="Desktop"><span class="icon icon-sm" data-svg="desktop"></span></button>
+              <button class="device-btn" data-device="laptop" title="Laptop"><span class="icon icon-sm" data-svg="laptop"></span></button>
+              <button class="device-btn" data-device="tablet" title="Tablet"><span class="icon icon-sm" data-svg="tablet"></span></button>
+              <button class="device-btn" data-device="mobile" title="Mobile"><span class="icon icon-sm" data-svg="mobile"></span></button>
             </div>
             <div class="zoom-controls">
               <span id="breadcrumb-trail">Document Root</span>
@@ -101,8 +110,8 @@
         <div class="fullview-wrapper">
           <div class="fullview-container">
             <div class="view-header">
-              <h1 class="view-title">4-Phase Agentic Factory</h1>
-              <p class="view-subtitle">Deterministic product delivery from client brief to production Vercel edge deployment.</p>
+              <h1 class="view-title">Agentic Factory</h1>
+              <p class="view-subtitle">Deterministic product delivery from client brief to production deployment.</p>
             </div>
 
             <!-- Stepper Navigation -->
@@ -110,22 +119,22 @@
               <div class="step-card active" data-step="discover">
                 <div class="step-number">1</div>
                 <div class="step-name">Discover</div>
-                <div class="step-desc">Brief → Project Spec</div>
+                <div class="step-desc">Brief → Spec</div>
               </div>
               <div class="step-card" data-step="design">
                 <div class="step-number">2</div>
                 <div class="step-name">Design</div>
-                <div class="step-desc">Spec → Document IR</div>
+                <div class="step-desc">Spec → IR</div>
               </div>
               <div class="step-card" data-step="build">
                 <div class="step-number">3</div>
                 <div class="step-name">Build</div>
-                <div class="step-desc">IR → Semantic HTML5</div>
+                <div class="step-desc">IR → HTML</div>
               </div>
               <div class="step-card" data-step="ship">
                 <div class="step-number">4</div>
                 <div class="step-name">Ship</div>
-                <div class="step-desc">Deploy & Handoff</div>
+                <div class="step-desc">Deploy</div>
               </div>
             </div>
 
@@ -424,6 +433,7 @@
 
   <!-- Scripts -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="src/icons.js"></script>
   <script src="src/templates.js"></script>
   <script src="src/doc.js"></script>
   <script src="src/fold.js"></script>

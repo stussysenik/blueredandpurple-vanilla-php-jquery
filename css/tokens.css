@@ -1,5 +1,13 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   BlueWorldAndRed — Design Tokens
+   Essentialist · Lightweight · Color-Law Compliant
+   
+   Color Law: Chrome NEVER uses blue, red, or purple.
+   Allowed: yellow→orange→green (15°–180°) + achromatic ink tints.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Base Grid & Units ───────────────────────────────────────────────────── */
 :root {
-  /* 8px Base Grid Unit */
   --u: 8px;
   --s-2xs: 2px;
   --s-xs: 4px;
@@ -10,99 +18,307 @@
   --s5: 48px;
   --s6: 64px;
   --s7: 96px;
-
-  /* Typography Scale */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, Monaco, monospace;
-
-  --t1: 11px;
-  --t2: 13px;
-  --t3: 15px;
-  --t4: 18px;
-  --t5: 22px;
-  --t6: 28px;
-  --t7: 36px;
-  --t8: 48px;
-  --t9: 64px;
-
-  --w1: 400;
-  --w2: 500;
-  --w3: 600;
-  --w4: 700;
-  --w5: 800;
-
-  /* Elevation & Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.25);
-
-  /* Border Radius */
-  --r1: 0px;
-  --r2: 6px;
-  --r3: 10px;
-  --r4: 16px;
-  --r5: 24px;
-  --r-full: 9999px;
-
-  /* Transitions */
-  --trans-fast: 120ms cubic-bezier(0.16, 1, 0.3, 1);
-  --trans-normal: 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  --trans-smooth: 300ms cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Theme: Dark (Studio Default) */
-  --bg-app: #090a0f;
-  --bg-surface: #11131a;
-  --bg-surface-elevated: #181b24;
-  --bg-surface-subtle: #1f2330;
-  --bg-canvas-wrap: #0d0f15;
-  --bg-canvas-doc: #ffffff;
-  --fg-canvas-doc: #0f172a;
-
-  --fg: #f8fafc;
-  --fg-secondary: #94a3b8;
-  --fg-muted: #64748b;
-  --border: #232838;
-  --border-subtle: #1a1e2b;
-  --border-focus: #3b82f6;
-
-  /* Brand Accents */
-  --c-blue: #3b82f6;
-  --c-blue-hover: #2563eb;
-  --c-blue-subtle: rgba(59, 130, 246, 0.12);
-  --c-red: #ef4444;
-  --c-red-hover: #dc2626;
-  --c-purple: #8b5cf6;
-  --c-purple-hover: #7c3aed;
-  --c-green: #10b981;
-  --c-amber: #f59e0b;
-
-  --c1: var(--c-blue);
-  --c2: var(--c-red);
-  --c3: var(--c-purple);
-  --c4: var(--c-green);
-
-  /* Primary Action */
-  --primary: #3b82f6;
-  --primary-fg: #ffffff;
-  --danger: #ef4444;
-  --success: #10b981;
 }
 
-[data-theme="light"] {
-  --bg-app: #f1f5f9;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #f8fafc;
-  --bg-surface-subtle: #e2e8f0;
-  --bg-canvas-wrap: #e2e8f0;
-  --bg-canvas-doc: #ffffff;
-  --fg-canvas-doc: #0f172a;
+/* ── Typography ─────────────────────────────────────────────────────────── */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', ui-monospace, monospace;
 
-  --fg: #0f172a;
-  --fg-secondary: #475569;
-  --fg-muted: #94a3b8;
-  --border: #cbd5e1;
-  --border-subtle: #e2e8f0;
-  --border-focus: #2563eb;
+  /* Type scale — essentialist, restrained */
+  --t1: 10px;
+  --t2: 12px;
+  --t3: 14px;
+  --t4: 16px;
+  --t5: 20px;
+  --t6: 24px;
+  --t7: 32px;
+  --t8: 42px;
+  --t9: 56px;
+
+  --w1: 300;
+  --w2: 400;
+  --w3: 500;
+  --w4: 600;
+  --w5: 700;
+}
+
+/* ── Spacing Scale ──────────────────────────────────────────────────────── */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+}
+
+/* ── Elevation ──────────────────────────────────────────────────────────── */
+:root {
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px -2px rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 24px -4px rgba(0, 0, 0, 0.1), 0 2px 8px -2px rgba(0, 0, 0, 0.06);
+  --shadow-xl: 0 16px 48px -8px rgba(0, 0, 0, 0.12), 0 4px 16px -4px rgba(0, 0, 0, 0.08);
+  --shadow-focus: 0 0 0 2px var(--paper), 0 0 0 3px var(--accent);
+}
+
+/* ── Border Radius ──────────────────────────────────────────────────────── */
+:root {
+  --r0: 0px;
+  --r1: 2px;
+  --r2: 4px;
+  --r3: 6px;
+  --r4: 8px;
+  --r5: 12px;
+  --r-full: 9999px;
+}
+
+/* ── Transitions ────────────────────────────────────────────────────────── */
+:root {
+  --dur-fast: 100ms;
+  --dur-normal: 200ms;
+  --dur-smooth: 300ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIGHT THEME (default) — Warm paper, ink, riso spot
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root,
+[data-theme="light"] {
+  /* Paper & Ink */
+  --paper: #F7F3EC;
+  --paper-1: #EFEAE0;
+  --paper-2: #E8E2D6;
+  --ink: #16130F;
+  --ink-1: #3D3A34;
+  --ink-2: #6E6A61;
+  --ink-3: #A8A399;
+  --line: #D7D0C4;
+  --line-subtle: #E5DFD4;
+
+  /* Surfaces */
+  --bg-app: var(--paper);
+  --bg-surface: #FBF9F6;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-surface-subtle: var(--paper-1);
+  --bg-canvas-wrap: var(--paper-2);
+  --bg-canvas-doc: #FFFFFF;
+  --fg-canvas-doc: var(--ink);
+
+  /* Foreground */
+  --fg: var(--ink);
+  --fg-secondary: var(--ink-1);
+  --fg-muted: var(--ink-2);
+  --fg-faint: var(--ink-3);
+
+  /* Borders */
+  --border: var(--line);
+  --border-subtle: var(--line-subtle);
+  --border-focus: var(--accent);
+
+  /* Riso Spot (the ONE allowed chromatic) */
+  --accent: #00A95C;        /* Riso Green — inside allowed territory */
+  --accent-hover: #008F4E;
+  --accent-subtle: rgba(0, 169, 92, 0.08);
+  --accent-faint: rgba(0, 169, 92, 0.04);
+
+  /* Secondary spot */
+  --spot-2: #FFE800;       /* Riso Yellow — highlight only */
+
+  /* Semantic */
+  --success: #00A95C;
+  --warning: #D97706;      /* Amber — inside allowed territory */
+  --danger: #D97706;       /* Using amber instead of red (color law) */
+  --info: var(--ink-1);
+
+  /* Primary action = accent green */
+  --primary: var(--accent);
+  --primary-fg: #FFFFFF;
+
+  /* Construction grid */
+  --grid-line: var(--line-subtle);
+  --grid-line-opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK THEME — Obsidian dark, warm paper becomes ink
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --paper: #16130F;
+  --paper-1: #1E1A15;
+  --paper-2: #26211A;
+  --ink: #F7F3EC;
+  --ink-1: #D8D3C9;
+  --ink-2: #A8A399;
+  --ink-3: #6E6A61;
+  --line: #33302A;
+  --line-subtle: #2A2620;
+
+  --bg-app: var(--paper);
+  --bg-surface: #1A1712;
+  --bg-surface-elevated: #221E18;
+  --bg-surface-subtle: var(--paper-1);
+  --bg-canvas-wrap: var(--paper-2);
+  --bg-canvas-doc: #1E1A15;
+  --fg-canvas-doc: var(--ink);
+
+  --fg: var(--ink);
+  --fg-secondary: var(--ink-1);
+  --fg-muted: var(--ink-2);
+  --fg-faint: var(--ink-3);
+
+  --border: var(--line);
+  --border-subtle: var(--line-subtle);
+  --border-focus: var(--accent);
+
+  /* Riso Green stays vibrant in dark mode */
+  --accent: #00C96A;
+  --accent-hover: #00E07A;
+  --accent-subtle: rgba(0, 201, 106, 0.1);
+  --accent-faint: rgba(0, 201, 106, 0.05);
+
+  --spot-2: #FFE800;
+
+  --success: #00C96A;
+  --warning: #F59E0B;
+  --danger: #F59E0B;
+  --info: var(--ink-1);
+
+  --primary: var(--accent);
+  --primary-fg: #16130F;
+
+  --grid-line: var(--line-subtle);
+  --grid-line-opacity: 0.3;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Icon System Styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+.icon {
+  flex-shrink: 0;
+  line-height: 0;
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Icon sizes */
+.icon-xs { width: 12px; height: 12px; }
+.icon-sm { width: 14px; height: 14px; }
+.icon-md { width: 16px; height: 16px; }
+.icon-lg { width: 20px; height: 20px; }
+.icon-xl { width: 24px; height: 24px; }
+.icon-2xl { width: 32px; height: 32px; }
+
+/* ── Construction Grid (decorative) ─────────────────────────────────────── */
+.grid-rig {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.grid-rig__v,
+.grid-rig__h {
+  position: absolute;
+  background-color: var(--grid-line);
+  opacity: var(--grid-line-opacity);
+}
+.grid-rig__v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.grid-rig__h {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.grid-rig__v--1 { left: var(--s5); }
+.grid-rig__v--2 { left: 25%; }
+.grid-rig__v--3 { left: 50%; }
+.grid-rig__h--1 { top: 33%; }
+.grid-rig__h--2 { top: 66%; }
+
+/* ── Scroll-driven reveals (CSS-only, progressive) ──────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes band-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .band {
+      animation: band-rise both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* ── View transitions (MPA) ─────────────────────────────────────────────── */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-out 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes vt-out {
+    to { opacity: 0; transform: scale(0.995); }
+  }
+  @keyframes vt-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+}
+
+/* ── Dot language ───────────────────────────────────────────────────────── */
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background-color: transparent;
+  flex-shrink: 0;
+  transition: background-color var(--dur-normal) var(--ease),
+              transform var(--dur-normal) var(--ease);
+}
+.dot[data-on="true"],
+.dot.active {
+  background-color: currentColor;
+}
+.dot-sm { width: 4px; height: 4px; }
+.dot-lg { width: 8px; height: 8px; }
+
+/* ── Selection highlight (yellow highlighter) ───────────────────────────── */
+::selection {
+  background: #FFE800;
+  color: #16130F;
+  text-shadow: none;
+}
+::-moz-selection {
+  background: #FFE800;
+  color: #16130F;
+  text-shadow: none;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--fg-faint); }
+
+/* ── Focus ring ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

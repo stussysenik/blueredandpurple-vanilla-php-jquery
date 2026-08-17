@@ -4,13 +4,13 @@
  */
 const Controls = {
   kinds: [
-    { kind: "section", label: "Section", icon: "⬚" },
-    { kind: "text", label: "Text", icon: "¶" },
-    { kind: "button", label: "Button", icon: "▭" },
-    { kind: "image", label: "Image", icon: "🖼" },
-    { kind: "grid", label: "Grid", icon: "⊞" },
-    { kind: "list", label: "List", icon: "☰" },
-    { kind: "form", label: "Form", icon: "✍" }
+    { kind: "section", label: "Section", icon: "section" },
+    { kind: "text", label: "Text", icon: "text" },
+    { kind: "button", label: "Button", icon: "button" },
+    { kind: "image", label: "Image", icon: "image" },
+    { kind: "grid", label: "Grid", icon: "grid" },
+    { kind: "list", label: "List", icon: "list" },
+    { kind: "form", label: "Form", icon: "form" }
   ],
 
   init() {
@@ -22,12 +22,19 @@ const Controls = {
   renderPalette() {
     const paletteHtml = Controls.kinds.map(item => `
       <div class="palette-item" data-add="${item.kind}" title="Add ${item.label}">
-        <span class="palette-icon">${item.icon}</span>
+        <span class="icon icon-md palette-icon" data-svg="${item.icon}"></span>
         <span>${item.label}</span>
       </div>
     `).join("");
 
     $("#palette-container").html(paletteHtml);
+    // Render SVG icons in palette
+    $("#palette-container [data-svg]").each(function () {
+      const name = $(this).data("svg");
+      if (typeof svg === "function" && svg(name)) {
+        $(this).html(svg(name));
+      }
+    });
   },
 
   updateLayerTree() {
@@ -306,16 +313,17 @@ function _renderTreeNode(node, selectedId, depth = 0) {
 
 function _getIconForKind(kind) {
   const map = {
-    page: "📄",
-    section: "⬚",
-    text: "¶",
-    button: "▭",
-    image: "🖼",
-    grid: "⊞",
-    list: "☰",
-    form: "✍"
+    page: "templates",
+    section: "section",
+    text: "text",
+    button: "button",
+    image: "image",
+    grid: "grid",
+    list: "list",
+    form: "form"
   };
-  return map[kind] || "•";
+  const iconName = map[kind] || "dot";
+  return typeof svg === "function" ? `<span class="icon icon-sm" style="opacity:0.5">${svg(iconName)}</span>` : "•";
 }
 
 function _escapeHtml(str) {
