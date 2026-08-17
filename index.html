@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueWorldAndRed — Digital Design OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/blocks.css">
+  <link rel="stylesheet" href="css/chrome.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header Bar -->
+    <header id="topbar">
+      <div class="brand-section">
+        <div class="brand-badge">
+          <div class="brand-logo-icon">⚡</div>
+          <span>BlueWorldAndRed</span>
+        </div>
+        <span class="brand-tag">DESIGN OS v1.0</span>
+      </div>
+
+      <!-- Navigation Tree Tabs -->
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button class="nav-tab active" data-view="studio">🎨 Visual Studio</button>
+        <button class="nav-tab" data-view="pipeline">⚡ Agentic Pipeline</button>
+        <button class="nav-tab" data-view="components">🧩 Components</button>
+        <button class="nav-tab" data-view="templates">📂 Templates</button>
+        <button class="nav-tab" data-view="tokens">🎛️ Tokens</button>
+        <button class="nav-tab" data-view="handoff">👁️ Client Handoff</button>
+        <button class="nav-tab" data-view="inspector">💻 Code & IR</button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-undo" title="Undo (Cmd+Z)" disabled>↶</button>
+        <button class="icon-btn" id="btn-redo" title="Redo (Cmd+Shift+Z)" disabled>↷</button>
+        <button class="icon-btn" id="btn-toggle-theme" title="Toggle Light/Dark Theme">◐</button>
+        <button class="btn-secondary-sm" id="btn-reset-doc">↺ Reset</button>
+        <button class="btn-primary-sm" onclick="App.switchView('pipeline'); App.switchPhaseStep('ship');">🚀 Deploy & Ship</button>
+      </div>
+    </header>
+
+    <!-- Master Workspace -->
+    <main id="workspace">
+
+      <!-- 1. VISUAL STUDIO VIEW -->
+      <div id="view-studio" class="view-container active">
+        <!-- Left Sidebar: Palette & Layer Tree -->
+        <aside id="sidebar-left">
+          <div class="panel-header">
+            <span>Block Primitives</span>
+          </div>
+          <div class="panel-body">
+            <div id="palette-container" class="palette-grid"></div>
+
+            <div class="panel-header" style="margin-left:-16px; margin-right:-16px; margin-top:16px;">
+              <span>Layer Navigator</span>
+            </div>
+            <div id="layer-tree-container" style="margin-top:10px;"></div>
+          </div>
+        </aside>
+
+        <!-- Center Stage: Canvas & Viewport -->
+        <section id="canvas-stage">
+          <div class="stage-toolbar">
+            <div class="device-switcher">
+              <button class="device-btn active" data-device="desktop">🖥 Desktop</button>
+              <button class="device-btn" data-device="laptop">💻 Laptop</button>
+              <button class="device-btn" data-device="tablet">📱 Tablet</button>
+              <button class="device-btn" data-device="mobile">📱 Mobile</button>
+            </div>
+            <div class="zoom-controls">
+              <span id="breadcrumb-trail">Document Root</span>
+            </div>
+          </div>
+
+          <div id="canvas-viewport-wrapper">
+            <div id="canvas-frame" class="device-desktop">
+              <div id="canvas"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Sidebar: Properties & Actions -->
+        <aside id="sidebar-right">
+          <div class="panel-header">
+            <span>Inspector & Tokens</span>
+          </div>
+          <div class="panel-body">
+            <div id="prop-list-container"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 2. AGENTIC PIPELINE FACTORY VIEW -->
+      <div id="view-pipeline" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">4-Phase Agentic Factory</h1>
+              <p class="view-subtitle">Deterministic product delivery from client brief to production Vercel edge deployment.</p>
+            </div>
+
+            <!-- Stepper Navigation -->
+            <div class="stepper-nav">
+              <div class="step-card active" data-step="discover">
+                <div class="step-number">1</div>
+                <div class="step-name">Discover</div>
+                <div class="step-desc">Brief → Project Spec</div>
+              </div>
+              <div class="step-card" data-step="design">
+                <div class="step-number">2</div>
+                <div class="step-name">Design</div>
+                <div class="step-desc">Spec → Document IR</div>
+              </div>
+              <div class="step-card" data-step="build">
+                <div class="step-number">3</div>
+                <div class="step-name">Build</div>
+                <div class="step-desc">IR → Semantic HTML5</div>
+              </div>
+              <div class="step-card" data-step="ship">
+                <div class="step-number">4</div>
+                <div class="step-name">Ship</div>
+                <div class="step-desc">Deploy & Handoff</div>
+              </div>
+            </div>
+
+            <!-- Phase Step 1: Discover -->
+            <div id="phase-panel-discover" class="phase-step-panel phase-card">
+              <h2 style="font-size:var(--t5); color:var(--fg);">Phase 1: Client Discovery & Strategy</h2>
+              <p style="font-size:var(--t2); color:var(--fg-muted);">Input client parameters to automatically generate a deterministic architecture specification.</p>
+
+              <div class="form-grid">
+                <div>
+                  <label class="field-label">Brand / Product Name</label>
+                  <input type="text" id="brief-brand-name" class="field-input" value="Nexus Studio">
+                </div>
+                <div>
+                  <label class="field-label">Industry & Category</label>
+                  <input type="text" id="brief-industry" class="field-input" value="AI & Creative Engineering">
+                </div>
+                <div class="form-control-full">
+                  <label class="field-label">Core Value Proposition</label>
+                  <input type="text" id="brief-value-prop" class="field-input" value="Autonomous high-craft interface engineering for modern product teams">
+                </div>
+                <div>
+                  <label class="field-label">Target Audience</label>
+                  <input type="text" id="brief-target" class="field-input" value="Founders, Art Directors, and Lead Engineers">
+                </div>
+                <div>
+                  <label class="field-label">Primary Call to Action</label>
+                  <input type="text" id="brief-cta" class="field-input" value="Start a Project in 60s">
+                </div>
+                <div>
+                  <label class="field-label">Visual Theme</label>
+                  <select id="brief-theme" class="field-select">
+                    <option value="dark">Obsidian Dark (Cyberpunk Luxury)</option>
+                    <option value="light">Crisp Light (Minimalist Modern)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Tone & Brand Voice</label>
+                  <select id="brief-tone" class="field-select">
+                    <option value="essentialist">Essentialist & High-Craft</option>
+                    <option value="bold">Bold & Aggressive Tech</option>
+                    <option value="approachable">Warm & Consumer-Friendly</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+                <button class="btn-secondary-sm" id="btn-generate-spec">⚡ Synthesize Spec</button>
+                <button class="btn-primary-sm" id="btn-proceed-to-design">Proceed to Phase 2: Design →</button>
+              </div>
+
+              <div style="margin-top:16px;">
+                <label class="field-label" id="spec-summary-badge">Synthesized Project Spec Output (JSON)</label>
+                <textarea id="spec-output-json" class="code-editor" rows="6" readonly placeholder="Click Synthesize Spec to generate project spec..."></textarea>
+              </div>
+            </div>
+
+            <!-- Phase Step 2: Design -->
+            <div id="phase-panel-design" class="phase-step-panel phase-card" style="display:none;">
+              <h2 style="font-size:var(--t5); color:var(--fg);">Phase 2: Algorithmic Design Synthesizer</h2>
+              <p style="font-size:var(--t2); color:var(--fg-muted);">Translates the Project Spec into a complete, responsive Document Intermediate Representation (IR).</p>
+
+              <div>
+                <label class="field-label">Generated Document IR</label>
+                <textarea id="design-output-ir" class="code-editor" rows="10" readonly></textarea>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                <button class="btn-secondary-sm" onclick="App.switchPhaseStep('discover')">← Back to Discover</button>
+                <div style="display:flex; gap:10px;">
+                  <button class="btn-secondary-sm" id="btn-load-into-canvas">🎨 Open in Visual Canvas</button>
+                  <button class="btn-primary-sm" id="btn-proceed-to-build">Proceed to Phase 3: Build →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phase Step 3: Build -->
+            <div id="phase-panel-build" class="phase-step-panel phase-card" style="display:none;">
+              <h2 style="font-size:var(--t5); color:var(--fg);">Phase 3: Semantic Code Compiler</h2>
+              <p style="font-size:var(--t2); color:var(--fg-muted);">Compiles the Document IR into clean, accessible, single-file HTML5 + CSS with zero external dependencies.</p>
+
+              <div>
+                <label class="field-label">Compiled Semantic HTML5 / CSS Production Bundle</label>
+                <textarea id="build-code-output" class="code-editor" rows="12" readonly></textarea>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                <button class="btn-secondary-sm" onclick="App.switchPhaseStep('design')">← Back to Design</button>
+                <div style="display:flex; gap:10px;">
+                  <button class="btn-secondary-sm" id="btn-refresh-build">⟳ Re-compile</button>
+                  <button class="btn-secondary-sm" id="btn-copy-build-html">📋 Copy HTML</button>
+                  <button class="btn-primary-sm" id="btn-proceed-to-ship">Proceed to Phase 4: Ship →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phase Step 4: Ship -->
+            <div id="phase-panel-ship" class="phase-step-panel phase-card" style="display:none;">
+              <h2 style="font-size:var(--t5); color:var(--fg);">Phase 4: Ship & Global Edge Deployment</h2>
+              <p style="font-size:var(--t2); color:var(--fg-muted);">Deploy your crafted digital experience live to Vercel and generate client presentation links.</p>
+
+              <div style="background:var(--bg-surface-elevated); border:1px solid var(--border); border-radius:var(--r3); padding:20px; display:flex; flex-direction:column; gap:14px;">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <div>
+                    <h3 style="font-size:var(--t4); color:var(--fg);">▲ Vercel Edge Deployment</h3>
+                    <p style="font-size:var(--t2); color:var(--fg-muted);">Single-click serverless deployment with SSL and global CDN.</p>
+                  </div>
+                  <button class="btn-primary-sm" id="btn-trigger-vercel-deploy">▲ Deploy to Vercel</button>
+                </div>
+                <div id="ship-deploy-status"></div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+                <div style="background:var(--bg-surface-elevated); border:1px solid var(--border); border-radius:var(--r3); padding:16px;">
+                  <h4 style="font-size:var(--t3); color:var(--fg); margin-bottom:6px;">📦 Standalone Production Bundle</h4>
+                  <p style="font-size:var(--t2); color:var(--fg-muted); margin-bottom:12px;">Download a self-contained, lightning-fast index.html file.</p>
+                  <button class="btn-secondary-sm" id="btn-download-production-bundle">Download HTML Bundle</button>
+                </div>
+                <div style="background:var(--bg-surface-elevated); border:1px solid var(--border); border-radius:var(--r3); padding:16px;">
+                  <h4 style="font-size:var(--t3); color:var(--fg); margin-bottom:6px;">🔗 Client Handoff Mode</h4>
+                  <p style="font-size:var(--t2); color:var(--fg-muted); margin-bottom:12px;">Generate a shareable read-only presentation link for client review.</p>
+                  <button class="btn-secondary-sm" id="btn-copy-handoff-link">Copy Client Handoff Link</button>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-start; margin-top:16px;">
+                <button class="btn-secondary-sm" onclick="App.switchPhaseStep('build')">← Back to Build</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. COMPONENT LIBRARY VIEW -->
+      <div id="view-components" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">Component Library</h1>
+              <p class="view-subtitle">Production-ready block patterns crafted with strict 8px token scales.</p>
+            </div>
+            <div id="component-catalog-grid" class="component-cards-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. TEMPLATES VIEW -->
+      <div id="view-templates" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">Project Presets</h1>
+              <p class="view-subtitle">End-to-end design architectures ready for immediate customisation and deployment.</p>
+            </div>
+            <div id="template-catalog-grid" class="component-cards-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. TOKENS STUDIO VIEW -->
+      <div id="view-tokens" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">Design Token System</h1>
+              <p class="view-subtitle">Closed token scales governing color, spacing, typography, and elevation.</p>
+            </div>
+
+            <div class="phase-card">
+              <h3 style="font-size:var(--t4); margin-bottom:12px;">🎨 Brand Color Scales</h3>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px;">
+                <div style="background:var(--c-blue); color:#fff; padding:16px; border-radius:var(--r2); text-align:center;">
+                  <strong>--c-blue</strong><br><span style="font-size:11px;">#3b82f6</span>
+                </div>
+                <div style="background:var(--c-red); color:#fff; padding:16px; border-radius:var(--r2); text-align:center;">
+                  <strong>--c-red</strong><br><span style="font-size:11px;">#ef4444</span>
+                </div>
+                <div style="background:var(--c-purple); color:#fff; padding:16px; border-radius:var(--r2); text-align:center;">
+                  <strong>--c-purple</strong><br><span style="font-size:11px;">#8b5cf6</span>
+                </div>
+                <div style="background:var(--c-green); color:#fff; padding:16px; border-radius:var(--r2); text-align:center;">
+                  <strong>--c-green</strong><br><span style="font-size:11px;">#10b981</span>
+                </div>
+              </div>
+
+              <h3 style="font-size:var(--t4); margin-top:24px; margin-bottom:12px;">📏 8px Spacing Grid</h3>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s1 (8px)</span>
+                  <div style="width:8px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s2 (16px)</span>
+                  <div style="width:16px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s3 (24px)</span>
+                  <div style="width:24px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s4 (32px)</span>
+                  <div style="width:32px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s5 (48px)</span>
+                  <div style="width:48px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. CLIENT HANDOFF VIEW -->
+      <div id="view-handoff" class="view-container">
+        <div class="fullview-wrapper" style="padding:0; background:var(--bg-canvas-wrap);">
+          <div style="width:100%; height:100%; display:flex; flex-direction:column;">
+            <div style="height:44px; background:var(--bg-surface); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 20px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="brand-tag">CLIENT HANDOFF MODE</span>
+                <span style="font-size:12px; color:var(--fg-muted);">Live Interactive Prototype</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn-secondary-sm" onclick="App.switchView('studio')">← Return to Studio</button>
+                <button class="btn-primary-sm" onclick="App.toast('Prototype approved by client!', 'success')">✓ Approve Prototype</button>
+              </div>
+            </div>
+            <div style="flex:1; overflow-y:auto; padding:32px; display:flex; justify-content:center;">
+              <div style="width:100%; max-width:1100px; background:#fff; border-radius:var(--r3); box-shadow:var(--shadow-xl); overflow:hidden;">
+                <div id="handoff-preview-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. CODE & IR INSPECTOR VIEW -->
+      <div id="view-inspector" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">Code & IR Inspector</h1>
+              <p class="view-subtitle">Direct back-door access to the raw Document IR and compiled production markup.</p>
+            </div>
+
+            <div class="phase-card">
+              <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:12px;">
+                <div style="display:flex; gap:8px;">
+                  <button class="btn-secondary-sm inspector-code-tab active" data-tab="json">JSON Document IR</button>
+                  <button class="btn-secondary-sm inspector-code-tab" data-tab="html">Compiled HTML5</button>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn-secondary-sm" id="btn-inspector-copy">📋 Copy</button>
+                  <button class="btn-secondary-sm" id="btn-inspector-download">⬇ Download</button>
+                  <button class="btn-primary-sm" id="btn-inspector-apply">⚡ Apply JSON to Canvas</button>
+                </div>
+              </div>
+
+              <div id="inspector-json-wrapper">
+                <textarea id="inspector-json-area" class="code-editor" rows="18"></textarea>
+              </div>
+
+              <div id="inspector-html-wrapper" style="display:none;">
+                <textarea id="inspector-html-area" class="code-editor" rows="18" readonly></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer id="statusbar">
+      <div class="status-section">
+        <span class="status-badge">
+          <span class="status-dot"></span>
+          <span id="status-engine">Design OS Ready</span>
+        </span>
+        <span>•</span>
+        <span id="status-view-name">STUDIO</span>
+      </div>
+
+      <div class="status-section">
+        <span id="status-viewport">1200px (Desktop)</span>
+        <span>•</span>
+        <span id="stat-node-count">0 nodes</span>
+        <span>•</span>
+        <span id="stat-doc-size">0 KB</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="src/templates.js"></script>
+  <script src="src/doc.js"></script>
+  <script src="src/fold.js"></script>
+  <script src="src/commands.js"></script>
+  <script src="src/canvas.js"></script>
+  <script src="src/controls.js"></script>
+  <script src="src/inspector.js"></script>
+  <script src="src/phases/discover.js"></script>
+  <script src="src/phases/design.js"></script>
+  <script src="src/phases/build.js"></script>
+  <script src="src/phases/ship.js"></script>
+  <script src="src/app.js"></script>
+  <script>
+    $(document).ready(function() {
+      App.init();
+    });
+  </script>
+</body>
+</html>

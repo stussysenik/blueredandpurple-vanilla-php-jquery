@@ -1,3 +1,7 @@
+/**
+ * BlueWorldAndRed - Design OS
+ * Universal Command Registry
+ */
 const Commands = {};
 
 Commands["text:set"] = function (nodeId, value) {
@@ -12,20 +16,46 @@ Commands["block:add"] = function (parentId, kind) {
   Doc.apply({ type: "add", parent: parentId, kind: kind });
 };
 
+Commands["block:preset"] = function (parentId, presetData) {
+  Doc.apply({ type: "add", parent: parentId, preset: presetData });
+};
+
 Commands["block:remove"] = function (nodeId) {
   Doc.apply({ type: "remove", id: nodeId });
 };
 
-Commands["block:move"] = function (nodeId, toIndex) {
-  Doc.apply({ type: "move", id: nodeId, to: toIndex });
+Commands["block:duplicate"] = function (nodeId) {
+  Doc.apply({ type: "duplicate", id: nodeId });
 };
 
-Commands["doc:undo"] = function () { Doc.undo(); };
-Commands["doc:redo"] = function () { Doc.redo(); };
+Commands["block:move"] = function (nodeId, direction) {
+  Doc.apply({ type: "move", id: nodeId, direction: direction });
+};
+
+Commands["doc:undo"] = function () {
+  Doc.undo();
+};
+
+Commands["doc:redo"] = function () {
+  Doc.redo();
+};
+
+Commands["doc:load"] = function (json) {
+  Doc.load(json);
+};
+
+Commands["doc:reset"] = function () {
+  if (Templates && Templates.projects && Templates.projects[0]) {
+    Doc.load(Templates.projects[0].doc);
+  }
+};
 
 function run(name) {
   const fn = Commands[name];
-  if (!fn) { console.warn("Unknown command:", name); return; }
+  if (!fn) {
+    console.warn("Unknown command:", name);
+    return;
+  }
   const args = Array.prototype.slice.call(arguments, 1);
-  fn.apply(null, args);
+  return fn.apply(null, args);
 }
