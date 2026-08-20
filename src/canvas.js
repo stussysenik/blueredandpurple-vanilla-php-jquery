@@ -9,12 +9,14 @@ const Canvas = {
 
   render(doc) {
     if (!doc) return;
-    const el = fold(doc);
     const $canvas = $("#canvas");
+    if (!$canvas.length) return;
+    
+    const el = fold(doc);
     $canvas.empty().append(el);
 
     if (Canvas.selected) {
-      const $selectedEl = $(`[data-id="${Canvas.selected}"]`);
+      const $selectedEl = $canvas.find("[data-id='" + Canvas.selected + "']");
       if ($selectedEl.length) {
         $selectedEl.addClass("selected");
       } else {

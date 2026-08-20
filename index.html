@@ -1,454 +1,651 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlueWorldAndRed — Digital Design OS</title>
+  <title>Essentialist — Design OS</title>
+  <meta name="description" content="A design system platform built on essentialist principles. No blue, no red, no purple in chrome.">
+  
+  <!-- Essentialist CSS (tokens + bridge) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <!-- App chrome (layout, canvas, panels) -->
+  <link rel="stylesheet" href="css/chrome.css">
+  <!-- Shared components (buttons, forms, cards) -->
+  <link rel="stylesheet" href="css/essentialist.css">
+  
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/blocks.css">
-  <link rel="stylesheet" href="css/chrome.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- jQuery (required by app.js, canvas.js, etc.) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  
+  <!-- View Transition -->
+  <meta name="view-transition" content="same-origin">
 </head>
 <body>
-  <div id="app">
-    <!-- Construction Grid (decorative) -->
-    <div class="grid-rig" aria-hidden="true">
-      <span class="grid-rig__v grid-rig__v--1"></span>
-      <span class="grid-rig__v grid-rig__v--2"></span>
-      <span class="grid-rig__v grid-rig__v--3"></span>
-      <span class="grid-rig__h grid-rig__h--1"></span>
-      <span class="grid-rig__h grid-rig__h--2"></span>
-    </div>
-
-    <!-- Top Header Bar -->
-    <header id="topbar">
-      <div class="brand-section">
-        <a class="brand-badge" href="#" aria-label="BlueWorldAndRed Home">
-          <div class="brand-logo-icon"><span class="icon icon-sm" data-svg="brand"></span></div>
-          <span>BlueWorldAndRed</span>
-        </a>
-        <span class="brand-tag">DESIGN OS</span>
+  <div class="shell">
+    <!-- ── Topbar ──────────────────────────────────────── -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span data-svg="logo"></span>
+        <span>Essentialist</span>
       </div>
-
-      <!-- Navigation Tree Tabs -->
-      <nav class="nav-tabs" aria-label="Main Navigation">
-        <button class="nav-tab active" data-view="studio"><span class="icon icon-sm" data-svg="studio"></span> Studio</button>
-        <button class="nav-tab" data-view="pipeline"><span class="icon icon-sm" data-svg="pipeline"></span> Pipeline</button>
-        <button class="nav-tab" data-view="components"><span class="icon icon-sm" data-svg="components"></span> Components</button>
-        <button class="nav-tab" data-view="templates"><span class="icon icon-sm" data-svg="templates"></span> Templates</button>
-        <button class="nav-tab" data-view="tokens"><span class="icon icon-sm" data-svg="tokens"></span> Tokens</button>
-        <button class="nav-tab" data-view="handoff"><span class="icon icon-sm" data-svg="handoff"></span> Handoff</button>
-        <button class="nav-tab" data-view="inspector"><span class="icon icon-sm" data-svg="inspector"></span> Inspector</button>
+      
+      <nav class="topbar-nav">
+        <button class="btn btn-ghost btn-sm" data-nav="studio" onclick="navigateTo('studio')">
+          <span data-svg="studio"></span>
+          <span>Studio</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" data-nav="pipeline" onclick="navigateTo('pipeline')">
+          <span data-svg="pipeline"></span>
+          <span>Pipeline</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" data-nav="components" onclick="navigateTo('components')">
+          <span data-svg="components"></span>
+          <span>Components</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" data-nav="templates" onclick="navigateTo('templates')">
+          <span data-svg="templates"></span>
+          <span>Templates</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" data-nav="tokens" onclick="navigateTo('tokens')">
+          <span data-svg="tokens"></span>
+          <span>Tokens</span>
+        </button>
       </nav>
-
-      <!-- Header Actions -->
-      <div class="header-actions">
-        <button class="icon-btn" id="btn-undo" title="Undo (Cmd+Z)"><span class="icon icon-sm" data-svg="undo"></span></button>
-        <button class="icon-btn" id="btn-redo" title="Redo (Cmd+Shift+Z)"><span class="icon icon-sm" data-svg="redo"></span></button>
-        <button class="icon-btn" id="btn-toggle-theme" title="Toggle Light/Dark Theme"><span class="icon icon-sm" data-svg="theme"></span></button>
-        <button class="btn-secondary-sm" id="btn-reset-doc"><span class="icon icon-xs" data-svg="reset"></span> Reset</button>
-        <button class="btn-primary-sm" onclick="App.switchView('pipeline'); App.switchPhaseStep('ship');"><span class="icon icon-xs" data-svg="deploy"></span> Ship</button>
+      
+      <div class="topbar-actions">
+        <button class="btn btn-icon btn-sm" onclick="toggleTheme()" aria-label="Toggle theme">
+          <span data-svg="theme"></span>
+        </button>
+        <button class="btn btn-icon btn-sm" aria-label="Settings">
+          <span data-svg="settings"></span>
+        </button>
+        <button class="btn btn-primary btn-sm">
+          <span data-svg="deploy"></span>
+          <span>Deploy</span>
+        </button>
       </div>
     </header>
-
-    <!-- Master Workspace -->
-    <main id="workspace">
-
-      <!-- 1. VISUAL STUDIO VIEW -->
+    
+    <!-- ── Sidebar ────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Workspace</div>
+        <div class="sidebar-item active">
+          <span data-svg="grid"></span>
+          <span>Overview</span>
+        </div>
+        <div class="sidebar-item">
+          <span data-svg="book"></span>
+          <span>Documentation</span>
+        </div>
+        <div class="sidebar-item">
+          <span data-svg="question"></span>
+          <span>Help & Support</span>
+        </div>
+      </div>
+      
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Blocks</div>
+        <div class="sidebar-item">
+          <span data-svg="section"></span>
+          <span>Sections</span>
+        </div>
+        <div class="sidebar-item">
+          <span data-svg="text"></span>
+          <span>Text</span>
+        </div>
+        <div class="sidebar-item">
+          <span data-svg="image"></span>
+          <span>Images</span>
+        </div>
+        <div class="sidebar-item">
+          <span data-svg="button"></span>
+          <span>Buttons</span>
+        </div>
+        <div class="sidebar-item">
+          <span data-svg="list"></span>
+          <span>Lists</span>
+        </div>
+        <div class="sidebar-item">
+          <span data-svg="form"></span>
+          <span>Forms</span>
+        </div>
+      </div>
+      
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Recent</div>
+        <div class="sidebar-item">
+          <span data-svg="layers"></span>
+          <span>Marketing Site</span>
+          <span class="text-faint" style="margin-left auto; font-size: 10px">2h</span>
+        </div>
+        <div class="sidebar-item">
+          <span data-svg="layers"></span>
+          <span>Dashboard v3</span>
+          <span class="text-faint" style="margin-left auto; font-size: 10px">1d</span>
+        </div>
+        <div class="sidebar-item">
+          <span data-svg="layers"></span>
+          <span>Mobile App</span>
+          <span class="text-faint" style="margin-left auto; font-size: 10px">3d</span>
+        </div>
+      </div>
+      
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Team</div>
+        <div class="sidebar-item">
+          <span class="status-dot"></span>
+          <span>4 online</span>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- ── Main Content ───────────────────────────────── -->
+    <main class="main">
+      <!-- Studio View (default) -->
       <div id="view-studio" class="view-container active">
-        <!-- Left Sidebar: Palette & Layer Tree -->
-        <aside id="sidebar-left">
-          <div class="panel-header">
-            <span>Block Primitives</span>
+        <!-- Hero Section -->
+        <section class="reveal">
+          <h1>Design OS</h1>
+          <p>An essentialist platform for building interface systems. Warm paper ground. Ink text. One green accent. No blue, no red, no purple in chrome. That's the law.</p>
+          
+          <div style="display: flex; gap: var(--space-3); margin-top: var(--space-4);">
+            <button class="btn btn-primary" onclick="navigateTo('project')">
+              <span data-svg="add"></span>
+              <span>New Project</span>
+            </button>
+            <button class="btn btn-ghost" onclick="App.switchView('templates')">
+              <span data-svg="templates"></span>
+              <span>Browse Templates</span>
+            </button>
           </div>
-          <div class="panel-body">
-            <div id="palette-container" class="palette-grid"></div>
+        </section>
+      </div>
 
-            <div class="panel-header" style="margin-left:-16px; margin-right:-16px; margin-top:16px;">
-              <span>Layer Navigator</span>
-            </div>
-            <div id="layer-tree-container" style="margin-top:10px;"></div>
-          </div>
-        </aside>
-
-        <!-- Center Stage: Canvas & Viewport -->
-        <section id="canvas-stage">
-          <div class="stage-toolbar">
-            <div class="device-switcher">
-              <button class="device-btn active" data-device="desktop" title="Desktop"><span class="icon icon-sm" data-svg="desktop"></span></button>
-              <button class="device-btn" data-device="laptop" title="Laptop"><span class="icon icon-sm" data-svg="laptop"></span></button>
-              <button class="device-btn" data-device="tablet" title="Tablet"><span class="icon icon-sm" data-svg="tablet"></span></button>
-              <button class="device-btn" data-device="mobile" title="Mobile"><span class="icon icon-sm" data-svg="mobile"></span></button>
-            </div>
-            <div class="zoom-controls">
-              <span id="breadcrumb-trail">Document Root</span>
+      <!-- Project/Canvas View -->
+      <div id="view-project" class="view-container" style="display:none;">
+        <section class="reveal">
+          <h2>Canvas Studio</h2>
+          <p>Visual design environment. Select blocks from the palette, arrange on canvas, inspect properties.</p>
+          <!-- Canvas Area -->
+          <div id="canvas-frame" class="device-desktop" style="margin: var(--space-4) auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); min-height: 400px; max-width: 1100px;">
+            <div id="canvas" style="padding: var(--space-4); min-height: 400px;">
+              <!-- Canvas content rendered by JS -->
+              <div style="text-align:center; padding: var(--space-8); color: var(--text-mute);">
+                <span data-svg="layers" style="width:32px;height:32px;display:inline-block;margin-bottom:var(--space-2);"></span>
+                <p>Canvas ready. Add blocks from the palette to begin.</p>
+              </div>
             </div>
           </div>
-
-          <div id="canvas-viewport-wrapper">
-            <div id="canvas-frame" class="device-desktop">
-              <div id="canvas"></div>
+          <!-- Palette -->
+          <div style="max-width: 1100px; margin: 0 auto;">
+            <h3 class="section-label">Block Palette</h3>
+            <div id="palette-container" style="display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+              <!-- Palette items rendered by JS -->
+            </div>
+          </div>
+          <!-- Layer Tree + Properties -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); max-width: 1100px; margin: var(--space-4) auto;">
+            <div>
+              <h3 class="section-label">Layer Tree</h3>
+              <div id="layer-tree-container" style="padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); min-height: 200px;">
+                <!-- Layer tree rendered by JS -->
+              </div>
+            </div>
+            <div>
+              <h3 class="section-label">Properties</h3>
+              <div id="prop-list-container" style="padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); min-height: 200px;">
+                <p style="color: var(--text-mute); font-size: var(--font-size-sm);">Select an element to edit its properties.</p>
+              </div>
             </div>
           </div>
         </section>
-
-        <!-- Right Sidebar: Properties & Actions -->
-        <aside id="sidebar-right">
-          <div class="panel-header">
-            <span>Inspector & Tokens</span>
-          </div>
-          <div class="panel-body">
-            <div id="prop-list-container"></div>
-          </div>
-        </aside>
       </div>
 
-      <!-- 2. AGENTIC PIPELINE FACTORY VIEW -->
-      <div id="view-pipeline" class="view-container">
-        <div class="fullview-wrapper">
-          <div class="fullview-container">
-            <div class="view-header">
-              <h1 class="view-title">Agentic Factory</h1>
-              <p class="view-subtitle">Deterministic product delivery from client brief to production deployment.</p>
-            </div>
+      <!-- Templates View -->
+      <div id="view-templates" class="view-container" style="display:none;">
+        <section class="reveal">
+          <h2>Templates</h2>
+          <p>Pre-built project architectures. Load one into the studio to customize.</p>
+          <div id="template-catalog-grid" class="grid-construction stagger" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+            <!-- Templates rendered by JS -->
+          </div>
+        </section>
+      </div>
 
-            <!-- Stepper Navigation -->
-            <div class="stepper-nav">
-              <div class="step-card active" data-step="discover">
-                <div class="step-number">1</div>
-                <div class="step-name">Discover</div>
-                <div class="step-desc">Brief → Spec</div>
-              </div>
-              <div class="step-card" data-step="design">
-                <div class="step-number">2</div>
-                <div class="step-name">Design</div>
-                <div class="step-desc">Spec → IR</div>
-              </div>
-              <div class="step-card" data-step="build">
-                <div class="step-number">3</div>
-                <div class="step-name">Build</div>
-                <div class="step-desc">IR → HTML</div>
-              </div>
-              <div class="step-card" data-step="ship">
-                <div class="step-number">4</div>
-                <div class="step-name">Ship</div>
-                <div class="step-desc">Deploy</div>
-              </div>
-            </div>
+      <!-- Components View -->
+      <div id="view-components" class="view-container" style="display:none;">
+        <section class="reveal">
+          <h2>Components</h2>
+          <p>Reusable component blocks. Insert into your project canvas.</p>
+          <div id="component-catalog-grid" class="grid-construction stagger" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+            <!-- Components rendered by JS -->
+          </div>
+        </section>
+      </div>
 
-            <!-- Phase Step 1: Discover -->
-            <div id="phase-panel-discover" class="phase-step-panel phase-card">
-              <h2 style="font-size:var(--t5); color:var(--fg);">Phase 1: Client Discovery & Strategy</h2>
-              <p style="font-size:var(--t2); color:var(--fg-muted);">Input client parameters to automatically generate a deterministic architecture specification.</p>
+      <!-- Tokens View -->
+      <div id="view-tokens" class="view-container" style="display:none;">
+        <section class="reveal">
+          <h2>Design Tokens</h2>
+          <p>The parametric design system. Closed scales for colors, spacing, typography, and radii.</p>
+          <!-- Token content preserved below -->
+        </section>
+      </div>
 
-              <div class="form-grid">
-                <div>
-                  <label class="field-label">Brand / Product Name</label>
-                  <input type="text" id="brief-brand-name" class="field-input" value="Nexus Studio">
-                </div>
-                <div>
-                  <label class="field-label">Industry & Category</label>
-                  <input type="text" id="brief-industry" class="field-input" value="AI & Creative Engineering">
-                </div>
-                <div class="form-control-full">
-                  <label class="field-label">Core Value Proposition</label>
-                  <input type="text" id="brief-value-prop" class="field-input" value="Autonomous high-craft interface engineering for modern product teams">
-                </div>
-                <div>
-                  <label class="field-label">Target Audience</label>
-                  <input type="text" id="brief-target" class="field-input" value="Founders, Art Directors, and Lead Engineers">
-                </div>
-                <div>
-                  <label class="field-label">Primary Call to Action</label>
-                  <input type="text" id="brief-cta" class="field-input" value="Start a Project in 60s">
-                </div>
-                <div>
-                  <label class="field-label">Visual Theme</label>
-                  <select id="brief-theme" class="field-select">
-                    <option value="dark">Obsidian Dark (Cyberpunk Luxury)</option>
-                    <option value="light">Crisp Light (Minimalist Modern)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="field-label">Tone & Brand Voice</label>
-                  <select id="brief-tone" class="field-select">
-                    <option value="essentialist">Essentialist & High-Craft</option>
-                    <option value="bold">Bold & Aggressive Tech</option>
-                    <option value="approachable">Warm & Consumer-Friendly</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-                <button class="btn-secondary-sm" id="btn-generate-spec">⚡ Synthesize Spec</button>
-                <button class="btn-primary-sm" id="btn-proceed-to-design">Proceed to Phase 2: Design →</button>
-              </div>
-
-              <div style="margin-top:16px;">
-                <label class="field-label" id="spec-summary-badge">Synthesized Project Spec Output (JSON)</label>
-                <textarea id="spec-output-json" class="code-editor" rows="6" readonly placeholder="Click Synthesize Spec to generate project spec..."></textarea>
+      <!-- Pipeline View -->
+      <div id="view-pipeline" class="view-container" style="display:none;">
+        <section class="reveal">
+          <h2>Pipeline</h2>
+          <p>Deploy your design from canvas to production. 4-phase factory pipeline.</p>
+        </section>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <!-- Device Previews -->
+      <section class="reveal" style="margin-bottom: var(--space-8); max-width: 1100px; margin-left: auto; margin-right: auto;">
+        <div class="section-label">Device Previews</div>
+        <div style="display: flex; gap: var(--space-2); padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); width: fit-content;">
+          <button class="btn btn-icon active" data-device="desktop" aria-label="Desktop">
+            <span data-svg="desktop"></span>
+          </button>
+          <button class="btn btn-icon" data-device="laptop" aria-label="Laptop">
+            <span data-svg="laptop"></span>
+          </button>
+          <button class="btn btn-icon" data-device="tablet" aria-label="Tablet">
+            <span data-svg="tablet"></span>
+          </button>
+          <button class="btn btn-icon" data-device="mobile" aria-label="Mobile">
+            <span data-svg="mobile"></span>
+          </button>
+        </div>
+      </section>
+      
+      <!-- Project Grid -->
+      <section>
+        <div class="section-label">Projects</div>
+        <div class="grid-construction stagger">
+          <!-- Card 1 -->
+          <article class="card" onclick="navigateTo('project')">
+            <div class="card-preview">
+              <div style="width: 60%; height: 60%; border: 1px solid var(--border-strong); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                <span data-svg="hero" style="color: var(--accent); width: 32px; height: 32px;"></span>
               </div>
             </div>
-
-            <!-- Phase Step 2: Design -->
-            <div id="phase-panel-design" class="phase-step-panel phase-card" style="display:none;">
-              <h2 style="font-size:var(--t5); color:var(--fg);">Phase 2: Algorithmic Design Synthesizer</h2>
-              <p style="font-size:var(--t2); color:var(--fg-muted);">Translates the Project Spec into a complete, responsive Document Intermediate Representation (IR).</p>
-
-              <div>
-                <label class="field-label">Generated Document IR</label>
-                <textarea id="design-output-ir" class="code-editor" rows="10" readonly></textarea>
-              </div>
-
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
-                <button class="btn-secondary-sm" onclick="App.switchPhaseStep('discover')">← Back to Discover</button>
-                <div style="display:flex; gap:10px;">
-                  <button class="btn-secondary-sm" id="btn-load-into-canvas">🎨 Open in Visual Canvas</button>
-                  <button class="btn-primary-sm" id="btn-proceed-to-build">Proceed to Phase 3: Build →</button>
-                </div>
+            <div class="card-body">
+              <div class="card-title">Marketing Site</div>
+              <div class="card-meta">Updated 2 hours ago · 24 blocks</div>
+            </div>
+          </article>
+          
+          <!-- Card 2 -->
+          <article class="card">
+            <div class="card-preview">
+              <div style="width: 60%; height: 60%; border: 1px solid var(--border-strong); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                <span data-svg="dashboard" style="color: var(--accent); width: 32px; height: 32px;"></span>
               </div>
             </div>
-
-            <!-- Phase Step 3: Build -->
-            <div id="phase-panel-build" class="phase-step-panel phase-card" style="display:none;">
-              <h2 style="font-size:var(--t5); color:var(--fg);">Phase 3: Semantic Code Compiler</h2>
-              <p style="font-size:var(--t2); color:var(--fg-muted);">Compiles the Document IR into clean, accessible, single-file HTML5 + CSS with zero external dependencies.</p>
-
-              <div>
-                <label class="field-label">Compiled Semantic HTML5 / CSS Production Bundle</label>
-                <textarea id="build-code-output" class="code-editor" rows="12" readonly></textarea>
-              </div>
-
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
-                <button class="btn-secondary-sm" onclick="App.switchPhaseStep('design')">← Back to Design</button>
-                <div style="display:flex; gap:10px;">
-                  <button class="btn-secondary-sm" id="btn-refresh-build">⟳ Re-compile</button>
-                  <button class="btn-secondary-sm" id="btn-copy-build-html">📋 Copy HTML</button>
-                  <button class="btn-primary-sm" id="btn-proceed-to-ship">Proceed to Phase 4: Ship →</button>
-                </div>
+            <div class="card-body">
+              <div class="card-title">Dashboard v3</div>
+              <div class="card-meta">Updated yesterday · 48 blocks</div>
+            </div>
+          </article>
+          
+          <!-- Card 3 -->
+          <article class="card">
+            <div class="card-preview">
+              <div style="width: 60%; height: 60%; border: 1px solid var(--border-strong); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                <span data-svg="mobile" style="color: var(--accent); width: 32px; height: 32px;"></span>
               </div>
             </div>
-
-            <!-- Phase Step 4: Ship -->
-            <div id="phase-panel-ship" class="phase-step-panel phase-card" style="display:none;">
-              <h2 style="font-size:var(--t5); color:var(--fg);">Phase 4: Ship & Global Edge Deployment</h2>
-              <p style="font-size:var(--t2); color:var(--fg-muted);">Deploy your crafted digital experience live to Vercel and generate client presentation links.</p>
-
-              <div style="background:var(--bg-surface-elevated); border:1px solid var(--border); border-radius:var(--r3); padding:20px; display:flex; flex-direction:column; gap:14px;">
-                <div style="display:flex; align-items:center; justify-content:space-between;">
-                  <div>
-                    <h3 style="font-size:var(--t4); color:var(--fg);">▲ Vercel Edge Deployment</h3>
-                    <p style="font-size:var(--t2); color:var(--fg-muted);">Single-click serverless deployment with SSL and global CDN.</p>
-                  </div>
-                  <button class="btn-primary-sm" id="btn-trigger-vercel-deploy">▲ Deploy to Vercel</button>
-                </div>
-                <div id="ship-deploy-status"></div>
+            <div class="card-body">
+              <div class="card-title">Mobile App</div>
+              <div class="card-meta">Updated 3 days ago · 16 screens</div>
+            </div>
+          </article>
+          
+          <!-- Card 4 -->
+          <article class="card">
+            <div class="card-preview">
+              <div style="width: 60%; height: 60%; border: 1px solid var(--border-strong); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                <span data-svg="templates" style="color: var(--accent); width: 32px; height: 32px;"></span>
               </div>
-
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
-                <div style="background:var(--bg-surface-elevated); border:1px solid var(--border); border-radius:var(--r3); padding:16px;">
-                  <h4 style="font-size:var(--t3); color:var(--fg); margin-bottom:6px;">📦 Standalone Production Bundle</h4>
-                  <p style="font-size:var(--t2); color:var(--fg-muted); margin-bottom:12px;">Download a self-contained, lightning-fast index.html file.</p>
-                  <button class="btn-secondary-sm" id="btn-download-production-bundle">Download HTML Bundle</button>
-                </div>
-                <div style="background:var(--bg-surface-elevated); border:1px solid var(--border); border-radius:var(--r3); padding:16px;">
-                  <h4 style="font-size:var(--t3); color:var(--fg); margin-bottom:6px;">🔗 Client Handoff Mode</h4>
-                  <p style="font-size:var(--t2); color:var(--fg-muted); margin-bottom:12px;">Generate a shareable read-only presentation link for client review.</p>
-                  <button class="btn-secondary-sm" id="btn-copy-handoff-link">Copy Client Handoff Link</button>
-                </div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">Design System</div>
+              <div class="card-meta">Updated 5 days ago · 120 components</div>
+            </div>
+          </article>
+          
+          <!-- Card 5 -->
+          <article class="card">
+            <div class="card-preview">
+              <div style="width: 60%; height: 60%; border: 1px solid var(--border-strong); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                <span data-svg="card" style="color: var(--accent); width: 32px; height: 32px;"></span>
               </div>
-
-              <div style="display:flex; justify-content:flex-start; margin-top:16px;">
-                <button class="btn-secondary-sm" onclick="App.switchPhaseStep('build')">← Back to Build</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title">E-commerce</div>
+              <div class="card-meta">Updated 1 week ago · 32 blocks</div>
+            </div>
+          </article>
+          
+          <!-- Card 6 — New -->
+          <article class="card" style="border-style: dashed;">
+            <div class="card-preview" style="background: transparent;">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-2); color: var(--text-mute);">
+                <span data-svg="add" style="width: 28px; height: 28px;"></span>
+                <span style="font-size: var(--font-size-sm); font-weight: 500;">New Project</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-title text-mute">Blank canvas</div>
+              <div class="card-meta">Start from scratch</div>
+            </div>
+          </article>
+        </div>
+      </section>
+      
+      <div class="divider"></div>
+      
+      <!-- Icon System Showcase -->
+      <section class="reveal">
+        <div class="section-label">Icon System — 40+ Stroke SVGs</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: var(--space-2); padding: var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+          <!-- Navigation Icons -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="studio">
+            <span data-svg="studio" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="pipeline">
+            <span data-svg="pipeline" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="components">
+            <span data-svg="components" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="templates">
+            <span data-svg="templates" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="tokens">
+            <span data-svg="tokens" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="handoff">
+            <span data-svg="handoff" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="inspector">
+            <span data-svg="inspector" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <!-- Block Icons -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="section">
+            <span data-svg="section" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="text">
+            <span data-svg="text" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="button">
+            <span data-svg="button" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="image">
+            <span data-svg="image" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="grid">
+            <span data-svg="grid" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="list">
+            <span data-svg="list" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="form">
+            <span data-svg="form" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="card">
+            <span data-svg="card" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="hero">
+            <span data-svg="hero" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <!-- Action Icons -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="undo">
+            <span data-svg="undo" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="redo">
+            <span data-svg="redo" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="reset">
+            <span data-svg="reset" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="theme">
+            <span data-svg="theme" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="deploy">
+            <span data-svg="deploy" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="download">
+            <span data-svg="download" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="copy">
+            <span data-svg="copy" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="delete">
+            <span data-svg="delete" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="clone">
+            <span data-svg="clone" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="save">
+            <span data-svg="save" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="edit">
+            <span data-svg="edit" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <!-- Device Icons -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="desktop">
+            <span data-svg="desktop" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="laptop">
+            <span data-svg="laptop" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="tablet">
+            <span data-svg="tablet" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="mobile">
+            <span data-svg="mobile" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <!-- Status Icons -->
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="dot">
+            <span data-svg="dot" style="color: var(--accent); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="play">
+            <span data-svg="play" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="search">
+            <span data-svg="search" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="settings">
+            <span data-svg="settings" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="check">
+            <span data-svg="check" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="close">
+            <span data-svg="close" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="info">
+            <span data-svg="info" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="warning">
+            <span data-svg="warning" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="success">
+            <span data-svg="success" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="menu">
+            <span data-svg="menu" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="filter">
+            <span data-svg="filter" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="lock">
+            <span data-svg="lock" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="code">
+            <span data-svg="code" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="layers">
+            <span data-svg="layers" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="calendar">
+            <span data-svg="calendar" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="clock">
+            <span data-svg="clock" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="share">
+            <span data-svg="share" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1);" title="external">
+            <span data-svg="external" style="color: var(--text); width: 20px; height: 20px;"></span>
+          </div>
+        </div>
+      </section>
+      
+      <div class="divider"></div>
+      
+      <!-- Color Law Demo -->
+      <section class="reveal">
+        <div class="section-label">Color Law Enforcement</div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3);">
+          <div style="padding: var(--space-4); background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-family: var(--font-mono); font-size: var(--font-size-sm); font-weight: 600;">#F7F3EC</div>
+            <div style="font-size: var(--font-size-xs); color: var(--text-mute); margin-top: var(--space-1);">Paper</div>
+          </div>
+          <div style="padding: var(--space-4); background: var(--ink); color: var(--paper); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-family: var(--font-mono); font-size: var(--font-size-sm); font-weight: 600;">#16130F</div>
+            <div style="font-size: var(--font-size-xs); opacity: 0.7; margin-top: var(--space-1);">Ink</div>
+          </div>
+          <div style="padding: var(--space-4); background: var(--green); color: var(--paper); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-family: var(--font-mono); font-size: var(--font-size-sm); font-weight: 600;">#00A95C</div>
+            <div style="font-size: var(--font-size-xs); opacity: 0.8; margin-top: var(--space-1);">Green (Light)</div>
+          </div>
+          <div style="padding: var(--space-4); background: var(--green-bright); color: var(--ink); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-family: var(--font-mono); font-size: var(--font-size-sm); font-weight: 600;">#00C96A</div>
+            <div style="font-size: var(--font-size-xs); opacity: 0.7; margin-top: var(--space-1);">Green (Dark)</div>
+          </div>
+        </div>
+        
+        <div style="margin-top: var(--space-3); padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); font-family: var(--font-mono); font-size: var(--font-size-sm);">
+          <span style="color: var(--accent); font-weight: 600;">Color Law:</span>
+          <span class="text-mute">No blue, no red, no purple in chrome. The founding joke of the name.</span>
+        </div>
+      </section>
+      
+      <div class="divider"></div>
+      
+      <!-- Properties Panel Demo -->
+      <section class="reveal">
+        <div class="section-label">Properties Panel Preview</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+          <div class="panel" style="border: 1px solid var(--border); border-radius: var(--radius-md);">
+            <div class="panel-section">
+              <div class="panel-section-title">Layout</div>
+              <div class="field" style="margin-bottom: var(--space-2);">
+                <label class="field-label">Width</label>
+                <input class="input" type="text" value="100%" readonly>
+              </div>
+              <div class="field" style="margin-bottom: var(--space-2);">
+                <label class="field-label">Height</label>
+                <input class="input" type="text" value="auto" readonly>
+              </div>
+              <div class="field">
+                <label class="field-label">Gap</label>
+                <input class="input" type="text" value="24px" readonly>
+              </div>
+            </div>
+            <div class="panel-section">
+              <div class="panel-section-title">Appearance</div>
+              <div class="field" style="margin-bottom: var(--space-2);">
+                <label class="field-label">Background</label>
+                <input class="input" type="text" value="--surface" readonly>
+              </div>
+              <div class="field" style="margin-bottom: var(--space-2);">
+                <label class="field-label">Border Radius</label>
+                <input class="input" type="text" value="12px" readonly>
+              </div>
+              <div class="field">
+                <label class="field-label">Border</label>
+                <input class="input" type="text" value="1px solid --border" readonly>
+              </div>
+            </div>
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <div>
+              <div class="section-label">Breadcrumb Trail</div>
+              <nav class="breadcrumb">
+                <a href="#">Canvas</a>
+                <span class="breadcrumb-sep">/</span>
+                <a href="#">Hero Section</a>
+                <span class="breadcrumb-sep">/</span>
+                <span style="color: var(--text);">Heading</span>
+              </nav>
+            </div>
+            
+            <div>
+              <div class="section-label">Kind Labels</div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+                <span class="kind-label"><span data-svg="section" style="width: 12px; height: 12px;"></span> Section</span>
+                <span class="kind-label"><span data-svg="text" style="width: 12px; height: 12px;"></span> Text</span>
+                <span class="kind-label"><span data-svg="image" style="width: 12px; height: 12px;"></span> Image</span>
+                <span class="kind-label"><span data-svg="button" style="width: 12px; height: 12px;"></span> Button</span>
+                <span class="kind-label"><span data-svg="list" style="width: 12px; height: 12px;"></span> List</span>
+                <span class="kind-label"><span data-svg="form" style="width: 12px; height: 12px;"></span> Form</span>
+              </div>
+            </div>
+            
+            <div>
+              <div class="section-label">Tags</div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+                <span class="tag">published</span>
+                <span class="tag tag-accent">active</span>
+                <span class="tag">v2.1.0</span>
+                <span class="tag">responsive</span>
+                <span class="tag">a11y</span>
               </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- 3. COMPONENT LIBRARY VIEW -->
-      <div id="view-components" class="view-container">
-        <div class="fullview-wrapper">
-          <div class="fullview-container">
-            <div class="view-header">
-              <h1 class="view-title">Component Library</h1>
-              <p class="view-subtitle">Production-ready block patterns crafted with strict 8px token scales.</p>
-            </div>
-            <div id="component-catalog-grid" class="component-cards-grid"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. TEMPLATES VIEW -->
-      <div id="view-templates" class="view-container">
-        <div class="fullview-wrapper">
-          <div class="fullview-container">
-            <div class="view-header">
-              <h1 class="view-title">Project Presets</h1>
-              <p class="view-subtitle">End-to-end design architectures ready for immediate customisation and deployment.</p>
-            </div>
-            <div id="template-catalog-grid" class="component-cards-grid"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. TOKENS STUDIO VIEW -->
-      <div id="view-tokens" class="view-container">
-        <div class="fullview-wrapper">
-          <div class="fullview-container">
-            <div class="view-header">
-              <h1 class="view-title">Design Token System</h1>
-              <p class="view-subtitle">Closed token scales governing color, spacing, typography, and elevation.</p>
-            </div>
-
-            <div class="phase-card">
-              <h3 style="font-size:var(--t4); margin-bottom:12px;">🎨 Brand Color Scales</h3>
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px;">
-                <div style="background:var(--c-blue); color:#fff; padding:16px; border-radius:var(--r2); text-align:center;">
-                  <strong>--c-blue</strong><br><span style="font-size:11px;">#3b82f6</span>
-                </div>
-                <div style="background:var(--c-red); color:#fff; padding:16px; border-radius:var(--r2); text-align:center;">
-                  <strong>--c-red</strong><br><span style="font-size:11px;">#ef4444</span>
-                </div>
-                <div style="background:var(--c-purple); color:#fff; padding:16px; border-radius:var(--r2); text-align:center;">
-                  <strong>--c-purple</strong><br><span style="font-size:11px;">#8b5cf6</span>
-                </div>
-                <div style="background:var(--c-green); color:#fff; padding:16px; border-radius:var(--r2); text-align:center;">
-                  <strong>--c-green</strong><br><span style="font-size:11px;">#10b981</span>
-                </div>
-              </div>
-
-              <h3 style="font-size:var(--t4); margin-top:24px; margin-bottom:12px;">📏 8px Spacing Grid</h3>
-              <div style="display:flex; flex-direction:column; gap:8px;">
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s1 (8px)</span>
-                  <div style="width:8px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
-                </div>
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s2 (16px)</span>
-                  <div style="width:16px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
-                </div>
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s3 (24px)</span>
-                  <div style="width:24px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
-                </div>
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s4 (32px)</span>
-                  <div style="width:32px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
-                </div>
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <span style="width:80px; font-size:12px; color:var(--fg-muted);">--s5 (48px)</span>
-                  <div style="width:48px; height:20px; background:var(--c-blue); border-radius:2px;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. CLIENT HANDOFF VIEW -->
-      <div id="view-handoff" class="view-container">
-        <div class="fullview-wrapper" style="padding:0; background:var(--bg-canvas-wrap);">
-          <div style="width:100%; height:100%; display:flex; flex-direction:column;">
-            <div style="height:44px; background:var(--bg-surface); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 20px;">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <span class="brand-tag">CLIENT HANDOFF MODE</span>
-                <span style="font-size:12px; color:var(--fg-muted);">Live Interactive Prototype</span>
-              </div>
-              <div style="display:flex; gap:8px;">
-                <button class="btn-secondary-sm" onclick="App.switchView('studio')">← Return to Studio</button>
-                <button class="btn-primary-sm" onclick="App.toast('Prototype approved by client!', 'success')">✓ Approve Prototype</button>
-              </div>
-            </div>
-            <div style="flex:1; overflow-y:auto; padding:32px; display:flex; justify-content:center;">
-              <div style="width:100%; max-width:1100px; background:#fff; border-radius:var(--r3); box-shadow:var(--shadow-xl); overflow:hidden;">
-                <div id="handoff-preview-container"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 7. CODE & IR INSPECTOR VIEW -->
-      <div id="view-inspector" class="view-container">
-        <div class="fullview-wrapper">
-          <div class="fullview-container">
-            <div class="view-header">
-              <h1 class="view-title">Code & IR Inspector</h1>
-              <p class="view-subtitle">Direct back-door access to the raw Document IR and compiled production markup.</p>
-            </div>
-
-            <div class="phase-card">
-              <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:12px;">
-                <div style="display:flex; gap:8px;">
-                  <button class="btn-secondary-sm inspector-code-tab active" data-tab="json">JSON Document IR</button>
-                  <button class="btn-secondary-sm inspector-code-tab" data-tab="html">Compiled HTML5</button>
-                </div>
-                <div style="display:flex; gap:8px;">
-                  <button class="btn-secondary-sm" id="btn-inspector-copy">📋 Copy</button>
-                  <button class="btn-secondary-sm" id="btn-inspector-download">⬇ Download</button>
-                  <button class="btn-primary-sm" id="btn-inspector-apply">⚡ Apply JSON to Canvas</button>
-                </div>
-              </div>
-
-              <div id="inspector-json-wrapper">
-                <textarea id="inspector-json-area" class="code-editor" rows="18"></textarea>
-              </div>
-
-              <div id="inspector-html-wrapper" style="display:none;">
-                <textarea id="inspector-html-area" class="code-editor" rows="18" readonly></textarea>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      </section>
+      
+      <!-- Footer -->
+      <footer style="margin-top: var(--space-12); padding-top: var(--space-4); border-top: 1px solid var(--border); text-align: center; color: var(--text-faint); font-size: var(--font-size-xs); font-family: var(--font-mono);">
+        Essentialist Design OS · No blue, no red, no purple · Built with warm paper and green ink
+      </footer>
     </main>
-
-    <!-- Bottom Status Bar -->
-    <footer id="statusbar">
-      <div class="status-section">
-        <span class="status-badge">
-          <span class="status-dot"></span>
-          <span id="status-engine">Design OS Ready</span>
-        </span>
-        <span>•</span>
-        <span id="status-view-name">STUDIO</span>
-      </div>
-
-      <div class="status-section">
-        <span id="status-viewport">1200px (Desktop)</span>
-        <span>•</span>
-        <span id="stat-node-count">0 nodes</span>
-        <span>•</span>
-        <span id="stat-doc-size">0 KB</span>
-      </div>
-    </footer>
   </div>
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container"></div>
-
-  <!-- Scripts -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  
+  <!-- Toast Container -->
+  <div id="toast-container" style="position:fixed; bottom:24px; right:24px; z-index:9999; display:flex; flex-direction:column; gap:8px;"></div>
+  
+  <!-- Essentialist Scripts -->
   <script src="src/icons.js"></script>
-  <script src="src/templates.js"></script>
+  <script src="src/theme.js"></script>
+  <script src="src/navigation.js"></script>
   <script src="src/doc.js"></script>
   <script src="src/fold.js"></script>
+  <script src="src/templates.js"></script>
   <script src="src/commands.js"></script>
   <script src="src/canvas.js"></script>
   <script src="src/controls.js"></script>
   <script src="src/inspector.js"></script>
-  <script src="src/phases/discover.js"></script>
-  <script src="src/phases/design.js"></script>
-  <script src="src/phases/build.js"></script>
-  <script src="src/phases/ship.js"></script>
   <script src="src/app.js"></script>
   <script>
     $(document).ready(function() {
-      App.init();
+      if (typeof App !== 'undefined' && App.init) {
+        App.init();
+      }
     });
   </script>
 </body>

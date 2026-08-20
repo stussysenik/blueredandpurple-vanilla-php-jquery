@@ -31,5 +31,5 @@ if ($route === 'api') {
 }
 
 // Serve the comprehensive web application
-readfile(__DIR__ . '/index.html');
+readfile(__DIR__ . '/app.html');
 exit;

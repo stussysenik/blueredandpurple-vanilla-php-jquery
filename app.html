@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueWorldAndRed — Design OS</title>
+  <meta name="description" content="Visual design system platform. Build, deploy, manage interfaces.">
+  
+  <!-- Essentialist CSS Stack -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/essentialist.css">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- ═══ Topbar ═══ -->
+    <header id="topbar">
+      <div class="brand-section">
+        <a href="index.php" class="brand-badge">
+          <span class="brand-logo-icon">
+            <span class="icon"><span data-svg="logo"></span></span>
+          </span>
+          <span>BlueWorldAndRed</span>
+        </a>
+        <span class="brand-tag">Design OS</span>
+      </div>
+      
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-view="studio">
+          <span class="icon"><span data-svg="studio"></span></span> Studio
+        </button>
+        <button class="nav-tab" data-view="pipeline">
+          <span class="icon"><span data-svg="pipeline"></span></span> Pipeline
+        </button>
+        <button class="nav-tab" data-view="components">
+          <span class="icon"><span data-svg="components"></span></span> Components
+        </button>
+        <button class="nav-tab" data-view="templates">
+          <span class="icon"><span data-svg="templates"></span></span> Templates
+        </button>
+        <button class="nav-tab" data-view="inspector">
+          <span class="icon"><span data-svg="inspector"></span></span> Inspector
+        </button>
+        <button class="nav-tab" data-view="handoff">
+          <span class="icon"><span data-svg="handoff"></span></span> Handoff
+        </button>
+      </nav>
+      
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-undo" title="Undo (Ctrl+Z)">
+          <span class="icon"><span data-svg="undo"></span></span>
+        </button>
+        <button class="icon-btn" id="btn-redo" title="Redo (Ctrl+Shift+Z)">
+          <span class="icon"><span data-svg="redo"></span></span>
+        </button>
+        <button class="icon-btn" id="btn-reset-doc" title="Reset">
+          <span class="icon"><span data-svg="reset"></span></span>
+        </button>
+        <button class="icon-btn" id="btn-toggle-theme" title="Toggle theme">
+          <span class="icon"><span data-svg="theme"></span></span>
+        </button>
+        <button class="btn-primary-sm" id="btn-deploy">
+          <span class="icon"><span data-svg="deploy"></span></span> Deploy
+        </button>
+      </div>
+    </header>
+    
+    <!-- ═══ Workspace ═══ -->
+    <div id="workspace">
+      <!-- Studio View -->
+      <div id="view-studio" class="view-container active">
+        <aside id="sidebar-left">
+          <div class="panel-header">
+            <span>Blocks</span>
+          </div>
+          <div class="panel-body">
+            <div class="palette-grid">
+              <button class="palette-item" data-add="section">
+                <span class="icon"><span data-svg="section"></span></span> Section
+              </button>
+              <button class="palette-item" data-add="text">
+                <span class="icon"><span data-svg="text"></span></span> Text
+              </button>
+              <button class="palette-item" data-add="image">
+                <span class="icon"><span data-svg="image"></span></span> Image
+              </button>
+              <button class="palette-item" data-add="button">
+                <span class="icon"><span data-svg="button"></span></span> Button
+              </button>
+              <button class="palette-item" data-add="grid">
+                <span class="icon"><span data-svg="grid"></span></span> Grid
+              </button>
+              <button class="palette-item" data-add="list">
+                <span class="icon"><span data-svg="list"></span></span> List
+              </button>
+              <button class="palette-item" data-add="form">
+                <span class="icon"><span data-svg="form"></span></span> Form
+              </button>
+              <button class="palette-item" data-add="card">
+                <span class="icon"><span data-svg="card"></span></span> Card
+              </button>
+              <button class="palette-item" data-add="hero">
+                <span class="icon"><span data-svg="hero"></span></span> Hero
+              </button>
+              <button class="palette-item" data-add="nav">
+                <span class="icon"><span data-svg="nav"></span></span> Nav
+              </button>
+              <button class="palette-item" data-add="footer">
+                <span class="icon"><span data-svg="footer"></span></span> Footer
+              </button>
+            </div>
+            
+            <div class="panel-header" style="margin-top: 16px;">
+              <span>Layers</span>
+            </div>
+            <div id="layer-tree"></div>
+          </div>
+        </aside>
+        
+        <main id="canvas-stage">
+          <div class="stage-toolbar">
+            <div class="device-switcher">
+              <button class="device-btn active" data-device="desktop">
+                <span class="icon"><span data-svg="desktop"></span></span>
+              </button>
+              <button class="device-btn" data-device="laptop">
+                <span class="icon"><span data-svg="laptop"></span></span>
+              </button>
+              <button class="device-btn" data-device="tablet">
+                <span class="icon"><span data-svg="tablet"></span></span>
+              </button>
+              <button class="device-btn" data-device="mobile">
+                <span class="icon"><span data-svg="mobile"></span></span>
+              </button>
+            </div>
+            <span id="breadcrumb-trail">Canvas</span>
+            <div class="zoom-controls">
+              <span id="zoom-level">100%</span>
+              <button class="icon-btn" style="width:24px;height:24px;"><span class="icon" style="font-size:12px;"><span data-svg="remove"></span></span></button>
+              <button class="icon-btn" style="width:24px;height:24px;"><span class="icon" style="font-size:12px;"><span data-svg="add"></span></span></button>
+            </div>
+          </div>
+          
+          <div id="canvas-viewport-wrapper">
+            <div id="canvas-frame" class="device-desktop">
+              <div id="canvas"></div>
+            </div>
+          </div>
+        </main>
+        
+        <aside id="sidebar-right">
+          <div class="panel-header">
+            <span>Properties</span>
+          </div>
+          <div class="panel-body" id="inspector-panel">
+            <p style="color: var(--fg-faint); font-size: 12px; text-align: center; padding: 24px 0;">
+              Select an element to edit its properties
+            </p>
+          </div>
+        </aside>
+      </div>
+      
+      <!-- Pipeline View -->
+      <div id="view-pipeline" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">Pipeline</h1>
+              <p class="view-subtitle">From design to production in four steps</p>
+            </div>
+            
+            <div class="stepper-nav">
+              <div class="step-card active" data-step="discover">
+                <div class="step-number">1</div>
+                <div class="step-name">Discover</div>
+                <div class="step-desc">Define requirements</div>
+              </div>
+              <div class="step-card" data-step="design">
+                <div class="step-number">2</div>
+                <div class="step-name">Design</div>
+                <div class="step-desc">Visual direction</div>
+              </div>
+              <div class="step-card" data-step="build">
+                <div class="step-number">3</div>
+                <div class="step-name">Build</div>
+                <div class="step-desc">Generate code</div>
+              </div>
+              <div class="step-card" data-step="ship">
+                <div class="step-number">4</div>
+                <div class="step-name">Ship</div>
+                <div class="step-desc">Deploy to edge</div>
+              </div>
+            </div>
+            
+            <div id="phase-panel-discover" class="phase-step-panel">
+              <div class="phase-card">
+                <h3 style="margin-bottom: 16px;">Project Discovery</h3>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="field-label">Project Name</label>
+                    <input class="field-input" id="field-project-name" placeholder="My awesome project">
+                  </div>
+                  <div class="form-group">
+                    <label class="field-label">Industry</label>
+                    <select class="field-select" id="field-industry">
+                      <option>SaaS</option>
+                      <option>E-commerce</option>
+                      <option>Agency</option>
+                      <option>Portfolio</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="form-control-full">
+                    <label class="field-label">Description</label>
+                    <textarea class="field-textarea" id="field-description" placeholder="What are you building?"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div id="phase-panel-design" class="phase-step-panel" style="display:none">
+              <div class="phase-card">
+                <h3 style="margin-bottom: 16px;">Design Direction</h3>
+                <p style="color: var(--fg-muted);">Choose your visual approach for this project.</p>
+                <div class="form-grid" style="margin-top: 16px;">
+                  <div class="form-group">
+                    <label class="field-label">Style</label>
+                    <select class="field-select" id="field-style">
+                      <option>Minimal</option>
+                      <option>Bold</option>
+                      <option>Editorial</option>
+                      <option>Playful</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="field-label">Content Density</label>
+                    <select class="field-select" id="field-density">
+                      <option>Compact</option>
+                      <option>Comfortable</option>
+                      <option>Spacious</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div id="phase-panel-build" class="phase-step-panel" style="display:none">
+              <div class="phase-card">
+                <h3 style="margin-bottom: 16px;">Build Output</h3>
+                <p style="color: var(--fg-muted);">Configure your build settings.</p>
+                <div class="form-grid" style="margin-top: 16px;">
+                  <div class="form-group">
+                    <label class="field-label">Framework</label>
+                    <select class="field-select" id="field-framework">
+                      <option>Vanilla HTML</option>
+                      <option>React</option>
+                      <option>Vue</option>
+                      <option>Astro</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="field-label">CSS Approach</label>
+                    <select class="field-select" id="field-css">
+                      <option>Essentialist Tokens</option>
+                      <option>Tailwind</option>
+                      <option>CSS Modules</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div id="phase-panel-ship" class="phase-step-panel" style="display:none">
+              <div class="phase-card">
+                <h3 style="margin-bottom: 16px;">Deploy</h3>
+                <p style="color: var(--fg-muted);">Ship your project to production.</p>
+                <div style="margin-top: 16px; display: flex; gap: 12px;">
+                  <button class="btn-primary-sm" id="btn-deploy-preview">
+                    <span class="icon"><span data-svg="deploy"></span></span> Deploy Preview
+                  </button>
+                  <button class="btn-secondary-sm" id="btn-deploy-production">
+                    <span class="icon"><span data-svg="deploy"></span></span> Deploy to Production
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Components View -->
+      <div id="view-components" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">Components</h1>
+              <p class="view-subtitle">Reusable building blocks for your projects</p>
+            </div>
+            <div id="component-catalog-grid" class="component-cards-grid"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Templates View -->
+      <div id="view-templates" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">Templates</h1>
+              <p class="view-subtitle">Start with a pre-built project</p>
+            </div>
+            <div id="template-catalog-grid" class="component-cards-grid"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Inspector View -->
+      <div id="view-inspector" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">Inspector</h1>
+              <p class="view-subtitle">View and export your document structure</p>
+            </div>
+            <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+              <button class="inspector-code-tab active" data-tab="json">JSON</button>
+              <button class="inspector-code-tab" data-tab="html">HTML</button>
+              <button class="inspector-code-tab" data-tab="tree">Tree</button>
+            </div>
+            <pre class="code-editor" id="inspector-code" style="min-height: 400px; white-space: pre-wrap;"></pre>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Handoff View -->
+      <div id="view-handoff" class="view-container">
+        <div class="fullview-wrapper">
+          <div class="fullview-container">
+            <div class="view-header">
+              <h1 class="view-title">Handoff</h1>
+              <p class="view-subtitle">Production-ready preview for developers</p>
+            </div>
+            <div id="handoff-preview-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- ═══ Status Bar ═══ -->
+    <footer id="statusbar">
+      <div class="status-section">
+        <span class="status-badge"><span class="status-dot"></span> Ready</span>
+        <span id="status-view-name">STUDIO</span>
+      </div>
+      <div class="status-section">
+        <span id="stat-node-count">0 nodes</span>
+        <span id="stat-doc-size">0 KB</span>
+      </div>
+    </footer>
+  </div>
+  
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+  
+  <!-- Essentialist Scripts -->
+  <script src="src/icons.js"></script>
+  <script src="src/theme.js"></script>
+  <script src="src/navigation.js"></script>
+  
+  <!-- App Scripts (order matters) -->
+  <script src="src/templates.js"></script>
+  <script src="src/doc.js"></script>
+  <script src="src/fold.js"></script>
+  <script src="src/commands.js"></script>
+  <script src="src/canvas.js"></script>
+  <script src="src/controls.js"></script>
+  <script src="src/inspector.js"></script>
+  <script src="src/store.js"></script>
+  <script src="src/phases/discover.js"></script>
+  <script src="src/phases/design.js"></script>
+  <script src="src/phases/build.js"></script>
+  <script src="src/phases/ship.js"></script>
+  
+  <!-- Main app coordinator (must be last) -->
+  <script src="src/app.js"></script>
+</body>
+</html>

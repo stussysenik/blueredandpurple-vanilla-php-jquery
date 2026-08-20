@@ -373,8 +373,9 @@
       // Render SVG icons
       $("[data-svg]").each(function () {
         const name = $(this).data("svg");
-        if (typeof svg === "function" && svg(name)) {
-          $(this).html(svg(name));
+        const iconHtml = (typeof svg === "function" && svg(name)) || '';
+        if (iconHtml) {
+          $(this).html(iconHtml);
         }
       });
       StoreApp.init();

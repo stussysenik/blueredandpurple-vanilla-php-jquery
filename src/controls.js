@@ -14,8 +14,12 @@ const Controls = {
   ],
 
   init() {
-    Controls.renderPalette();
-    Controls.updateLayerTree();
+    if ($("#palette-container").length) {
+      Controls.renderPalette();
+    }
+    if ($("#layer-tree-container").length) {
+      Controls.updateLayerTree();
+    }
     Controls.bindEvents();
   },
 
@@ -31,8 +35,9 @@ const Controls = {
     // Render SVG icons in palette
     $("#palette-container [data-svg]").each(function () {
       const name = $(this).data("svg");
-      if (typeof svg === "function" && svg(name)) {
-        $(this).html(svg(name));
+      const iconHtml = (typeof svg === "function" && svg(name)) || '';
+      if (iconHtml) {
+        $(this).html(iconHtml);
       }
     });
   },
@@ -44,10 +49,13 @@ const Controls = {
   },
 
   showProps(nodeId) {
+    const $container = $("#prop-list-container");
+    if (!$container.length) return;
+
     const node = Doc.findNode(nodeId);
     if (!node) {
-      $("#prop-list-container").html(`
-        <div style="padding: 24px; text-align: center; color: var(--fg-muted);">
+      $container.html(`
+        <div style="padding: 24px; text-align: center; color: var(--text-mute);">
           Select an element on the canvas to configure tokens and properties.
         </div>
       `);
@@ -236,25 +244,25 @@ const Controls = {
       `;
     }
 
-    $("#prop-list-container").html(html);
+    $container.html(html);
 
     // Bind property changes
-    $("#prop-list-container [data-prop]").on("change input", function () {
+    $container.find("[data-prop]").on("change input", function () {
       const key = $(this).data("prop");
       const val = $(this).val();
       run("prop:set", nodeId, key, val);
     });
 
-    $("#prop-text-val").on("input", function () {
+    $container.find("#prop-text-val").on("input", function () {
       const val = $(this).val();
       run("text:set", nodeId, val);
     });
 
     // Bind node actions
-    $("#btn-node-up").on("click", function () { run("block:move", nodeId, "up"); });
-    $("#btn-node-down").on("click", function () { run("block:move", nodeId, "down"); });
-    $("#btn-node-dup").on("click", function () { run("block:duplicate", nodeId); });
-    $("#btn-node-del").on("click", function () {
+    $container.find("#btn-node-up").on("click", function () { run("block:move", nodeId, "up"); });
+    $container.find("#btn-node-down").on("click", function () { run("block:move", nodeId, "down"); });
+    $container.find("#btn-node-dup").on("click", function () { run("block:duplicate", nodeId); });
+    $container.find("#btn-node-del").on("click", function () {
       Canvas.selected = null;
       run("block:remove", nodeId);
       Controls.showProps(null);
@@ -262,8 +270,12 @@ const Controls = {
   },
 
   bindEvents() {
-    // Add block from palette
-    $("#palette-container").on("click", "[data-add]", function () {
+    // Add block from palette (delegated)
+    $(document).on("click", "#palette-container [data-add]", function () {
+      if (!Doc.current) {
+        App.toast("No document loaded", "error");
+        return;
+      }
       const kind = $(this).data("add");
       let parentId = Canvas.selected;
       if (!parentId) {
@@ -276,11 +288,11 @@ const Controls = {
         }
       }
       run("block:add", parentId, kind);
-      App.toast(`Added ${kind} block`, "success");
+      App.toast("Added " + kind + " block", "success");
     });
 
-    // Layer tree selection
-    $("#layer-tree-container").on("click", ".tree-node", function (e) {
+    // Layer tree selection (delegated)
+    $(document).on("click", "#layer-tree-container .tree-node", function (e) {
       e.stopPropagation();
       const id = $(this).data("id");
       Canvas.select(id);
@@ -323,7 +335,11 @@ function _getIconForKind(kind) {
     form: "form"
   };
   const iconName = map[kind] || "dot";
-  return typeof svg === "function" ? `<span class="icon icon-sm" style="opacity:0.5">${svg(iconName)}</span>` : "•";
+  if (typeof svg === "function") {
+    const iconHtml = svg(iconName);
+    return iconHtml ? `<span class="icon icon-sm" style="opacity:0.5">${iconHtml}</span>` : "•";
+  }
+  return "•";
 }
 
 function _escapeHtml(str) {

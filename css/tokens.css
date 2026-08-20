@@ -1,324 +1,211 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   BlueWorldAndRed — Design Tokens
-   Essentialist · Lightweight · Color-Law Compliant
-   
-   Color Law: Chrome NEVER uses blue, red, or purple.
-   Allowed: yellow→orange→green (15°–180°) + achromatic ink tints.
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════
+   Essentialist Design System — Tokens
+   Color Law: No blue, red, or purple in chrome.
+   The founding joke of the name.
+   ═══════════════════════════════════════════════════════════ */
 
-/* ── Base Grid & Units ───────────────────────────────────────────────────── */
 :root {
-  --u: 8px;
-  --s-2xs: 2px;
-  --s-xs: 4px;
-  --s1: 8px;
-  --s2: 16px;
-  --s3: 24px;
-  --s4: 32px;
-  --s5: 48px;
-  --s6: 64px;
-  --s7: 96px;
+  /* ── Color Palette ─────────────────────────────────── */
+  --paper:       #F7F3EC;
+  --ink:         #16130F;
+  --green:       #00A95C;
+  --green-bright:#00C96A;
+  --green-mute:  #4DAF7C;
+  --highlight:   #FFE800;
+  
+  /* ── Derived Tokens ────────────────────────────────── */
+  --ground:      var(--paper);
+  --surface:     #EDE8DF;
+  --surface-2:   #E2DDD3;
+  --border:      rgba(22, 19, 15, 0.12);
+  --border-strong: rgba(22, 19, 15, 0.24);
+  --text:        var(--ink);
+  --text-mute:   rgba(22, 19, 15, 0.56);
+  --text-faint:  rgba(22, 19, 15, 0.36);
+  --accent:      var(--green);
+  --accent-hover:#008C4C;
+  --selection:   var(--highlight);
+  
+  /* ── Typography ────────────────────────────────────── */
+  --font-sans:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:   "JetBrains Mono", "SF Mono", "Fira Code", monospace;
+  --font-size-xs:  11px;
+  --font-size-sm:  12px;
+  --font-size-md:  14px;
+  --font-size-lg:  16px;
+  --font-size-xl:  20px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 36px;
+  --line-height: 1.5;
+  --line-height-tight: 1.2;
+  
+  /* ── Spacing ───────────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  
+  /* ── Layout ────────────────────────────────────────── */
+  --topbar-h: 48px;
+  --sidebar-w: 220px;
+  --panel-w:  280px;
+  --canvas-pad: 32px;
+  --max-w: 1200px;
+  
+  /* ── Radii ─────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  
+  /* ── Transitions ───────────────────────────────────── */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 150ms;
+  --duration: 250ms;
+  --duration-slow: 400ms;
+  
+  /* ── Shadows (minimal) ─────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(22, 19, 15, 0.04);
+  --shadow-md: 0 2px 8px rgba(22, 19, 15, 0.06);
+  --shadow-lg: 0 4px 16px rgba(22, 19, 15, 0.08);
+  --shadow-xl: 0 8px 32px rgba(22, 19, 15, 0.12);
+  
+  /* ── Focus ─────────────────────────────────────────── */
+  --focus-ring: 0 0 0 2px var(--ground), 0 0 0 4px var(--accent);
 }
 
-/* ── Typography ─────────────────────────────────────────────────────────── */
-:root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', ui-monospace, monospace;
-
-  /* Type scale — essentialist, restrained */
-  --t1: 10px;
-  --t2: 12px;
-  --t3: 14px;
-  --t4: 16px;
-  --t5: 20px;
-  --t6: 24px;
-  --t7: 32px;
-  --t8: 42px;
-  --t9: 56px;
-
-  --w1: 300;
-  --w2: 400;
-  --w3: 500;
-  --w4: 600;
-  --w5: 700;
-}
-
-/* ── Spacing Scale ──────────────────────────────────────────────────────── */
-:root {
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-}
-
-/* ── Elevation ──────────────────────────────────────────────────────────── */
-:root {
-  --shadow-none: none;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 2px 8px -2px rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-  --shadow-lg: 0 8px 24px -4px rgba(0, 0, 0, 0.1), 0 2px 8px -2px rgba(0, 0, 0, 0.06);
-  --shadow-xl: 0 16px 48px -8px rgba(0, 0, 0, 0.12), 0 4px 16px -4px rgba(0, 0, 0, 0.08);
-  --shadow-focus: 0 0 0 2px var(--paper), 0 0 0 3px var(--accent);
-}
-
-/* ── Border Radius ──────────────────────────────────────────────────────── */
-:root {
-  --r0: 0px;
-  --r1: 2px;
-  --r2: 4px;
-  --r3: 6px;
-  --r4: 8px;
-  --r5: 12px;
-  --r-full: 9999px;
-}
-
-/* ── Transitions ────────────────────────────────────────────────────────── */
-:root {
-  --dur-fast: 100ms;
-  --dur-normal: 200ms;
-  --dur-smooth: 300ms;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   LIGHT THEME (default) — Warm paper, ink, riso spot
-   ═══════════════════════════════════════════════════════════════════════════ */
-:root,
-[data-theme="light"] {
-  /* Paper & Ink */
-  --paper: #F7F3EC;
-  --paper-1: #EFEAE0;
-  --paper-2: #E8E2D6;
-  --ink: #16130F;
-  --ink-1: #3D3A34;
-  --ink-2: #6E6A61;
-  --ink-3: #A8A399;
-  --line: #D7D0C4;
-  --line-subtle: #E5DFD4;
-
-  /* Surfaces */
-  --bg-app: var(--paper);
-  --bg-surface: #FBF9F6;
-  --bg-surface-elevated: #FFFFFF;
-  --bg-surface-subtle: var(--paper-1);
-  --bg-canvas-wrap: var(--paper-2);
-  --bg-canvas-doc: #FFFFFF;
-  --fg-canvas-doc: var(--ink);
-
-  /* Foreground */
-  --fg: var(--ink);
-  --fg-secondary: var(--ink-1);
-  --fg-muted: var(--ink-2);
-  --fg-faint: var(--ink-3);
-
-  /* Borders */
-  --border: var(--line);
-  --border-subtle: var(--line-subtle);
-  --border-focus: var(--accent);
-
-  /* Riso Spot (the ONE allowed chromatic) */
-  --accent: #00A95C;        /* Riso Green — inside allowed territory */
-  --accent-hover: #008F4E;
-  --accent-subtle: rgba(0, 169, 92, 0.08);
-  --accent-faint: rgba(0, 169, 92, 0.04);
-
-  /* Secondary spot */
-  --spot-2: #FFE800;       /* Riso Yellow — highlight only */
-
-  /* Semantic */
-  --success: #00A95C;
-  --warning: #D97706;      /* Amber — inside allowed territory */
-  --danger: #D97706;       /* Using amber instead of red (color law) */
-  --info: var(--ink-1);
-
-  /* Primary action = accent green */
-  --primary: var(--accent);
-  --primary-fg: #FFFFFF;
-
-  /* Construction grid */
-  --grid-line: var(--line-subtle);
-  --grid-line-opacity: 0.5;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   DARK THEME — Obsidian dark, warm paper becomes ink
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ── Dark Theme ──────────────────────────────────────── */
 [data-theme="dark"] {
-  --paper: #16130F;
-  --paper-1: #1E1A15;
-  --paper-2: #26211A;
-  --ink: #F7F3EC;
-  --ink-1: #D8D3C9;
-  --ink-2: #A8A399;
-  --ink-3: #6E6A61;
-  --line: #33302A;
-  --line-subtle: #2A2620;
-
-  --bg-app: var(--paper);
-  --bg-surface: #1A1712;
-  --bg-surface-elevated: #221E18;
-  --bg-surface-subtle: var(--paper-1);
-  --bg-canvas-wrap: var(--paper-2);
-  --bg-canvas-doc: #1E1A15;
-  --fg-canvas-doc: var(--ink);
-
-  --fg: var(--ink);
-  --fg-secondary: var(--ink-1);
-  --fg-muted: var(--ink-2);
-  --fg-faint: var(--ink-3);
-
-  --border: var(--line);
-  --border-subtle: var(--line-subtle);
-  --border-focus: var(--accent);
-
-  /* Riso Green stays vibrant in dark mode */
-  --accent: #00C96A;
-  --accent-hover: #00E07A;
-  --accent-subtle: rgba(0, 201, 106, 0.1);
-  --accent-faint: rgba(0, 201, 106, 0.05);
-
-  --spot-2: #FFE800;
-
-  --success: #00C96A;
-  --warning: #F59E0B;
-  --danger: #F59E0B;
-  --info: var(--ink-1);
-
-  --primary: var(--accent);
-  --primary-fg: #16130F;
-
-  --grid-line: var(--line-subtle);
-  --grid-line-opacity: 0.3;
+  --ground:      #16130F;
+  --surface:     #211E1A;
+  --surface-2:   #2C2824;
+  --border:      rgba(247, 243, 236, 0.10);
+  --border-strong: rgba(247, 243, 236, 0.20);
+  --text:        #F7F3EC;
+  --text-mute:   rgba(247, 243, 236, 0.52);
+  --text-faint:  rgba(247, 243, 236, 0.32);
+  --accent:      #00C96A;
+  --accent-hover:#00E078;
+  --selection:   #FFE800;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   Icon System Styles
-   ═══════════════════════════════════════════════════════════════════════════ */
-.icon {
-  flex-shrink: 0;
-  line-height: 0;
-}
-.icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Icon sizes */
-.icon-xs { width: 12px; height: 12px; }
-.icon-sm { width: 14px; height: 14px; }
-.icon-md { width: 16px; height: 16px; }
-.icon-lg { width: 20px; height: 20px; }
-.icon-xl { width: 24px; height: 24px; }
-.icon-2xl { width: 32px; height: 32px; }
-
-/* ── Construction Grid (decorative) ─────────────────────────────────────── */
-.grid-rig {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-.grid-rig__v,
-.grid-rig__h {
-  position: absolute;
-  background-color: var(--grid-line);
-  opacity: var(--grid-line-opacity);
-}
-.grid-rig__v {
-  top: 0;
-  bottom: 0;
-  width: 1px;
-}
-.grid-rig__h {
-  left: 0;
-  right: 0;
-  height: 1px;
-}
-.grid-rig__v--1 { left: var(--s5); }
-.grid-rig__v--2 { left: 25%; }
-.grid-rig__v--3 { left: 50%; }
-.grid-rig__h--1 { top: 33%; }
-.grid-rig__h--2 { top: 66%; }
-
-/* ── Scroll-driven reveals (CSS-only, progressive) ──────────────────────── */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    @keyframes band-rise {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .band {
-      animation: band-rise both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
-}
-
-/* ── View transitions (MPA) ─────────────────────────────────────────────── */
-@view-transition {
-  navigation: auto;
-}
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) {
-    animation: vt-out 0.2s cubic-bezier(0.4, 0, 1, 1) both;
-  }
-  ::view-transition-new(root) {
-    animation: vt-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes vt-out {
-    to { opacity: 0; transform: scale(0.995); }
-  }
-  @keyframes vt-in {
-    from { opacity: 0; transform: translateY(8px); }
-  }
-}
-
-/* ── Dot language ───────────────────────────────────────────────────────── */
-.dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  background-color: transparent;
-  flex-shrink: 0;
-  transition: background-color var(--dur-normal) var(--ease),
-              transform var(--dur-normal) var(--ease);
-}
-.dot[data-on="true"],
-.dot.active {
-  background-color: currentColor;
-}
-.dot-sm { width: 4px; height: 4px; }
-.dot-lg { width: 8px; height: 8px; }
-
-/* ── Selection highlight (yellow highlighter) ───────────────────────────── */
-::selection {
-  background: #FFE800;
-  color: #16130F;
-  text-shadow: none;
-}
-::-moz-selection {
-  background: #FFE800;
-  color: #16130F;
-  text-shadow: none;
+/* ── Bridge: Essentialist → Existing variable names ──────
+   The existing chrome.css/store.css use names like --bg-app,
+   --fg, --primary, --success, etc. This layer maps them
+   to the Essentialist palette so everything is consistent.
+   ════════════════════════════════════════════════════════ */
+:root,
+[data-theme="dark"] {
+  /* Surface mappings (existing → essentialist) */
+  --bg-app:             var(--ground);
+  --bg-surface-subtle:  var(--surface);
+  --bg-surface:         var(--surface);
+  --bg-surface-elevated: var(--surface-2);
+  --bg-canvas-wrap:     var(--surface);
+  --bg-canvas-doc:      var(--ground);
+  
+  /* Foreground mappings */
+  --fg:                 var(--text);
+  --fg-muted:           var(--text-mute);
+  --fg-secondary:       var(--text-mute);
+  --fg-faint:           var(--text-faint);
+  
+  /* Typography extensions (for fold.js) */
+  --t8:                 48px;
+  --w5:                 800;
+  
+  /* Border mappings */
+  --border-subtle:      var(--border);
+  
+  /* Accent mappings */
+  --primary:            var(--accent);
+  --primary-fg:         var(--ground);
+  --accent-faint:       rgba(0, 169, 92, 0.08);
+  --accent-subtle:      rgba(0, 169, 92, 0.16);
+  
+  /* Semantic status (all green-derived, no blue/red/purple) */
+  --success:            var(--accent);
+  --warning:            #E5A100;
+  --danger:             #D97706;
+  
+  /* Paper (same in both themes for specific use cases) */
+  --paper:              #F7F3EC;
+  --paper-1:            #EDE8DF;
+  
+  /* Ink */
+  --ink:                #16130F;
+  --ink-1:              rgba(22, 19, 15, 0.72);
+  --ink-2:              rgba(22, 19, 15, 0.56);
+  --ink-3:              rgba(22, 19, 15, 0.36);
+  
+  /* Line (for store page) */
+  --line:               var(--border);
+  
+  /* Spacing (existing scale) */
+  --s-xs:               2px;
+  --s1:                 var(--space-1);
+  --s2:                 var(--space-2);
+  --s3:                 var(--space-3);
+  --s4:                 var(--space-4);
+  --s5:                 var(--space-6);
+  --s6:                 var(--space-8);
+  --s7:                 var(--space-10);
+  --s8:                 var(--space-16);
+  
+  /* Typography (existing scale) */
+  --t1:                 var(--font-size-xs);
+  --t2:                 var(--font-size-sm);
+  --t3:                 var(--font-size-md);
+  --t4:                 var(--font-size-lg);
+  --t5:                 var(--font-size-xl);
+  --t6:                 var(--font-size-2xl);
+  --t7:                 var(--font-size-3xl);
+  
+  /* Font weights */
+  --w1:                 400;
+  --w2:                 500;
+  --w3:                 600;
+  --w4:                 700;
+  
+  /* Radii */
+  --r1:                 var(--radius-sm);
+  --r2:                 var(--radius-md);
+  --r3:                 var(--radius-lg);
+  --r-full:             9999px;
+  
+  /* Durations */
+  --dur-fast:           var(--duration-fast);
+  --dur-normal:         var(--duration);
+  --dur-smooth:         var(--duration-slow);
+  
+  /* Shadows (existing names) */
+  --shadow-sm:          var(--shadow-sm);
+  --shadow-md:          var(--shadow-md);
+  --shadow-lg:          var(--shadow-lg);
 }
 
-/* ── Scrollbar ──────────────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--fg-faint); }
-
-/* ── Focus ring ─────────────────────────────────────────────────────────── */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* Dark theme overrides for bridge variables */
+[data-theme="dark"] {
+  --accent-faint:       rgba(0, 201, 106, 0.10);
+  --accent-subtle:      rgba(0, 201, 106, 0.20);
+  --paper:              #F7F3EC;
+  --paper-1:            #EDE8DF;
+  --ink:                #F7F3EC;
+  --ink-1:              rgba(247, 243, 236, 0.72);
+  --ink-2:              rgba(247, 243, 236, 0.56);
+  --ink-3:              rgba(247, 243, 236, 0.36);
 }

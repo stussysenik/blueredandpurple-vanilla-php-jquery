@@ -1,43 +1,10 @@
 {
-  "id": "page-home",
-  "kind": "page",
-  "props": {},
-  "children": [
-    {
-      "id": "sec-hero",
-      "kind": "section",
-      "props": { "align": "center", "pad": "xl" },
-      "children": [
-        { "id": "txt-tagline", "kind": "text", "props": { "size": "sm", "color": "muted" }, "text": "BlueWorldAndRed — Design OS" },
-        { "id": "txt-head", "kind": "text", "props": { "size": "xl", "weight": "bold", "align": "center" }, "text": "Speed is the strategy." },
-        { "id": "txt-sub", "kind": "text", "props": { "size": "md", "color": "muted", "align": "center" }, "text": "A 24/7 digital design company in your pocket. No frameworks. No ceremony. Just shipping." },
-        { "id": "btn-cta", "kind": "button", "props": { "variant": "primary", "size": "lg" }, "text": "Start a project" }
-      ]
-    },
-    {
-      "id": "sec-feat",
-      "kind": "section",
-      "props": { "pad": "xl" },
-      "children": [
-        {
-          "id": "grid-feats",
-          "kind": "grid",
-          "props": { "cols": 3, "gap": "lg" },
-          "children": [
-            { "id": "txt-f1", "kind": "text", "props": { "size": "lg", "weight": "semibold" }, "text": "Atomic" },
-            { "id": "txt-f2", "kind": "text", "props": { "size": "lg", "weight": "semibold" }, "text": "Deterministic" },
-            { "id": "txt-f3", "kind": "text", "props": { "size": "lg", "weight": "semibold" }, "text": "Essentialist" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sec-foot",
-      "kind": "section",
-      "props": { "align": "center", "pad": "lg" },
-      "children": [
-        { "id": "txt-foot", "kind": "text", "props": { "size": "sm", "color": "muted" }, "text": "© 2026 BlueWorldAndRed. We ship." }
-      ]
+    "id": "test1",
+    "title": "Test",
+    "root": {
+        "id": "r",
+        "kind": "section",
+        "props": [],
+        "children": []
     }
-  ]
 }

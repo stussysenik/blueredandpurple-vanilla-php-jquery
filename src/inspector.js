@@ -8,7 +8,11 @@ const Inspector = {
   init() {
     Inspector.bind();
     Doc.onChange(function (doc) {
-      if ($("#view-inspector").hasClass("active") || $("#modal-code-export").hasClass("active")) {
+      const $viewInspector = $("#view-inspector");
+      const $modalExport = $("#modal-code-export");
+      if ($viewInspector.length && $viewInspector.hasClass("active")) {
+        Inspector.refresh();
+      } else if ($modalExport.length && $modalExport.hasClass("active")) {
         Inspector.refresh();
       }
     });
@@ -16,11 +20,15 @@ const Inspector = {
 
   refresh() {
     if (!Doc.current) return;
-    $("#inspector-json-area").val(JSON.stringify(Doc.current, null, 2));
+    const $jsonArea = $("#inspector-json-area");
+    if ($jsonArea.length) {
+      $jsonArea.val(JSON.stringify(Doc.current, null, 2));
+    }
     
-    if (typeof BuildPhase !== "undefined" && BuildPhase.compileToHtml) {
+    const $htmlArea = $("#inspector-html-area");
+    if ($htmlArea.length && typeof BuildPhase !== "undefined" && BuildPhase.compileToHtml) {
       const htmlCode = BuildPhase.compileToHtml(Doc.current);
-      $("#inspector-html-area").val(htmlCode);
+      $htmlArea.val(htmlCode);
     }
   },
 
@@ -71,11 +79,11 @@ const Inspector = {
   },
 
   bind() {
-    $("#btn-inspector-apply").on("click", Inspector.applyJson);
-    $("#btn-inspector-copy").on("click", Inspector.copyActive);
-    $("#btn-inspector-download").on("click", Inspector.downloadActive);
+    $(document).on("click", "#btn-inspector-apply", Inspector.applyJson);
+    $(document).on("click", "#btn-inspector-copy", Inspector.copyActive);
+    $(document).on("click", "#btn-inspector-download", Inspector.downloadActive);
 
-    $(".inspector-code-tab").on("click", function () {
+    $(document).on("click", ".inspector-code-tab", function () {
       const tab = $(this).data("tab");
       Inspector.activeTab = tab;
       $(".inspector-code-tab").removeClass("active");

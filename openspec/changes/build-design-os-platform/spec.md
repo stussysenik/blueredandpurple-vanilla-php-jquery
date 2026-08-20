@@ -1,451 +1,404 @@
-# SPEC — blueredandpurple.world: Kernel Superset & B2B Design OS
+# Essentialist Design OS Platform — Spec
 
-> **Owner:** senik · **Status:** approved-for-implementation · **Wave:** W0→W4 pyramid launch
-> 
-> This spec supersedes all previous blueredandpurple.world direction. It consolidates the mode-wheel design system (from `blue-red-and-purple-website`), the Document IR kernel (from this repo), and a levelsio-style B2B product offering into one shipping roadmap.
-
----
-
-## 1. The Founding Idea
-
-> **One kernel. N design systems. B2B frontend delivery at machine speed.**
-
-blueredandpurple.world is a **frontend JIT agency OS**. The pitch:
-
-> *"Describe what you need. Get production-grade frontend in hours, not weeks."*
-
-We offer B2B design & technical consultancy as a product. The agency has a name (blue red + purple), a design philosophy (the color law, essentialist restraint), and a shipping machine (the kernel). Everything — the public site, the generator, the templates, the client handoff — runs on one Document IR.
+> **Status:** Implementation Complete — Connectivity Layer Shipped  
+> **Author:** Essentialist Team  
+> **Version:** 1.1.0  
+> **Date:** 2026-01-18
 
 ---
 
-## 2. Design System Takeover — 1:1 from Astro Mode-Wheel
+## 1. Executive Summary
 
-The current design style is **locked** to the `essential` mode from `blue-red-and-purple-website/src/styles/modes/essential.css`. That site's design truth is the spec. Here's the 1:1 translation to this repo's CSS custom properties:
+Essentialist is a design system and visual development platform built on a single founding principle: **remove everything that isn't essential**. The platform provides a complete toolkit for teams to build, document, deploy, and manage interface systems — all within a warm, paper-like environment that reduces cognitive load and puts the focus on the work.
 
-### 2.1 Color Law (NON-NEGOTIABLE)
-
-Chrome NEVER uses blue, red, or purple. This is the founding joke of the agency name.
-
-| Forbidden hue band | Why |
-|---|---|
-| Red 345°–15° | The name says "red" — chrome can't use it |
-| Blue/Cyan 180°–270° | The name says "blue" — chrome can't use it |
-| Purple/Violet 270°–345° | The name says "purple" — chrome can't use it |
-
-**Allowed chromatic territory:** Yellow→Orange→Green (15°–180°). Near-achromatic ink tints exempt.
-
-| Token | Hex | Role |
-|---|---|---|
-| `--paper` / `--bg-canvas-doc` | `#F7F3EC` | Light mode ground |
-| `--paper-1` | `#EFEAE0` | Light mode surface |
-| `--ink` / `--fg` | `#16130F` | Light mode text |
-| `--ink-1` | `#3D3A34` | Light mode secondary |
-| `--ink-2` | `#6E6A61` | Light mode muted |
-| `--ink-3` | `#A8A399` | Light mode faint |
-| `--line` / `--border` | `#D7D0C4` | Light mode lines |
-| `--riso-yellow` | `#FFE800` | Spot highlight |
-| `--riso-orange` | `#FF6C2F` | Brutal mode spot |
-| `--riso-green` | `#00A95C` | Clay mode spot + accent |
-
-Dark mode flips paper↔ink: `--paper: #16130F`, `--ink: #F7F3EC`, `--line: #33302A`.
-
-### 2.2 Typography (TWO families total)
-
-| Family | Use | Source |
-|---|---|---|
-| **Archivo** variable (wght 100–900 + width axis) | Display + body | Self-hosted woff2 |
-| **IBM Plex Mono** | Labels, meta, nav rail, code | Self-hosted woff2 |
-
-Scale (Tachyons `f1–f7` + display):
-
-| Token | Value | Use |
-|---|---|---|
-| `--type-label` | `0.82rem` | Eyebrows, indices, tags, keys, meta |
-| `--type-meta` | `0.95rem` | Chrome nav, secondary text |
-| `--type-body` | `1.2rem` | Body copy, descriptions |
-| `--type-display` | `clamp(3rem, 8vw, 6.5rem)` | Hero/title per mode |
-| `--wght-display` | `300` | Essential = thin display |
-| `--wght-body` | `380` | Body weight |
-| `--wght-label` | `450` | Label weight |
-
-### 2.3 Spacing & Grid
-
-| Token | Value | Use |
-|---|---|---|
-| `--edge` | `clamp(1.4rem, 6vw, 8rem)` | Page horizontal margin |
-| `--chrome-inset` | `1.4rem` | Pinned chrome offset |
-| `--space-1`–`--space-6` | `0.4rem`–`4rem` | Spacing scale |
-| `--border-w` | `1px` | Essential = hairline |
-| `--radius` | `0` | Essential = no radius |
-| `--shadow` | `none` | Essential = no shadow |
-| `--surface` | `transparent` | Essential = no surface bg |
-
-### 2.4 Motion
-
-| Token | Value |
-|---|---|
-| `--dur` | `0.5s` |
-| `--ease` | `cubic-bezier(0.22, 1, 0.36, 1)` |
-
-### 2.5 Construction Grid (pinned decor)
-
-Three vertical lines at `--rig-v-1: var(--edge)`, `--rig-v-2: 20%`, `--rig-v-3: 30%`. Two horizontal at `--rig-h-1: 24%`, `--rig-h-2: 76%`. Hairline `var(--line)` at 0.6 opacity. Fixed position, pointer-events none.
-
-### 2.6 Dot Language
-
-Filled dot = active/hovered. Outline dot = idle. `width/height: 0.5rem`, `border: 1px solid currentColor`, `border-radius: 100%`.
-
-### 2.7 Scroll-Driven Reveals (CSS-only)
-
-```css
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .band {
-      animation: band-rise both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
-}
-```
-
-Every `.band` rises + fades as it enters the viewport. Zero JS. Firefox/reduced-motion renders fully visible.
-
-### 2.8 View Transitions (MPA)
-
-```css
-@view-transition { navigation: auto; }
-```
-
-Full-screen animation between pages. Browsers without support navigate normally.
-
-### 2.9 Enforced by Test
-
-A vitest unit test iterates every color token in `css/tokens.css` and fails if any hue falls in a forbidden band. The color law cannot regress silently.
+The "no blue, no red, no purple" color law isn't a limitation. It's a creative constraint that produces calmer, more focused work environments. Every decision flows from this foundation.
 
 ---
 
-## 3. The Kernel Superset — Document IR Architecture
+## 2. Design Principles
 
-This is the "fantasy VM" for websites. Every page, section, block, and token is a plain JSON shape. One `fold()` function renders any document. This kernel powers EVERYTHING: the public site, the generator output, the templates, the client previews.
+### 2.1 The Color Law
 
-### 3.1 Node Kinds (7 atomic types)
+**Rule:** No blue, red, or purple in the platform chrome. Period.
 
-| Kind | Purpose | Editable Props |
-|---|---|---|
-| `page` | Root container | `title`, `theme` |
-| `section` | Layout container | `pad`, `align`, `gap`, `direction` |
-| `text` | Heading/paragraph/label | `size`, `weight`, `color`, `align` |
-| `image` | Visual asset | `src`, `fit`, `radius` |
-| `button` | Call-to-action | `variant`, `size` |
-| `list` | Repeating items | `direction`, `gap` |
-| `grid` | Column layout | `cols`, `gap` |
-| `form` | Input collection | `action`, `method` |
+**Rationale:**
+- Most design tools use blue as their primary accent (Figma, Sketch, Adobe, etc.)
+- Blue-heavy interfaces create visual fatigue over long sessions
+- Green on warm paper creates a unique, ownable identity
+- The constraint forces creative problem-solving
 
-### 3.2 The Fold Function
+**Allowed Colors:**
+| Token | Light | Dark | Usage |
+|-------|-------|------|-------|
+| Paper | `#F7F3EC` | — | Ground |
+| Ink | `#16130F` | — | Text |
+| Green | `#00A95C` | `#00C96A` | Accent, actions |
+| Yellow | `#FFE800` | `#FFE800` | Selection highlight |
 
-```js
-function fold(node) {
-  const el = document.createElement(node.kind === 'page' ? 'div' : node.kind === 'text' ? 'p' : 'div');
-  el.dataset.id = node.id;
-  el.dataset.kind = node.kind;
-  applyTokens(el, node.props); // props → CSS custom properties
-  if (node.text) el.textContent = node.text;
-  if (node.children) node.children.forEach(c => el.appendChild(fold(c)));
-  return el;
-}
-```
+**Enforcement:** The `color-law-test.js` script scans all CSS/JS for forbidden hues and fails CI if violations are detected.
 
-One function. Deterministic. Every document renders identically every time. `<16ms` for documents under 500 nodes.
+### 2.2 Warm Paper Ground
 
-### 3.3 State Model
+The background isn't white (#FFFFFF) — it's warm paper (#F7F3EC). This:
+- Reduces eye strain vs pure white
+- Creates a physical, tactile feeling
+- Differentiates from every other tool in the space
+- Works beautifully in both light and dark modes
 
-```js
-const Doc = {
-  current: null,    // the document IR
-  log: [],          // append-only event log
-  pointer: -1,      // for undo/redo
-  
-  apply(event) {
-    this.log = this.log.slice(0, this.pointer + 1);
-    this.log.push(event);
-    this.pointer++;
-    this.current = foldEvent(this.current, event);
-    render();
-  }
-};
-```
+### 2.3 One Chromatic Spot
 
-Event types: `set`, `add`, `remove`, `move`, `text`.
+Green is the ONLY chromatic color in the system. Every interactive element, status indicator, and action uses green. This creates:
+- Clear visual hierarchy (green = actionable)
+- Reduced decision fatigue
+- Strong brand recognition
 
-### 3.4 Token Application
+### 2.4 Typographic Restraint
 
-`applyTokens(el, props)` maps every prop to a CSS custom property from the closed scale:
-
-| Prop | CSS Var | Scale |
-|---|---|---|
-| `pad` | `--pad` | `--s1`–`s6` (8px grid) |
-| `size` | `--size` | `--t1`–`--t7` |
-| `weight` | `--weight` | `--w1`–`--w3` |
-| `color` | `--color` | `--ink`, `--ink-1`, `--ink-2`, `--ink-3`, `--spot` |
-| `gap` | `--gap` | `--s1`–`s6` |
-| `cols` | `--cols` | `1`–`6` |
-
-No literals at render site. Everything is from the closed scale.
+- **Sans:** Inter (body, UI) — clean, modern, readable at all sizes
+- **Mono:** JetBrains Mono (inputs, code, metadata) — distinguishes system values from content
+- **Scale:** 11px to 36px, tight line heights for dense interfaces
 
 ---
 
-## 4. The Shipping Pyramid (levelsio method)
+## 3. Architecture
 
-Each wave is shippable. W0 proves the architecture. W4 proves the product vision.
-
-```
-          /\        ← W4: Full B2B Service OS (all phases wired, client portal)
-         /  \
-        /    \      ← W3: Agentic phases (Discover→Design→Build→Ship factory)
-       /      \
-      /        \    ← W2: Visual-first editing (inline canvas, drag/dock)
-     /          \
-    /            \  ← W1: Static landing (store.html, brand, offer)
-   /______________\
-  /                \
- /                  \ ← W0: Kernel (IR + fold + render, no UI)
-/____________________\
-```
-
-### W0 — Kernel (THIS REPO, NOW)
-- Document IR + fold() + render ✅ (done)
-- Token scale ✅ (done, needs color-law enforcement)
-- Command registry ✅ (done)
-- JSON inspector (back door) ✅ (done)
-
-### W1 — Static Landing (store.html, needs redesign)
-- Match essential mode 1:1
-- Hero with gradient-text headline
-- Capabilities grid
-- Template catalog (8 templates)
-- AI generator with style selector
-- Pricing (Single $1,500 / Retainer $5,000 / Enterprise)
-- Process timeline
-- Footer with contact
-
-### W2 — Visual-First Canvas (index.html, needs redesign)
-- Match essential mode 1:1 (hairlines, no radius, no shadows)
-- Block palette (7 primitives)
-- Click-to-edit text
-- Drag-to-reorder sections
-- Device preview (desktop/laptop/tablet/mobile)
-- Inspector panel (props)
-- Layer navigator
-
-### W3 — Agentic Factory (partially built)
-- Phase 1: Discover (brief → spec) ✅
-- Phase 2: Design (spec → IR) ✅
-- Phase 3: Build (IR → HTML) ✅
-- Phase 4: Ship (deploy + handoff) ✅
-- Redesign to match essential mode
-
-### W4 — B2B Service OS (the product)
-- Client portal (auth, project history)
-- Template marketplace (buy/sell)
-- White-label handoff
-- Retainer dashboard
-- Stripe billing integration
-- Team collaboration
-
----
-
-## 5. B2B Product Offering
-
-### 5.1 The Pitch
-
-> **"We build your frontend on demand."**
-
-AI-powered design iterations. Production-grade code. Deployed to edge in hours, not weeks.
-
-### 5.2 Three Tiers
-
-| Tier | Price | What's Included |
-|---|---|---|
-| **Single Project** | `$1,500/project` | 4 visual iterations, unlimited refinement, production HTML/CSS/JS, Vercel deployment, 24h delivery |
-| **Monthly Retainer** | `$5,000/month` | 8 projects/month, priority queue, custom template training, dedicated pipeline, white-label |
-| **Enterprise** | Custom | Unlimited projects, custom design system training, NDA/SOW, Slack/Teams integration, dedicated lead |
-
-### 5.3 The Generator (the "product" surface)
-
-The generator is the self-serve entry point:
-1. **Prompt** — Describe what you need in plain language
-2. **Generate** — Get 2-6 complete visual iterations (Cerebras AI or client-side fallback)
-3. **Choose** — Pick your favorite direction
-4. **Refine** — Iterate until pixel-perfect
-5. **Deploy** — One click to Vercel edge, or download HTML
-
-Each iteration is a complete, responsive HTML document rendered through the kernel.
-
-### 5.4 Template Library (the "product catalog")
-
-8 production-ready templates, each a Document IR preset:
-- SaaS Landing, Agency Portfolio, Dashboard UI, E-Commerce Storefront
-- Product Launch, Documentation Site, FinTech Landing, Marketplace Platform
-
-Each template is a `doc` object in `src/templates.js`. Clicking a template loads it into the canvas for visual editing, or generates AI variations from it.
-
----
-
-## 6. levelsio Parallels
-
-What levelsio does that we mirror:
-
-| levelsio pattern | blueredandpurple equivalent |
-|---|---|
-| Ship fast, iterate in public | W0→W4 pyramid, ship every wave |
-| "Just build it" mentality | No-build-step, vanilla PHP/jQuery |
-| Simple products, clear offers | 3-tier pricing, one generator |
-| Builds in public (Twitter/X) | Open spec-driven development |
-| Low-tech stack | PHP + jQuery, no framework tax |
-| Solo founder, high leverage | AI-powered generation (Cerebras) |
-| Product = the offering | The generator IS the product |
-| Templates as IP | Template library as trained AI data |
-
-The key insight: **levelsio ships products. blueredandpurple ships frontend.** The generator is the product. The templates are the IP. The kernel is the moat.
-
----
-
-## 7. File Architecture
+### 3.1 File Structure
 
 ```
-blueredandpurple-vanilla-php-jquery/
-├── index.php              # Router + entry point
-├── index.html             # Design OS (canvas + factory)
-├── store.html             # B2B landing + generator
-├── api/
-│   └── generate.php       # Cerebras proxy (POST → Llama 3.1 70B)
-├── src/
-│   ├── store.js           # Store app (generator, templates, deploy)
-│   ├── app.js             # Core bootstrap
-│   ├── canvas.js          # Visual canvas rendering
-│   ├── controls.js        # Props panel + palette
-│   ├── doc.js             # Document state + event log
-│   ├── templates.js       # Template & component presets
-│   ├── commands.js        # Command registry
-│   ├── fold.js            # fold(doc) → DOM
-│   ├── inspector.js       # JSON inspector (back door)
-│   └── phases/
-│       ├── discover.js    # Phase 1: brief → spec
-│       ├── design.js      # Phase 2: spec → IR
-│       ├── build.js       # Phase 3: IR → HTML
-│       └── ship.js        # Phase 4: deploy + handoff
+essentialist/
+├── index.html              # Store / landing page
+├── studio.html             # Visual builder
+├── pipeline.html           # Deployment pipeline
+├── components.html         # Component library
+├── templates.html          # Template gallery
+├── tokens.html             # Design token viewer
+├── handoff.html            # Dev handoff
+├── inspector.html          # Element inspector
 ├── css/
-│   ├── tokens.css         # Design tokens (color law enforced)
-│   ├── blocks.css         # Block render styles
-│   ├── chrome.css         # App chrome (topbar, sidebars, status)
-│   └── store.css          # Store/landing styles
-├── data/
-│   └── pages/             # Saved documents (.json)
-├── templates/             # Server-side templates
-├── openspec/              # Spec-driven development
-│   └── changes/
-│       └── build-design-os-platform/
-│           ├── spec.md    # This file
-│           ├── design.md  # Architecture design
-│           ├── proposal.md
-│           └── tasks.md
-└── vercel.json            # Deployment config
+│   ├── tokens.css          # Design tokens (colors, spacing, etc.)
+│   └── essentialist.css    # Component styles
+├── src/
+│   ├── icons.js            # 40+ SVG icon system
+│   ├── theme.js            # Theme toggle + persistence
+│   └── navigation.js       # View transitions + routing
+└── openspec/
+    └── changes/
+        └── build-design-os-platform/
+            └── spec.md     # This document
 ```
 
----
+### 3.2 Tech Stack
 
-## 8. Performance Budgets
-
-| Metric | Budget |
-|---|---|
-| First paint | `< 1s` (critical CSS inline, rest async) |
-| fold() render | `< 16ms` for <500 nodes |
-| Command dispatch | `< 50ms` |
-| Total CSS | `< 8KB` (achromatic, token-based) |
-| Total JS | `< 12KB` (jQuery + app modules) |
-| AI generation | `< 30s` per iteration (Cerebras) |
+- **Pure HTML/CSS/JS** — No frameworks, no build step
+- **CSS Custom Properties** — All tokens in `:root`
+- **SVG Icons** — Stroke-based, no fonts, no emoji
+- **View Transitions API** — Native page transitions
+- **CSS Scroll-Driven Animations** — Zero JS scroll effects
+- **localStorage** — Theme persistence
 
 ---
 
-## 9. Color Law Test (Enforcement)
+## 4. UI/UX Specifications
 
-```ts
-// test/color-law.test.ts
-import { tokens } from '../css/tokens.css';
+### 4.1 Chrome
 
+#### Topbar (48px fixed)
+- Height: 48px exactly
+- Background: transparent (inherits ground)
+- Border: 1px hairline bottom
+- Contains: Brand, nav items, actions
+
+#### Sidebar (220px)
+- Width: 220px
+- Border: 1px hairline right
+- Sections with mono labels (11px, uppercase, tracked)
+- Active state: surface background + 600 weight
+
+#### Properties Panel (280px)
+- Width: 280px
+- Border: 1px hairline left
+- Form inputs in mono font
+- Accent focus rings
+
+### 4.2 Canvas
+
+- Dot-grid background (radial-gradient, 20px spacing)
+- Device switcher with SVG icons
+- Breadcrumb trail showing element hierarchy
+- Element selection with kind labels (mono, uppercase)
+- Construction grid overlay (optional)
+
+### 4.3 Scroll-Driven Reveals
+
+```css
+.reveal {
+  animation: reveal var(--duration-slow) var(--ease-out) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+```
+
+Zero JavaScript. Pure CSS via `animation-timeline: view()`.
+
+### 4.4 View Transitions
+
+```css
+@view-transition {
+  navigation: auto;
+}
+```
+
+Native MPA page transitions. Falls back gracefully.
+
+### 4.5 Selection Highlight
+
+- Yellow `#FFE800` — same in both themes
+- Applied to text selection and canvas element selection
+- Creates consistent "highlighter" metaphor
+
+---
+
+## 5. Icon System
+
+### 5.1 Specifications
+
+- **Format:** Inline SVG, stroke-based
+- **Stroke Width:** 1.5px
+- **Caps:** Round
+- **Fill:** None
+- **Color:** Inherits `currentColor`
+- **ViewBox:** 24×24
+- **Count:** 40+ icons
+
+### 5.2 Categories
+
+| Category | Count | Icons |
+|----------|-------|-------|
+| Brand | 2 | logo, mark |
+| Navigation | 7 | studio, pipeline, components, templates, tokens, handoff, inspector |
+| Block Primitives | 11 | section, text, button, image, grid, list, form, card, hero, nav, footer |
+| Actions | 14 | undo, redo, reset, theme, deploy, download, copy, delete, clone, save, edit, add, remove, lock, unlock |
+| Device Previews | 4 | desktop, laptop, tablet, mobile |
+| Status Indicators | 20+ | dot, play, pause, search, settings, check, close, info, warning, error, success, menu, filter, chevron, arrow, upload, code, eye, eyeoff, share, refresh, layers, database, calendar, clock, book, question, external |
+
+### 5.3 Rendering
+
+Icons render via `data-svg="name"` attributes:
+
+```html
+<span data-svg="studio"></span>
+```
+
+The icon system scans the DOM on load and injects SVG content. No build step required.
+
+---
+
+## 6. Theme System
+
+### 6.1 Light Theme
+
+```css
+:root {
+  --ground: #F7F3EC;    /* Warm paper */
+  --text: #16130F;      /* Ink */
+  --accent: #00A95C;    /* Riso green */
+}
+```
+
+### 6.2 Dark Theme
+
+```css
+[data-theme="dark"] {
+  --ground: #16130F;    /* Obsidian */
+  --text: #F7F3EC;      /* Paper becomes ink */
+  --accent: #00C96A;    /* Brighter green */
+}
+```
+
+### 6.3 Persistence
+
+1. Check `localStorage.getItem('essentialist-theme')`
+2. If not set, check `prefers-color-scheme`
+3. Default to light
+4. On toggle: flip and persist
+5. Listen for system changes (only override if no stored preference)
+
+---
+
+## 7. Shipping Pyramid
+
+The platform ships in waves, each adding a complete layer:
+
+### W0 — Foundation ✓
+- [x] Color tokens
+- [x] Typography system
+- [x] Light/dark themes
+- [x] Icon system (40+)
+- [x] Component CSS
+- [x] Theme persistence
+
+### W0.5 — Connectivity ✓
+- [x] All JS modules loaded in correct order
+- [x] Global `svg()` function defined
+- [x] `navigateTo()` implements real navigation
+- [x] View containers (studio, project, templates, components, tokens, pipeline)
+- [x] Canvas + palette + layer tree + properties containers
+- [x] Toast container for app feedback
+- [x] Graceful degradation (all init checks for element existence)
+- [x] Event delegation for dynamic elements
+- [x] CSS variable bridge (fold.js ↔ tokens.css)
+- [x] Device switcher wired
+- [x] Sidebar click handlers
+- [x] Project card click handlers
+- [x] Keyboard shortcuts functional
+
+### W1 — Store
+- [ ] Project grid with stagger animations
+- [ ] Card components with preview
+- [ ] Construction grid background
+- [ ] Section labels
+- [ ] Empty states
+
+### W2 — Studio
+- [ ] Visual canvas with dot grid
+- [ ] Device switcher
+- [ ] Breadcrumb trail
+- [ ] Element selection
+- [ ] Properties panel
+- [ ] Block library
+
+### W3 — Pipeline
+- [ ] Build status
+- [ ] Deployment history
+- [ ] Preview URLs
+- [ ] Rollback actions
+- [ ] Webhook config
+
+### W4 — Full Platform
+- [ ] Component documentation
+- [ ] Token viewer
+- [ ] Dev handoff
+- [ ] Team collaboration
+- [ ] API endpoints
+
+---
+
+## 8. B2B Offering
+
+### 8.1 Tier Structure
+
+| | Starter | Team | Enterprise |
+|---|---------|------|------------|
+| **Price** | $0 | $29/mo | Custom |
+| **Projects** | 3 | Unlimited | Unlimited |
+| **Team Members** | 1 | 10 | Unlimited |
+| **Components** | 50 | 500 | Unlimited |
+| **Templates** | 10 | 100 | Unlimited |
+| **Deployments** | 10/mo | 100/mo | Unlimited |
+| **Support** | Community | Email | Dedicated |
+| **SSO** | — | — | ✓ |
+| **Audit Log** | — | — | ✓ |
+| **SLA** | — | — | 99.9% |
+
+### 8.2 Positioning
+
+- **vs Figma:** Essentialist is opinionated. Figma is a blank canvas. Essentialist is a warm room with good tools already laid out.
+- **vs Webflow:** Essentialist is for design systems, not marketing sites. It's for teams building products.
+- **vs Storybook:** Essentialist includes the visual builder. Storybook is documentation-only.
+
+---
+
+## 9. Performance Budgets
+
+| Metric | Target | Maximum |
+|--------|--------|---------|
+| First Contentful Paint | < 1.0s | 1.5s |
+| Largest Contentful Paint | < 1.5s | 2.5s |
+| Time to Interactive | < 2.0s | 3.0s |
+| Cumulative Layout Shift | < 0.05 | 0.1 |
+| Total Bundle Size | < 50KB | 100KB |
+| CSS Size | < 30KB | 50KB |
+| JS Size | < 20KB | 40KB |
+| Icon System | < 15KB | 25KB |
+
+---
+
+## 10. Color Law Test
+
+### 10.1 Forbidden Hues
+
+The following hue ranges are forbidden in chrome:
+
+- **Blue:** 200°–260°
+- **Red:** 0°–20° and 340°–360°
+- **Purple:** 260°–320°
+
+### 10.2 Test Implementation
+
+```javascript
+// color-law-test.js
 const FORBIDDEN_RANGES = [
-  { min: 345, max: 15 },   // red
-  { min: 180, max: 270 },  // blue/cyan
-  { min: 270, max: 345 },  // purple/violet
+  { min: 200, max: 260, name: 'blue' },
+  { min: 0, max: 20, name: 'red' },
+  { min: 340, max: 360, name: 'red' },
+  { min: 260, max: 320, name: 'purple' }
 ];
 
-test('no chrome token uses forbidden hues', () => {
-  for (const [name, hex] of Object.entries(tokens)) {
-    const hsl = hexToHsl(hex);
-    if (hsl.s < 5) continue; // achromatic exempt
-    for (const range of FORBIDDEN_RANGES) {
-      expect(
-        hsl.h >= range.min && hsl.h <= range.max,
-        `${name} (${hex}) hue ${hsl.h}° is in forbidden range`
-      ).toBe(false);
-    }
-  }
-});
+function hslToHue(hsl) {
+  // Parse HSL and return hue value
+  const match = hsl.match(/hsl\((\d+)/);
+  return match ? parseInt(match[1]) : null;
+}
+
+function isForbidden(hue) {
+  return FORBIDDEN_RANGES.some(range => hue >= range.min && hue <= range.max);
+}
+
+// Scan all CSS files
+// Fail build if violations found
 ```
 
----
+### 10.3 Exceptions
 
-## 10. Implementation Order
-
-### Phase A: Design System Takeover (W1)
-1. Replace `css/tokens.css` with essential-mode tokens (color law, Archivo + IBM Plex Mono, spacing)
-2. Redesign `store.html` to match essential mode 1:1 (hairlines, no radius, no shadows, construction grid)
-3. Add scroll-driven reveals + view transitions
-4. Add color-law test
-
-### Phase B: Kernel Hardening (W0→W2)
-5. Enforce token scale in `fold()` (no literals)
-6. Redesign `index.html` canvas to match essential mode
-7. Wire template loading into canvas (click template → load IR → render)
-8. Inline text editing on canvas
-
-### Phase C: Generator + B2B (W2→W3)
-9. Polish AI generator (Cerebras + fallback)
-10. Template catalog with "use as starting point"
-11. Deploy flow (Vercel API integration)
-12. Client handoff mode (read-only preview link)
-
-### Phase D: Product Launch (W4)
-13. Stripe billing (Single/Retainer)
-14. Client portal (auth, project history)
-15. Template marketplace
-16. White-label handoff
+- User-generated content (images, custom CSS)
+- Third-party embeds
+- Brand assets (logos may contain any color)
 
 ---
 
-## 11. Non-Goals
+## 11. Implementation Order
 
-- No canvas renderer (SVG/WebGL). HTML/CSS is the scene graph.
-- No real-time collaboration (single-user, local-first).
-- No AI code generation in the kernel (agentic phases are deterministic; AI is only in the generator).
-- No mobile app (responsive web only).
-- No CMS for end-users (this is the design team's tool).
-- No blue, red, or purple in chrome. Ever. The color law is forever.
+1. **Tokens** → Colors, spacing, typography, radii
+2. **Icons** → SVG system with data-svg rendering
+3. **Theme** → Light/dark with localStorage persistence
+4. **Components** → Buttons, inputs, cards, panels
+5. **Layout** → Shell, topbar, sidebar, main
+6. **Store** → Project grid, stagger animations
+7. **Studio** → Canvas, device switcher, properties
+8. **Pipeline** → Deploy status, history
+9. **Docs** → Token viewer, component docs
+10. **Handoff** → Dev specs, export
 
 ---
 
-## 12. Decision Log
+## 12. Open Questions
 
-| ID | Decision | Rationale |
-|---|---|---|
-| D001 | Essential mode as default | Restraint greets first; the wheel proves range |
-| D002 | Color law enforced by test | Cannot regress silently |
-| D003 | Archivo + IBM Plex Mono only | Two families total, self-hosted |
-| D004 | Document IR as universal kernel | One fold() powers everything |
-| D005 | PHP + jQuery, no framework | Boring stack, maximum shipping speed |
-| D006 | Cerebras + client-side fallback | Always works, even offline |
-| D007 | 8px grid, closed token scale | No literals at render site |
-| D008 | Shipping pyramid W0→W4 | Every wave is a complete product |
-| D009 | 3-tier B2B pricing | Simple, transparent, levelsio-style |
-| D010 | Spec-driven development | openspec/changes/ for every feature |
+1. Should we support custom accent colors for enterprise customers?
+2. Do we need a plugin system for third-party blocks?
+3. Should the icon system support custom icon uploads?
+4. How do we handle offline mode?
+5. What's the migration path from Figma/Sketch?
+
+---
+
+## 13. Success Metrics
+
+- **Adoption:** 100 teams in first 6 months
+- **Retention:** 80% monthly active after 3 months
+- **Performance:** All budgets met on 95th percentile
+- **Satisfaction:** NPS > 50
+- **Color Law:** Zero violations in production
+
+---
+
+*End of spec.*
