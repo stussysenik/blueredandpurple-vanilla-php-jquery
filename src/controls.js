@@ -10,7 +10,7 @@ const Controls = {
     { kind: "image", label: "Image", icon: "image" },
     { kind: "grid", label: "Grid", icon: "grid" },
     { kind: "list", label: "List", icon: "list" },
-    { kind: "form", label: "Form", icon: "form" }
+    { kind: "form", label: "Form", icon: "form" },
   ],
 
   init() {
@@ -24,18 +24,22 @@ const Controls = {
   },
 
   renderPalette() {
-    const paletteHtml = Controls.kinds.map(item => `
+    const paletteHtml = Controls.kinds
+      .map(
+        (item) => `
       <div class="palette-item" data-add="${item.kind}" title="Add ${item.label}">
         <span class="icon icon-md palette-icon" data-svg="${item.icon}"></span>
         <span>${item.label}</span>
       </div>
-    `).join("");
+    `
+      )
+      .join("");
 
     $("#palette-container").html(paletteHtml);
     // Render SVG icons in palette
     $("#palette-container [data-svg]").each(function () {
       const name = $(this).data("svg");
-      const iconHtml = (typeof svg === "function" && svg(name)) || '';
+      const iconHtml = (typeof svg === "function" && svg(name)) || "";
       if (iconHtml) {
         $(this).html(iconHtml);
       }
@@ -43,14 +47,18 @@ const Controls = {
   },
 
   updateLayerTree() {
-    if (!Doc.current) return;
+    if (!Doc.current) {
+      return;
+    }
     const treeHtml = _renderTreeNode(Doc.current, Canvas.selected);
     $("#layer-tree-container").html(treeHtml);
   },
 
   showProps(nodeId) {
     const $container = $("#prop-list-container");
-    if (!$container.length) return;
+    if (!$container.length) {
+      return;
+    }
 
     const node = Doc.findNode(nodeId);
     if (!node) {
@@ -73,7 +81,7 @@ const Controls = {
       html += `
         <div class="prop-row">
           <label class="prop-label">Content</label>
-          <input type="text" class="prop-input" id="prop-text-val" value="${_escapeHtml(node.text || '')}">
+          <input type="text" class="prop-input" id="prop-text-val" value="${_escapeHtml(node.text || "")}">
         </div>
       `;
     }
@@ -85,32 +93,32 @@ const Controls = {
           <label class="prop-label">Font Size</label>
           <select class="prop-select" data-prop="size">
             <option value="">Default (md)</option>
-            <option value="xs" ${props.size === 'xs' ? 'selected' : ''}>xs (11px)</option>
-            <option value="sm" ${props.size === 'sm' ? 'selected' : ''}>sm (13px)</option>
-            <option value="md" ${props.size === 'md' ? 'selected' : ''}>md (15px)</option>
-            <option value="lg" ${props.size === 'lg' ? 'selected' : ''}>lg (22px)</option>
-            <option value="xl" ${props.size === 'xl' ? 'selected' : ''}>xl (36px)</option>
-            <option value="2xl" ${props.size === '2xl' ? 'selected' : ''}>2xl (48px)</option>
+            <option value="xs" ${props.size === "xs" ? "selected" : ""}>xs (11px)</option>
+            <option value="sm" ${props.size === "sm" ? "selected" : ""}>sm (13px)</option>
+            <option value="md" ${props.size === "md" ? "selected" : ""}>md (15px)</option>
+            <option value="lg" ${props.size === "lg" ? "selected" : ""}>lg (22px)</option>
+            <option value="xl" ${props.size === "xl" ? "selected" : ""}>xl (36px)</option>
+            <option value="2xl" ${props.size === "2xl" ? "selected" : ""}>2xl (48px)</option>
           </select>
         </div>
         <div class="prop-row">
           <label class="prop-label">Weight</label>
           <select class="prop-select" data-prop="weight">
             <option value="">Default (normal)</option>
-            <option value="normal" ${props.weight === 'normal' ? 'selected' : ''}>Normal (400)</option>
-            <option value="medium" ${props.weight === 'medium' ? 'selected' : ''}>Medium (500)</option>
-            <option value="semibold" ${props.weight === 'semibold' ? 'selected' : ''}>Semibold (600)</option>
-            <option value="bold" ${props.weight === 'bold' ? 'selected' : ''}>Bold (700)</option>
-            <option value="heavy" ${props.weight === 'heavy' ? 'selected' : ''}>Heavy (800)</option>
+            <option value="normal" ${props.weight === "normal" ? "selected" : ""}>Normal (400)</option>
+            <option value="medium" ${props.weight === "medium" ? "selected" : ""}>Medium (500)</option>
+            <option value="semibold" ${props.weight === "semibold" ? "selected" : ""}>Semibold (600)</option>
+            <option value="bold" ${props.weight === "bold" ? "selected" : ""}>Bold (700)</option>
+            <option value="heavy" ${props.weight === "heavy" ? "selected" : ""}>Heavy (800)</option>
           </select>
         </div>
         <div class="prop-row">
           <label class="prop-label">Align</label>
           <select class="prop-select" data-prop="align">
             <option value="">Left</option>
-            <option value="center" ${props.align === 'center' ? 'selected' : ''}>Center</option>
-            <option value="right" ${props.align === 'right' ? 'selected' : ''}>Right</option>
-            <option value="space-between" ${props.align === 'space-between' ? 'selected' : ''}>Space Between</option>
+            <option value="center" ${props.align === "center" ? "selected" : ""}>Center</option>
+            <option value="right" ${props.align === "right" ? "selected" : ""}>Right</option>
+            <option value="space-between" ${props.align === "space-between" ? "selected" : ""}>Space Between</option>
           </select>
         </div>
       `;
@@ -122,12 +130,12 @@ const Controls = {
         <label class="prop-label">Color</label>
         <select class="prop-select" data-prop="color">
           <option value="">Default</option>
-          <option value="primary" ${props.color === 'primary' ? 'selected' : ''}>Primary Blue</option>
-          <option value="secondary" ${props.color === 'secondary' ? 'selected' : ''}>Secondary Slate</option>
-          <option value="muted" ${props.color === 'muted' ? 'selected' : ''}>Muted Grey</option>
-          <option value="accent" ${props.color === 'accent' ? 'selected' : ''}>Royal Purple</option>
-          <option value="danger" ${props.color === 'danger' ? 'selected' : ''}>Signal Red</option>
-          <option value="inverse" ${props.color === 'inverse' ? 'selected' : ''}>White / Light</option>
+          <option value="primary" ${props.color === "primary" ? "selected" : ""}>Primary Blue</option>
+          <option value="secondary" ${props.color === "secondary" ? "selected" : ""}>Secondary Slate</option>
+          <option value="muted" ${props.color === "muted" ? "selected" : ""}>Muted Grey</option>
+          <option value="accent" ${props.color === "accent" ? "selected" : ""}>Royal Purple</option>
+          <option value="danger" ${props.color === "danger" ? "selected" : ""}>Signal Red</option>
+          <option value="inverse" ${props.color === "inverse" ? "selected" : ""}>White / Light</option>
         </select>
       </div>
     `;
@@ -138,11 +146,11 @@ const Controls = {
         <div class="prop-row">
           <label class="prop-label">Variant</label>
           <select class="prop-select" data-prop="variant">
-            <option value="primary" ${props.variant === 'primary' ? 'selected' : ''}>Primary (Blue)</option>
-            <option value="secondary" ${props.variant === 'secondary' ? 'selected' : ''}>Secondary (Light)</option>
-            <option value="accent" ${props.variant === 'accent' ? 'selected' : ''}>Accent (Purple)</option>
-            <option value="danger" ${props.variant === 'danger' ? 'selected' : ''}>Danger (Red)</option>
-            <option value="outline" ${props.variant === 'outline' ? 'selected' : ''}>Outline</option>
+            <option value="primary" ${props.variant === "primary" ? "selected" : ""}>Primary (Blue)</option>
+            <option value="secondary" ${props.variant === "secondary" ? "selected" : ""}>Secondary (Light)</option>
+            <option value="accent" ${props.variant === "accent" ? "selected" : ""}>Accent (Purple)</option>
+            <option value="danger" ${props.variant === "danger" ? "selected" : ""}>Danger (Red)</option>
+            <option value="outline" ${props.variant === "outline" ? "selected" : ""}>Outline</option>
           </select>
         </div>
       `;
@@ -154,10 +162,10 @@ const Controls = {
         <div class="prop-row">
           <label class="prop-label">Columns</label>
           <select class="prop-select" data-prop="cols">
-            <option value="1" ${props.cols == 1 ? 'selected' : ''}>1 Column</option>
-            <option value="2" ${props.cols == 2 ? 'selected' : ''}>2 Columns</option>
-            <option value="3" ${props.cols == 3 ? 'selected' : ''}>3 Columns</option>
-            <option value="4" ${props.cols == 4 ? 'selected' : ''}>4 Columns</option>
+            <option value="1" ${Number(props.cols) === 1 ? "selected" : ""}>1 Column</option>
+            <option value="2" ${Number(props.cols) === 2 ? "selected" : ""}>2 Columns</option>
+            <option value="3" ${Number(props.cols) === 3 ? "selected" : ""}>3 Columns</option>
+            <option value="4" ${Number(props.cols) === 4 ? "selected" : ""}>4 Columns</option>
           </select>
         </div>
       `;
@@ -169,33 +177,33 @@ const Controls = {
         <label class="prop-label">Padding</label>
         <select class="prop-select" data-prop="pad">
           <option value="">Default</option>
-          <option value="none" ${props.pad === 'none' ? 'selected' : ''}>None (0)</option>
-          <option value="sm" ${props.pad === 'sm' ? 'selected' : ''}>Small (16px)</option>
-          <option value="md" ${props.pad === 'md' ? 'selected' : ''}>Medium (24px)</option>
-          <option value="lg" ${props.pad === 'lg' ? 'selected' : ''}>Large (48px)</option>
-          <option value="xl" ${props.pad === 'xl' ? 'selected' : ''}>Extra Large (96px)</option>
+          <option value="none" ${props.pad === "none" ? "selected" : ""}>None (0)</option>
+          <option value="sm" ${props.pad === "sm" ? "selected" : ""}>Small (16px)</option>
+          <option value="md" ${props.pad === "md" ? "selected" : ""}>Medium (24px)</option>
+          <option value="lg" ${props.pad === "lg" ? "selected" : ""}>Large (48px)</option>
+          <option value="xl" ${props.pad === "xl" ? "selected" : ""}>Extra Large (96px)</option>
         </select>
       </div>
       <div class="prop-row">
         <label class="prop-label">Gap</label>
         <select class="prop-select" data-prop="gap">
           <option value="">Default</option>
-          <option value="none" ${props.gap === 'none' ? 'selected' : ''}>None (0)</option>
-          <option value="sm" ${props.gap === 'sm' ? 'selected' : ''}>Small (8px)</option>
-          <option value="md" ${props.gap === 'md' ? 'selected' : ''}>Medium (16px)</option>
-          <option value="lg" ${props.gap === 'lg' ? 'selected' : ''}>Large (24px)</option>
-          <option value="xl" ${props.gap === 'xl' ? 'selected' : ''}>Extra Large (48px)</option>
+          <option value="none" ${props.gap === "none" ? "selected" : ""}>None (0)</option>
+          <option value="sm" ${props.gap === "sm" ? "selected" : ""}>Small (8px)</option>
+          <option value="md" ${props.gap === "md" ? "selected" : ""}>Medium (16px)</option>
+          <option value="lg" ${props.gap === "lg" ? "selected" : ""}>Large (24px)</option>
+          <option value="xl" ${props.gap === "xl" ? "selected" : ""}>Extra Large (48px)</option>
         </select>
       </div>
       <div class="prop-row">
         <label class="prop-label">Radius</label>
         <select class="prop-select" data-prop="radius">
           <option value="">Default</option>
-          <option value="none" ${props.radius === 'none' ? 'selected' : ''}>None (0)</option>
-          <option value="sm" ${props.radius === 'sm' ? 'selected' : ''}>Small (6px)</option>
-          <option value="md" ${props.radius === 'md' ? 'selected' : ''}>Medium (10px)</option>
-          <option value="lg" ${props.radius === 'lg' ? 'selected' : ''}>Large (16px)</option>
-          <option value="full" ${props.radius === 'full' ? 'selected' : ''}>Pill / Full</option>
+          <option value="none" ${props.radius === "none" ? "selected" : ""}>None (0)</option>
+          <option value="sm" ${props.radius === "sm" ? "selected" : ""}>Small (6px)</option>
+          <option value="md" ${props.radius === "md" ? "selected" : ""}>Medium (10px)</option>
+          <option value="lg" ${props.radius === "lg" ? "selected" : ""}>Large (16px)</option>
+          <option value="full" ${props.radius === "full" ? "selected" : ""}>Pill / Full</option>
         </select>
       </div>
     `;
@@ -205,11 +213,11 @@ const Controls = {
       html += `
         <div class="prop-row">
           <label class="prop-label">Image URL</label>
-          <input type="text" class="prop-input" data-prop="src" value="${_escapeHtml(props.src || '')}" placeholder="https://...">
+          <input type="text" class="prop-input" data-prop="src" value="${_escapeHtml(props.src || "")}" placeholder="https://...">
         </div>
         <div class="prop-row">
           <label class="prop-label">Alt Text</label>
-          <input type="text" class="prop-input" data-prop="alt" value="${_escapeHtml(props.alt || '')}" placeholder="Description">
+          <input type="text" class="prop-input" data-prop="alt" value="${_escapeHtml(props.alt || "")}" placeholder="Description">
         </div>
       `;
     }
@@ -221,7 +229,7 @@ const Controls = {
           <label class="prop-label">Direction</label>
           <select class="prop-select" data-prop="direction">
             <option value="">Column (Vertical)</option>
-            <option value="row" ${props.direction === 'row' ? 'selected' : ''}>Row (Horizontal)</option>
+            <option value="row" ${props.direction === "row" ? "selected" : ""}>Row (Horizontal)</option>
           </select>
         </div>
       `;
@@ -259,9 +267,15 @@ const Controls = {
     });
 
     // Bind node actions
-    $container.find("#btn-node-up").on("click", function () { run("block:move", nodeId, "up"); });
-    $container.find("#btn-node-down").on("click", function () { run("block:move", nodeId, "down"); });
-    $container.find("#btn-node-dup").on("click", function () { run("block:duplicate", nodeId); });
+    $container.find("#btn-node-up").on("click", function () {
+      run("block:move", nodeId, "up");
+    });
+    $container.find("#btn-node-down").on("click", function () {
+      run("block:move", nodeId, "down");
+    });
+    $container.find("#btn-node-dup").on("click", function () {
+      run("block:duplicate", nodeId);
+    });
     $container.find("#btn-node-del").on("click", function () {
       Canvas.selected = null;
       run("block:remove", nodeId);
@@ -282,7 +296,12 @@ const Controls = {
         parentId = Doc.current.id;
       } else {
         const selectedNode = Doc.findNode(parentId);
-        if (selectedNode && selectedNode.kind !== "section" && selectedNode.kind !== "grid" && selectedNode.kind !== "page") {
+        if (
+          selectedNode &&
+          selectedNode.kind !== "section" &&
+          selectedNode.kind !== "grid" &&
+          selectedNode.kind !== "page"
+        ) {
           const parent = Doc.findParent(parentId);
           parentId = parent ? parent.id : Doc.current.id;
         }
@@ -297,17 +316,19 @@ const Controls = {
       const id = $(this).data("id");
       Canvas.select(id);
     });
-  }
+  },
 };
 
 function _renderTreeNode(node, selectedId, depth = 0) {
-  if (!node) return "";
+  if (!node) {
+    return "";
+  }
   const isSelected = node.id === selectedId;
   const padLeft = depth * 14 + 6;
   const label = node.text ? `"${node.text.slice(0, 16)}..."` : node.kind;
 
   let html = `
-    <div class="tree-node ${isSelected ? 'selected' : ''}" data-id="${node.id}" style="padding-left: ${padLeft}px">
+    <div class="tree-node ${isSelected ? "selected" : ""}" data-id="${node.id}" style="padding-left: ${padLeft}px">
       <div class="tree-node-title">
         <span>${_getIconForKind(node.kind)}</span>
         <span>${label}</span>
@@ -317,7 +338,7 @@ function _renderTreeNode(node, selectedId, depth = 0) {
   `;
 
   if (node.children && node.children.length) {
-    html += node.children.map(c => _renderTreeNode(c, selectedId, depth + 1)).join("");
+    html += node.children.map((c) => _renderTreeNode(c, selectedId, depth + 1)).join("");
   }
 
   return html;
@@ -332,7 +353,7 @@ function _getIconForKind(kind) {
     image: "image",
     grid: "grid",
     list: "list",
-    form: "form"
+    form: "form",
   };
   const iconName = map[kind] || "dot";
   if (typeof svg === "function") {
@@ -343,5 +364,9 @@ function _getIconForKind(kind) {
 }
 
 function _escapeHtml(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

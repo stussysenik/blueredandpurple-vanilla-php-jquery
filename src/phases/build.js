@@ -8,8 +8,12 @@ const BuildPhase = {
   },
 
   compileToHtml(doc) {
-    if (!doc) doc = Doc.current;
-    if (!doc) return "";
+    if (!doc) {
+      doc = Doc.current;
+    }
+    if (!doc) {
+      return "";
+    }
 
     const title = (doc.props && doc.props.title) || "BlueWorldAndRed Web Production";
     const bodyHtml = _nodeToSemanticHtml(doc, 2);
@@ -97,11 +101,22 @@ ${bodyHtml}
         ShipPhase.refresh();
       }
     });
-  }
+  },
 };
 
+function _escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function _nodeToSemanticHtml(node, indentLevel = 2) {
-  if (!node) return "";
+  if (!node) {
+    return "";
+  }
   const indent = "  ".repeat(indentLevel);
   const tag = _tagForSemantic(node.kind);
   const inlineStyles = _computeInlineStyles(node);
@@ -109,7 +124,8 @@ function _nodeToSemanticHtml(node, indentLevel = 2) {
   const classAttr = _computeClasses(node);
 
   if (node.kind === "image") {
-    const src = (node.props && node.props.src) || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800";
+    const src =
+      (node.props && node.props.src) || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800";
     const alt = (node.props && node.props.alt) || "Graphic Asset";
     return `${indent}<img src="${_escapeHtml(src)}" alt="${_escapeHtml(alt)}"${classAttr}${styleAttr}>`;
   }
@@ -118,7 +134,8 @@ function _nodeToSemanticHtml(node, indentLevel = 2) {
   if (node.text) {
     childrenHtml = _escapeHtml(node.text);
   } else if (node.children && node.children.length) {
-    childrenHtml = "\n" + node.children.map(c => _nodeToSemanticHtml(c, indentLevel + 1)).join("\n") + "\n" + indent;
+    childrenHtml =
+      "\n" + node.children.map((c) => _nodeToSemanticHtml(c, indentLevel + 1)).join("\n") + "\n" + indent;
   }
 
   return `${indent}<${tag}${classAttr}${styleAttr}>${childrenHtml}</${tag}>`;
@@ -133,14 +150,16 @@ function _tagForSemantic(kind) {
     button: "button",
     list: "ul",
     form: "form",
-    grid: "div"
+    grid: "div",
   };
   return map[kind] || "div";
 }
 
 function _computeClasses(node) {
   const classes = [];
-  if (node.kind === "grid") classes.push("grid");
+  if (node.kind === "grid") {
+    classes.push("grid");
+  }
   if (node.kind === "button") {
     const variant = (node.props && node.props.variant) || "primary";
     classes.push(`btn btn-${variant}`);
@@ -153,38 +172,71 @@ function _computeInlineStyles(node) {
   const props = node.props || {};
 
   if (props.size) {
-    const sizeMap = { xs: "var(--t1)", sm: "var(--t2)", md: "var(--t3)", lg: "var(--t5)", xl: "var(--t7)", "2xl": "var(--t8)" };
-    if (sizeMap[props.size]) styles.push(`font-size: ${sizeMap[props.size]}`);
+    const sizeMap = {
+      xs: "var(--t1)",
+      sm: "var(--t2)",
+      md: "var(--t3)",
+      lg: "var(--t5)",
+      xl: "var(--t7)",
+      "2xl": "var(--t8)",
+    };
+    if (sizeMap[props.size]) {
+      styles.push(`font-size: ${sizeMap[props.size]}`);
+    }
   }
   if (props.weight) {
-    const weightMap = { normal: "var(--w1)", medium: "var(--w2)", semibold: "var(--w3)", bold: "var(--w4)", heavy: "var(--w5)" };
-    if (weightMap[props.weight]) styles.push(`font-weight: ${weightMap[props.weight]}`);
+    const weightMap = {
+      normal: "var(--w1)",
+      medium: "var(--w2)",
+      semibold: "var(--w3)",
+      bold: "var(--w4)",
+      heavy: "var(--w5)",
+    };
+    if (weightMap[props.weight]) {
+      styles.push(`font-weight: ${weightMap[props.weight]}`);
+    }
   }
   if (props.align) {
     styles.push(`text-align: ${props.align}`);
   }
   if (props.color) {
-    const colorMap = { primary: "var(--c-blue)", secondary: "var(--fg-muted)", muted: "var(--fg-muted)", accent: "var(--c-purple)", danger: "var(--c-red)" };
-    if (colorMap[props.color]) styles.push(`color: ${colorMap[props.color]}`);
+    const colorMap = {
+      primary: "var(--c-blue)",
+      secondary: "var(--fg-muted)",
+      muted: "var(--fg-muted)",
+      accent: "var(--c-purple)",
+      danger: "var(--c-red)",
+    };
+    if (colorMap[props.color]) {
+      styles.push(`color: ${colorMap[props.color]}`);
+    }
   }
   if (props.pad) {
     const padMap = { none: "0", sm: "var(--s2)", md: "var(--s3)", lg: "var(--s5)", xl: "var(--s7)" };
-    if (padMap[props.pad]) styles.push(`padding: ${padMap[props.pad]}`);
+    if (padMap[props.pad]) {
+      styles.push(`padding: ${padMap[props.pad]}`);
+    }
   }
   if (props.gap) {
     const gapMap = { none: "0", sm: "var(--s1)", md: "var(--s2)", lg: "var(--s3)", xl: "var(--s5)" };
-    if (gapMap[props.gap]) styles.push(`gap: ${gapMap[props.gap]}`);
+    if (gapMap[props.gap]) {
+      styles.push(`gap: ${gapMap[props.gap]}`);
+    }
   }
   if (props.radius) {
     const radMap = { sm: "var(--r2)", md: "var(--r3)", lg: "var(--r4)", full: "var(--r-full)" };
-    if (radMap[props.radius]) styles.push(`border-radius: ${radMap[props.radius]}`);
+    if (radMap[props.radius]) {
+      styles.push(`border-radius: ${radMap[props.radius]}`);
+    }
   }
   if (node.kind === "grid" && props.cols) {
     styles.push(`grid-template-columns: repeat(${props.cols}, minmax(0, 1fr))`);
   }
   if (props.direction === "row") {
     styles.push("display: flex; flex-direction: row; align-items: center");
-    if (props.align === "space-between") styles.push("justify-content: space-between");
+    if (props.align === "space-between") {
+      styles.push("justify-content: space-between");
+    }
   }
 
   return styles.join("; ");

@@ -8,15 +8,18 @@ const ShipPhase = {
   },
 
   refresh() {
-    if (!Doc.current) return;
+    if (!Doc.current) {
+      return;
+    }
     const docId = Doc.current.id || "project";
     const previewUrl = `https://${docId}.vercel.app`;
     $("#ship-preview-url").text(previewUrl).attr("href", "#");
   },
 
   generateHandoffLink() {
-    if (!Doc.current) return window.location.href;
-    const encoded = encodeURIComponent(JSON.stringify(Doc.current));
+    if (!Doc.current) {
+      return window.location.href;
+    }
     const url = new URL(window.location.href);
     url.searchParams.set("view", "handoff");
     return url.toString();
@@ -65,5 +68,5 @@ const ShipPhase = {
         App.toast("Production build deployed!", "success");
       }, 1200);
     });
-  }
+  },
 };

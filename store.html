@@ -1,385 +1,784 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlueWorldAndRed — Frontend JIT Agency | B2B Design & Technical Consultancy</title>
-  <meta name="description" content="We build your frontend on demand. AI-powered design iterations, production-grade code, deployed to edge in hours. The super templating era is here.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlueWorldAndRed — Frontend JIT Agency | B2B Design & Technical Consultancy</title>
+    <meta
+      name="description"
+      content="We build your frontend on demand. AI-powered design iterations, production-grade code, deployed to edge in hours. The super templating era is here."
+    />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Custom Store Styles (includes tokens) -->
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/store.css">
-</head>
-<body class="bg-br-dark">
+    <!-- Design tokens + store component styles -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/store.css" />
 
-  <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 ph4 pv3">
-    <div class="mw9 center flex items-center justify-between">
-      <a href="#top" class="flex items-center gap2 br-ink no-underline">
-        <span class="gradient-bg dib" style="width:28px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span class="icon icon-sm" style="color:var(--paper)" data-svg="brand"></span></span>
-        <span class="f4 fw6 br-ink">BlueWorldAndRed</span>
-      </a>
-      <div class="flex items-center gap4 dn db-l">
-        <a href="#capabilities" class="br-muted hover-br-ink f6 no-underline transition-colors">Capabilities</a>
-        <a href="#generator" class="br-muted hover-br-ink f6 no-underline transition-colors">Generator</a>
-        <a href="#templates" class="br-muted hover-br-ink f6 no-underline transition-colors">Templates</a>
-        <a href="#process" class="br-muted hover-br-ink f6 no-underline transition-colors">Process</a>
-        <a href="#pricing" class="br-muted hover-br-ink f6 no-underline transition-colors">Pricing</a>
-      </div>
-      <a href="#generator" class="cta-button f6 no-underline">Start Generating <span class="icon icon-xs" data-svg="right"></span></a>
-    </div>
-  </nav>
+    <!-- Tachyons: layout / spacing / typography utilities -->
+    <link rel="stylesheet" href="https://unpkg.com/tachyons@4.12.0/css/tachyons.min.css" />
 
-  <!-- Construction Grid -->
-  <div class="grid-rig" aria-hidden="true">
-    <span class="grid-rig__v grid-rig__v--1"></span>
-    <span class="grid-rig__v grid-rig__v--2"></span>
-    <span class="grid-rig__v grid-rig__v--3"></span>
-    <span class="grid-rig__h grid-rig__h--1"></span>
-    <span class="grid-rig__h grid-rig__h--2"></span>
-  </div>
+    <!-- UnoCSS runtime: generates the custom .br-* semantic color utilities
+         on demand by scanning the DOM. Config MUST precede the runtime script. -->
+    <script>
+      window.__unocss = {
+        runtime: {
+          defaults: {
+            presets: [],
+            rules: [
+              ["br-ink", { color: "var(--br-ink)" }],
+              ["br-muted", { color: "var(--br-muted)" }],
+              ["br-faint", { color: "var(--br-faint)" }],
+              ["br-green", { color: "var(--br-green)" }],
+              ["br-blue", { color: "var(--br-blue)" }],
+              ["br-surface", { color: "var(--br-surface)" }],
+              ["br-surface2", { color: "var(--br-surface2)" }],
+              ["br-surface-2", { color: "var(--br-surface-2)" }],
+              ["br-border", { color: "var(--br-border)" }],
+              ["br-paper", { color: "var(--br-paper)" }],
+              ["br-paper-1", { color: "var(--br-paper-1)" }],
+              ["br-fg", { color: "var(--br-fg)" }],
+              ["br-accent", { color: "var(--br-accent)" }],
+              ["br-accent-hover", { color: "var(--br-accent-hover)" }],
+              ["br-dark", { color: "var(--br-dark)" }],
+              ["br-amber", { color: "var(--br-amber)" }],
+              ["br-red", { color: "var(--br-red)" }],
+              ["bg-br-dark", { background: "var(--br-dark)" }],
+              [/^hover-br-ink$/, () => ".hover-br-ink:hover{color:var(--br-ink);}"],
+              [/^hover-white$/, () => ".hover-white:hover{color:#ffffff;}"],
+            ],
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/@unocss/runtime@0.65.1/uno.global.js"></script>
 
-  <!-- Hero Section -->
-  <section id="top" class="pt6 pb5 relative noise-overlay" style="min-height:100vh; display:flex; align-items:center;">
-    <div class="mw8 center ph4 relative" style="z-index:1;">
-      <div class="fade-in-up">
-        <div class="inline-flex items-center gap2 ph3 pv1 br-full f7 fw6 mb4" style="background:var(--accent-faint); color:var(--accent); border:1px solid var(--accent-subtle);">
-          <span class="pulse-dot" style="width:5px;height:5px;background:var(--accent);border-radius:50%;display:inline-block;"></span>
-          Frontend JIT Agency — Now Accepting B2B Clients
-        </div>
-
-        <h1 class="f-headline fw7 br-ink lh-title mb3" style="letter-spacing:-0.03em; font-weight: 300;">
-          We build your frontend<br>
-          <span class="gradient-text">on demand.</span>
-        </h1>
-
-        <p class="f3 br-muted lh-copy mw7 mb4">
-          AI-powered design iterations. Production-grade code. Deployed to edge in hours, not weeks.
-          You prompt, we generate. Choose your visual direction. Ship instantly.
-        </p>
-
-        <div class="flex flex-wrap gap3 items-center mb5">
-          <a href="#generator" class="cta-button f4 no-underline">
-            <span class="icon icon-sm" data-svg="spark"></span> Generate Your Frontend
+    <!-- Hide Alpine/HTMX elements until their runtimes initialize -->
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ════════════════════════════════════════════════════════════════════
+         StoreApp — single Alpine component owns all reactive state:
+         generator (prompt/style/status), modal, iteration selection.
+         ════════════════════════════════════════════════════════════════════ -->
+    <div x-data="storeApp()" x-init="init()" x-cloak>
+      <!-- Navigation -->
+      <nav class="fixed top-0 left-0 right-0 z-50 ph4 pv3">
+        <div class="mw9 center flex items-center justify-between">
+          <a href="#top" class="flex items-center gap2 br-ink no-underline">
+            <span
+              class="gradient-bg dib"
+              style="
+                width: 28px;
+                height: 28px;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              ><span class="icon icon-sm" style="color: var(--paper)" data-svg="brand"></span
+            ></span>
+            <span class="f4 fw6 br-ink">BlueWorldAndRed</span>
           </a>
-          <a href="#process" class="btn-secondary f4 no-underline">
-            See How It Works
+          <div class="flex items-center gap4 dn db-l">
+            <a href="#capabilities" class="br-muted hover-br-ink f6 no-underline transition-colors"
+              >Capabilities</a
+            >
+            <a href="#generator" class="br-muted hover-br-ink f6 no-underline transition-colors">Generator</a>
+            <a href="#templates" class="br-muted hover-br-ink f6 no-underline transition-colors">Templates</a>
+            <a href="#process" class="br-muted hover-br-ink f6 no-underline transition-colors">Process</a>
+            <a href="#pricing" class="br-muted hover-br-ink f6 no-underline transition-colors">Pricing</a>
+          </div>
+          <button class="btn btn-icon btn-sm" onclick="toggleTheme()" aria-label="Toggle theme" style="background:var(--br-surface2);border:1px solid var(--br-border);">
+            <span data-svg="theme"></span>
+          </button>
+          <a href="#generator" class="cta-button f6 no-underline"
+            >Start Generating <span class="icon icon-xs" data-svg="right"></span
+          ></a>
+        </div>
+      </nav>
+
+      <!-- Construction Grid -->
+      <div class="grid-rig" aria-hidden="true">
+        <span class="grid-rig__v grid-rig__v--1"></span>
+        <span class="grid-rig__v grid-rig__v--2"></span>
+        <span class="grid-rig__v grid-rig__v--3"></span>
+        <span class="grid-rig__h grid-rig__h--1"></span>
+        <span class="grid-rig__h grid-rig__h--2"></span>
+      </div>
+
+      <!-- Hero Section -->
+      <section
+        id="top"
+        class="pt6 pb5 relative noise-overlay"
+        style="min-height: 100vh; display: flex; align-items: center"
+      >
+        <div class="mw8 center ph4 relative" style="z-index: 1">
+          <div class="fade-in-up">
+            <div
+              class="inline-flex items-center gap2 ph3 pv1 br-full f7 fw6 mb4"
+              style="
+                background: var(--accent-faint);
+                color: var(--accent);
+                border: 1px solid var(--accent-subtle);
+              "
+            >
+              <span
+                class="pulse-dot"
+                style="
+                  width: 5px;
+                  height: 5px;
+                  background: var(--accent);
+                  border-radius: 50%;
+                  display: inline-block;
+                "
+              ></span>
+              Frontend JIT Agency — Now Accepting B2B Clients
+            </div>
+
+            <h1 class="f-headline fw7 br-ink lh-title mb3" style="letter-spacing: -0.03em; font-weight: 300">
+              We build your frontend<br />
+              <span class="gradient-text">on demand.</span>
+            </h1>
+
+            <p class="f3 br-muted lh-copy mw7 mb4">
+              AI-powered design iterations. Production-grade code. Deployed to edge in hours, not weeks. You
+              prompt, we generate. Choose your visual direction. Ship instantly.
+            </p>
+
+            <div class="flex flex-wrap gap3 items-center mb5">
+              <a href="#generator" class="cta-button f4 no-underline">
+                <span class="icon icon-sm" data-svg="spark"></span> Generate Your Frontend
+              </a>
+              <a href="#process" class="btn-secondary f4 no-underline"> See How It Works </a>
+            </div>
+
+            <!-- Social Proof Marquee -->
+            <div
+              class="overflow-hidden pv3"
+              style="mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)"
+            >
+              <div class="marquee-track flex gap5 nowrap" style="width: max-content">
+                <span class="br-muted f6 fw5">24h average delivery</span>
+                <span class="br-muted f6 fw5">142+ templates generated</span>
+                <span class="br-muted f6 fw5">B2B & Enterprise ready</span>
+                <span class="br-muted f6 fw5">Zero-config deployment</span>
+                <span class="br-muted f6 fw5">Production HTML/CSS/JS</span>
+                <span class="br-muted f6 fw5">Unlimited iterations</span>
+                <span class="br-muted f6 fw5">24h average delivery</span>
+                <span class="br-muted f6 fw5">142+ templates generated</span>
+                <span class="br-muted f6 fw5">B2B & Enterprise ready</span>
+                <span class="br-muted f6 fw5">Zero-config deployment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities Section -->
+      <section id="capabilities" class="pv6" style="background: var(--br-surface)">
+        <div class="mw9 center ph4">
+          <div class="tc mb5">
+            <span class="section-label" style="color: var(--accent)">Capabilities</span>
+            <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight: 300">
+              A visual frontend bridge for modern teams
+            </h2>
+            <p class="br-muted f4 mw6 center lh-copy">
+              From startup MVPs to enterprise design systems — we deliver pixel-perfect, production-ready
+              frontend at the speed of thought.
+            </p>
+          </div>
+
+          <div
+            class="grid gap4 mt5 stagger-children"
+            style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))"
+          >
+            <!-- Card 1 -->
+            <div
+              class="card-lift br3 p4"
+              style="background: var(--br-paper-1); border: 1px solid var(--br-line)"
+            >
+              <div class="f3 mb3" style="color: var(--accent)">
+                <span class="icon icon-lg" data-svg="brush"></span>
+              </div>
+              <h3 class="f4 fw6 br-ink mb2">Visual Iteration Engine</h3>
+              <p class="br-muted f6 lh-copy">
+                Prompt your vision, receive multiple high-fidelity visual directions. Iterate until
+                pixel-perfect. No design tools needed.
+              </p>
+            </div>
+            <!-- Card 2 -->
+            <div
+              class="card-lift br3 p4"
+              style="background: var(--br-paper-1); border: 1px solid var(--br-line)"
+            >
+              <div class="f3 mb3" style="color: var(--accent)">
+                <span class="icon icon-lg" data-svg="code"></span>
+              </div>
+              <h3 class="f4 fw6 br-ink mb2">Production-Grade Output</h3>
+              <p class="br-muted f6 lh-copy">
+                Clean HTML5, semantic CSS, vanilla JS. Zero bloat. Lighthouse 100. Accessible by default.
+              </p>
+            </div>
+            <!-- Card 3 -->
+            <div
+              class="card-lift br3 p4"
+              style="background: var(--br-paper-1); border: 1px solid var(--br-line)"
+            >
+              <div class="f3 mb3" style="color: var(--accent)">
+                <span class="icon icon-lg" data-svg="zap"></span>
+              </div>
+              <h3 class="f4 fw6 br-ink mb2">Edge Deployment in Hours</h3>
+              <p class="br-muted f6 lh-copy">
+                From prompt to live URL in under 24 hours. Vercel edge network. SSL. Global CDN. Your
+                frontend, worldwide, instantly.
+              </p>
+            </div>
+            <!-- Card 4 -->
+            <div
+              class="card-lift br3 p4"
+              style="background: var(--br-paper-1); border: 1px solid var(--br-line)"
+            >
+              <div class="f3 mb3" style="color: var(--accent)">
+                <span class="icon icon-lg" data-svg="users"></span>
+              </div>
+              <h3 class="f4 fw6 br-ink mb2">B2B & Enterprise Ready</h3>
+              <p class="br-muted f6 lh-copy">
+                White-label capable. SOW contracts. NDAs. Dedicated pipelines for agencies, consultancies, and
+                in-house teams.
+              </p>
+            </div>
+            <!-- Card 5 -->
+            <div
+              class="card-lift br3 p4"
+              style="background: var(--br-paper-1); border: 1px solid var(--br-line)"
+            >
+              <div class="f3 mb3" style="color: var(--accent)">
+                <span class="icon icon-lg" data-svg="layers"></span>
+              </div>
+              <h3 class="f4 fw6 br-ink mb2">Design System Integration</h3>
+              <p class="br-muted f6 lh-copy">
+                We train on your existing templates, brand guidelines, and component libraries. Consistent
+                output that feels like yours.
+              </p>
+            </div>
+            <!-- Card 6 -->
+            <div
+              class="card-lift br3 p4"
+              style="background: var(--br-paper-1); border: 1px solid var(--br-line)"
+            >
+              <div class="f3 mb3" style="color: var(--accent)">
+                <span class="icon icon-lg" data-svg="reset"></span>
+              </div>
+              <h3 class="f4 fw6 br-ink mb2">Continuous Iteration</h3>
+              <p class="br-muted f6 lh-copy">
+                Not happy? Regenerate. Change direction entirely. Our JIT model means zero sunk cost on any
+                single iteration.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Generator Section -->
+      <section id="generator" class="pv6 relative">
+        <div class="mw9 center ph4">
+          <div class="tc mb5">
+            <span class="section-label" style="color: var(--accent)">The generator</span>
+            <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight: 300">
+              Describe what you need.<br /><span class="gradient-text">Watch it materialize.</span>
+            </h2>
+            <p class="br-muted f4 mw6 center lh-copy">
+              Our AI has been trained on hundreds of high-converting B2B templates. Tell it what to build — it
+              generates multiple visual directions instantly.
+            </p>
+          </div>
+
+          <!-- Prompt Interface -->
+          <div class="mw8 center mb5">
+            <div class="gen-canvas p4">
+              <div class="flex items-center gap2 mb3">
+                <span class="br-muted f7 fw6">Prompt</span>
+                <span class="br-muted f7">·</span>
+                <span
+                  class="br-green f7 fw6"
+                  id="gen-status"
+                  x-text="status"
+                  :style="{ color: statusColor }"
+                ></span>
+              </div>
+              <textarea
+                id="gen-prompt"
+                name="prompt"
+                class="prompt-input mb4"
+                placeholder="e.g., B2B SaaS landing page for an AI-powered design tool targeting enterprise buyers. Dark theme with blue accents. Hero with headline, subhead, CTA. Feature grid. Social proof logos. Pricing section. Footer."
+                x-model="prompt"
+              ></textarea>
+
+              <div class="flex flex-wrap gap3 items-center justify-between">
+                <!-- Style selector — reactive via Alpine -->
+                <div class="flex gap2">
+                  <template x-for="s in styles" :key="s.id">
+                    <button
+                      type="button"
+                      class="gen-style-btn ph3 pv2 br3 f7 fw6"
+                      :class="style === s.id ? 'active' : ''"
+                      @click="setStyle(s.id)"
+                      x-text="s.label"
+                    ></button>
+                  </template>
+                </div>
+                <div class="flex gap3 items-center">
+                  <span class="br-muted f7">Iterations:</span>
+                  <select
+                    id="gen-count"
+                    name="count"
+                    class="br3 ph2 pv2 f7"
+                    style="
+                      background: var(--br-surface2);
+                      color: var(--br-fg);
+                      border: 1px solid var(--br-border);
+                    "
+                    x-model="count"
+                  >
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="6">6</option>
+                  </select>
+                  <!-- HTMX-driven generate: POST to PHP, swap cards into the grid -->
+                  <input type="hidden" name="style" :value="style" />
+                  <button
+                    id="btn-generate"
+                    type="button"
+                    class="gradient-bg white fw7 f6 ph4 pv2 br3"
+                    style="border: none; cursor: pointer; font-size: 14px"
+                    hx-post="/api/generate.php"
+                    hx-include="#gen-prompt,#gen-count,[name='style']"
+                    hx-target="#iterations-grid"
+                    hx-swap="innerHTML"
+                    hx-indicator="#gen-indicator"
+                    :disabled="generating"
+                  >
+                    <span x-show="!generating">Generate</span>
+                    <span x-show="generating">Generating…</span>
+                  </button>
+                </div>
+              </div>
+              <!-- HTMX loading indicator -->
+              <span id="gen-indicator" class="dn" style="margin-left: 8px">
+                <span class="br-muted f7">Building iterations…</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Generated Iterations Grid (HTMX swaps content in here) -->
+          <div
+            id="iterations-grid"
+            class="grid gap4"
+            style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr))"
+            @click="onGridClick($event)"
+          >
+            <!-- Placeholder state -->
+            <div
+              id="gen-placeholder"
+              class="tc pv5 br3"
+              style="border: 2px dashed var(--br-border); grid-column: 1/-1"
+            >
+              <div class="f1 mb3" style="font-size: 48px; opacity: 0.3">
+                <span class="icon icon-lg" data-svg="spark"></span>
+              </div>
+              <p class="br-muted f4 fw6">Your generated iterations will appear here</p>
+              <p class="br-muted f6 mt2">Describe your project above and click Generate</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Templates Catalog -->
+      <section id="templates" class="pv6" style="background: var(--br-surface)">
+        <div class="mw9 center ph4">
+          <div class="tc mb5">
+            <span class="section-label" style="color: var(--accent)">Template library</span>
+            <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight: 300">
+              Pre-built B2B architectures
+            </h2>
+            <p class="br-muted f4 mw6 center lh-copy">
+              Production-ready templates trained into our AI. Generate variations or use as-is.
+            </p>
+          </div>
+
+          <div
+            class="grid gap4"
+            style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))"
+            id="template-grid"
+          >
+            <!-- Populated by storeApp.init() -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Process Section -->
+      <section id="process" class="pv6">
+        <div class="mw8 center ph4">
+          <div class="tc mb5">
+            <span class="section-label" style="color: var(--accent)">Process</span>
+            <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight: 300">
+              From brief to live in 24 hours
+            </h2>
+            <p class="br-muted f4 mw6 center lh-copy">
+              Our JIT pipeline is deterministic. No ambiguity. No scope creep. Just shipping.
+            </p>
+          </div>
+
+          <div class="flex flex-column gap4 mt5" style="position: relative">
+            <!-- Vertical line -->
+            <div
+              class="absolute"
+              style="left: 19px; top: 0; bottom: 0; width: 1px; background: var(--br-line)"
+            ></div>
+
+            <!-- Step 1 -->
+            <div class="flex gap4 items-start" style="position: relative">
+              <div
+                class="br-ink fw6 f5 flex items-center justify-center shrink-0"
+                style="
+                  width: 40px;
+                  height: 40px;
+                  border-radius: 50%;
+                  z-index: 1;
+                  border: 1px solid var(--br-line);
+                  background: var(--br-paper);
+                  font-family: var(--font-mono);
+                "
+              >
+                1
+              </div>
+              <div class="pl2">
+                <h3 class="f4 fw6 br-ink mb1">You describe it</h3>
+                <p class="br-muted f6 lh-copy">
+                  Prompt your vision in plain language. Industry, audience, tone, key sections. The more
+                  specific, the better the output.
+                </p>
+              </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="flex gap4 items-start" style="position: relative">
+              <div
+                class="br-ink fw6 f5 flex items-center justify-center shrink-0"
+                style="
+                  width: 40px;
+                  height: 40px;
+                  border-radius: 50%;
+                  z-index: 1;
+                  border: 1px solid var(--br-line);
+                  background: var(--br-paper);
+                  font-family: var(--font-mono);
+                "
+              >
+                2
+              </div>
+              <div class="pl2">
+                <h3 class="f4 fw6 br-ink mb1">AI generates iterations</h3>
+                <p class="br-muted f6 lh-copy">
+                  Our engine produces multiple complete visual directions. Each is a fully-formed, responsive
+                  HTML document with inline CSS.
+                </p>
+              </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="flex gap4 items-start" style="position: relative">
+              <div
+                class="br-ink fw6 f5 flex items-center justify-center shrink-0"
+                style="
+                  width: 40px;
+                  height: 40px;
+                  border-radius: 50%;
+                  z-index: 1;
+                  border: 1px solid var(--br-line);
+                  background: var(--br-paper);
+                  font-family: var(--font-mono);
+                "
+              >
+                3
+              </div>
+              <div class="pl2">
+                <h3 class="f4 fw6 br-ink mb1">You choose & refine</h3>
+                <p class="br-muted f6 lh-copy">
+                  Pick your favorite direction. Request tweaks — colors, layout, copy. Iterate until it's
+                  exactly right. Unlimited rounds included.
+                </p>
+              </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="flex gap4 items-start" style="position: relative">
+              <div
+                class="br-ink fw6 f5 flex items-center justify-center shrink-0"
+                style="
+                  width: 40px;
+                  height: 40px;
+                  border-radius: 50%;
+                  z-index: 1;
+                  border: 1px solid var(--br-line);
+                  background: var(--br-paper);
+                  font-family: var(--font-mono);
+                "
+              >
+                4
+              </div>
+              <div class="pl2">
+                <h3 class="f4 fw6 br-ink mb1">Deploy & handoff</h3>
+                <p class="br-muted f6 lh-copy">
+                  One click to Vercel edge. Live URL in seconds. Clean source code for your team. Design
+                  tokens documented. You own everything.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section id="pricing" class="pv6" style="background: var(--br-surface)">
+        <div class="mw9 center ph4">
+          <div class="tc mb5">
+            <span class="section-label" style="color: var(--accent)">Pricing</span>
+            <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight: 300">
+              Simple, transparent, B2B-ready
+            </h2>
+            <p class="br-muted f4 mw6 center lh-copy">
+              No subscriptions. Pay per project or engage our retainer for continuous delivery.
+            </p>
+          </div>
+
+          <div
+            class="grid gap4 mw8 center"
+            style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))"
+          >
+            <!-- Single Project -->
+            <div
+              class="card-lift br3 p4"
+              style="background: var(--br-paper); border: 1px solid var(--br-line)"
+            >
+              <h3 class="f5 fw6 br-ink mb1">Single Project</h3>
+              <p class="br-muted f7 mb3">One landing page or frontend</p>
+              <div class="mb4">
+                <span class="f2 fw4 br-ink">$1,500</span>
+                <span class="br-muted f6">/project</span>
+              </div>
+              <ul class="list pl0 mb4">
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  4 visual iterations
+                </li>
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  Unlimited refinement rounds
+                </li>
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  Production HTML/CSS/JS
+                </li>
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  Vercel edge deployment
+                </li>
+                <li class="br-muted f7 pv2">24h delivery</li>
+              </ul>
+              <a
+                href="#generator"
+                class="db tc br3 pv3 f6 fw6 br-ink no-underline"
+                style="background: transparent; border: 1px solid var(--br-line)"
+                >Get Started <span class="icon icon-xs" data-svg="right"></span
+              ></a>
+            </div>
+
+            <!-- Retainer (Highlighted) -->
+            <div
+              class="card-lift br3 p4 relative"
+              style="background: var(--br-paper); border: 1px solid var(--accent)"
+            >
+              <div
+                class="absolute top-0 right-0 ph3 pv1 br-bl3 br-br3 f7 fw6"
+                style="background: var(--accent); color: var(--paper); font-size: 11px"
+              >
+                POPULAR
+              </div>
+              <h3 class="f5 fw6 br-ink mb1">Monthly Retainer</h3>
+              <p class="br-muted f7 mb3">Continuous frontend delivery</p>
+              <div class="mb4">
+                <span class="f2 fw4 br-ink">$5,000</span>
+                <span class="br-muted f6">/month</span>
+              </div>
+              <ul class="list pl0 mb4">
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  8 projects per month
+                </li>
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  Priority queue & same-day delivery
+                </li>
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  Custom template training
+                </li>
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  Dedicated pipeline
+                </li>
+                <li class="br-muted f7 pv2">White-label capable</li>
+              </ul>
+              <a href="#generator" class="db tc br3 pv3 f6 fw6 no-underline cta-button"
+                >Start Retainer <span class="icon icon-xs" data-svg="right"></span
+              ></a>
+            </div>
+
+            <!-- Enterprise -->
+            <div
+              class="card-lift br3 p4"
+              style="background: var(--br-paper); border: 1px solid var(--br-line)"
+            >
+              <h3 class="f5 fw6 br-ink mb1">Enterprise</h3>
+              <p class="br-muted f7 mb3">Custom SOW & team integration</p>
+              <div class="mb4">
+                <span class="f2 fw4 br-ink">Custom</span>
+              </div>
+              <ul class="list pl0 mb4">
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  Unlimited projects
+                </li>
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  Custom design system training
+                </li>
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  NDA & SOW contracts
+                </li>
+                <li class="br-muted f7 pv2" style="border-bottom: 1px solid var(--br-line)">
+                  Slack/Teams integration
+                </li>
+                <li class="br-muted f7 pv2">Dedicated account lead</li>
+              </ul>
+              <a
+                href="mailto:hello@blueredandpurple.world"
+                class="db tc br3 pv3 f6 fw6 br-ink no-underline"
+                style="background: transparent; border: 1px solid var(--br-line)"
+                >Contact Sales <span class="icon icon-xs" data-svg="right"></span
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="pv6 tc">
+        <div class="mw7 center ph4">
+          <h2 class="f1 fw3 br-ink lh-title mb3" style="letter-spacing: -0.02em; font-weight: 300">
+            Ready to ship?
+          </h2>
+          <p class="br-muted f4 lh-copy mb4">
+            Stop briefing agencies. Stop waiting weeks. Describe what you need and get a production frontend
+            by tomorrow.
+          </p>
+          <a href="#generator" class="cta-button f3 no-underline dib">
+            <span class="icon icon-sm" data-svg="spark"></span> Start Generating Now
           </a>
         </div>
+      </section>
 
-        <!-- Social Proof Marquee -->
-        <div class="overflow-hidden pv3" style="mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);">
-          <div class="marquee-track flex gap5 nowrap" style="width:max-content;">
-            <span class="br-muted f6 fw5">◆ 24h average delivery</span>
-            <span class="br-muted f6 fw5">◆ 142+ templates generated</span>
-            <span class="br-muted f6 fw5">◆ B2B & Enterprise ready</span>
-            <span class="br-muted f6 fw5">◆ Zero-config deployment</span>
-            <span class="br-muted f6 fw5">◆ Production HTML/CSS/JS</span>
-            <span class="br-muted f6 fw5">◆ Unlimited iterations</span>
-            <span class="br-muted f6 fw5">◆ 24h average delivery</span>
-            <span class="br-muted f6 fw5">◆ 142+ templates generated</span>
-            <span class="br-muted f6 fw5">◆ B2B & Enterprise ready</span>
-            <span class="br-muted f6 fw5">◆ Zero-config deployment</span>
+      <!-- Footer -->
+      <footer class="pv4">
+        <div class="mw9 center ph4 flex flex-wrap justify-between items-center gap3">
+          <div class="flex items-center gap2">
+            <span class="br-ink fw6 f5">BlueWorldAndRed</span>
+            <span class="br-muted f7">— Frontend JIT Agency</span>
           </div>
+          <div class="flex gap4">
+            <a href="mailto:hello@blueredandpurple.world" class="br-muted hover-br-ink f7 no-underline"
+              >hello@blueredandpurple.world</a
+            >
+            <span class="br-muted f7">© 2026</span>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Iteration Selection Modal (Alpine-driven) -->
+      <div
+        id="iteration-modal"
+        class="fixed inset-0 z-50 flex items-center justify-center ph4"
+        style="background: rgba(9, 10, 15, 0.9); backdrop-filter: blur(8px)"
+        x-show="modalOpen"
+        x-cloak
+        x-transition.opacity
+        @click.self="closeModal()"
+        @keydown.escape.window="closeModal()"
+      >
+        <div
+          class="br3 p5 mw6 w-100"
+          style="background: var(--br-surface-2); border: 1px solid var(--br-border)"
+        >
+          <div class="flex justify-between items-center mb4">
+            <h3 class="f4 fw7 white m0" x-text="modalTitle || 'Iteration Selected'">Iteration Selected</h3>
+            <button
+              id="close-modal"
+              type="button"
+              class="br-muted hover-white f4 pointer"
+              style="background: none; border: none; cursor: pointer"
+              @click="closeModal()"
+            >
+              <span class="icon icon-sm" data-svg="close"></span>
+            </button>
+          </div>
+          <div id="modal-content" class="mb4">
+            <p class="br-muted f6 lh-copy" x-text="modalSubtitle"></p>
+          </div>
+          <div class="flex gap3">
+            <button
+              id="btn-deploy"
+              type="button"
+              class="gradient-bg white fw6 f6 ph4 pv3 br3 flex-1"
+              style="border: none; cursor: pointer"
+              @click="deploySelected()"
+            >
+              Deploy to Vercel
+            </button>
+            <button
+              id="btn-download"
+              type="button"
+              class="br-muted hover-white f6 ph4 pv3 br3 flex-1"
+              style="background: var(--br-surface); border: 1px solid var(--br-border); cursor: pointer"
+              @click="downloadSelected()"
+            >
+              Download HTML
+            </button>
+          </div>
+          <button
+            type="button"
+            class="br3 pv2 f7 fw6 mt3 w-100"
+            style="background: var(--accent-faint); color: var(--accent); border: 1px solid var(--accent-subtle); cursor: pointer;"
+            @click="openModalInStudio()"
+          >
+            Open in Studio →
+          </button>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Capabilities Section -->
-  <section id="capabilities" class="pv6" style="background:var(--br-surface);">
-    <div class="mw9 center ph4">
-      <div class="tc mb5">
-        <span class="section-label" style="color:var(--accent)">CAPABILITIES</span>
-        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">A visual frontend bridge for modern teams</h2>
-        <p class="br-muted f4 mw6 center lh-copy">From startup MVPs to enterprise design systems — we deliver pixel-perfect, production-ready frontend at the speed of thought.</p>
-      </div>
-
-      <div class="grid gap4 mt5 stagger-children" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
-        <!-- Card 1 -->
-        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
-          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="brush"></span></div>
-          <h3 class="f4 fw6 br-ink mb2">Visual Iteration Engine</h3>
-          <p class="br-muted f6 lh-copy">Prompt your vision, receive multiple high-fidelity visual directions. Iterate until pixel-perfect. No design tools needed.</p>
-        </div>
-        <!-- Card 2 -->
-        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
-          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="code"></span></div>
-          <h3 class="f4 fw6 br-ink mb2">Production-Grade Output</h3>
-          <p class="br-muted f6 lh-copy">Clean HTML5, semantic CSS, vanilla JS. Zero bloat. Lighthouse 100. Accessible by default.</p>
-        </div>
-        <!-- Card 3 -->
-        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
-          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="zap"></span></div>
-          <h3 class="f4 fw6 br-ink mb2">Edge Deployment in Hours</h3>
-          <p class="br-muted f6 lh-copy">From prompt to live URL in under 24 hours. Vercel edge network. SSL. Global CDN. Your frontend, worldwide, instantly.</p>
-        </div>
-        <!-- Card 4 -->
-        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
-          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="users"></span></div>
-          <h3 class="f4 fw6 br-ink mb2">B2B & Enterprise Ready</h3>
-          <p class="br-muted f6 lh-copy">White-label capable. SOW contracts. NDAs. Dedicated pipelines for agencies, consultancies, and in-house teams.</p>
-        </div>
-        <!-- Card 5 -->
-        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
-          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="layers"></span></div>
-          <h3 class="f4 fw6 br-ink mb2">Design System Integration</h3>
-          <p class="br-muted f6 lh-copy">We train on your existing templates, brand guidelines, and component libraries. Consistent output that feels like yours.</p>
-        </div>
-        <!-- Card 6 -->
-        <div class="card-lift br3 p4" style="background:var(--br-paper-1); border:1px solid var(--br-line);">
-          <div class="f3 mb3" style="color:var(--accent)"><span class="icon icon-lg" data-svg="reset"></span></div>
-          <h3 class="f4 fw6 br-ink mb2">Continuous Iteration</h3>
-          <p class="br-muted f6 lh-copy">Not happy? Regenerate. Change direction entirely. Our JIT model means zero sunk cost on any single iteration.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AI Generator Section -->
-  <section id="generator" class="pv6 relative">
-    <div class="mw9 center ph4">
-      <div class="tc mb5">
-        <span class="section-label" style="color:var(--accent)">THE GENERATOR</span>
-        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">Describe what you need.<br><span class="gradient-text">Watch it materialize.</span></h2>
-        <p class="br-muted f4 mw6 center lh-copy">Our AI has been trained on hundreds of high-converting B2B templates. Tell it what to build — it generates multiple visual directions instantly.</p>
-      </div>
-
-      <!-- Prompt Interface -->
-      <div class="mw8 center mb5">
-        <div class="gen-canvas p4">
-          <div class="flex items-center gap2 mb3">
-            <span class="br-muted f7 fw6">PROMPT</span>
-            <span class="br-muted f7">·</span>
-            <span class="br-green f7 fw6" id="gen-status">Ready</span>
-          </div>
-          <textarea id="gen-prompt" class="prompt-input mb4" placeholder="e.g., B2B SaaS landing page for an AI-powered design tool targeting enterprise buyers. Dark theme with blue accents. Hero with headline, subhead, CTA. Feature grid. Social proof logos. Pricing section. Footer."></textarea>
-
-          <div class="flex flex-wrap gap3 items-center justify-between">
-            <div class="flex gap2">
-              <button class="gen-style-btn ph3 pv2 br3 f7 fw6 active" data-style="dark" style="background:rgba(59,130,246,0.15);color:var(--br-blue);border:1px solid rgba(59,130,246,0.3);">Dark</button>
-              <button class="gen-style-btn ph3 pv2 br3 f7 fw6" data-style="light" style="background:var(--br-surface2);color:var(--br-muted);border:1px solid var(--br-border);">Light</button>
-              <button class="gen-style-btn ph3 pv2 br3 f7 fw6" data-style="gradient" style="background:var(--br-surface2);color:var(--br-muted);border:1px solid var(--br-border);">Gradient</button>
-              <button class="gen-style-btn ph3 pv2 br3 f7 fw6" data-style="minimal" style="background:var(--br-surface2);color:var(--br-muted);border:1px solid var(--br-border);">Minimal</button>
-            </div>
-            <div class="flex gap3 items-center">
-              <span class="br-muted f7">Iterations:</span>
-              <select id="gen-count" class="br3 ph2 pv2 f7" style="background:var(--br-surface2);color:var(--br-fg);border:1px solid var(--br-border);">
-                <option value="2">2</option>
-                <option value="3" selected>3</option>
-                <option value="4">4</option>
-                <option value="6">6</option>
-              </select>
-              <button id="btn-generate" class="gradient-bg white fw7 f6 ph4 pv2 br3" style="border:none;cursor:pointer;font-size:14px;">⚡ Generate</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Generated Iterations Grid -->
-      <div id="iterations-grid" class="grid gap4" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));">
-        <!-- Placeholder state -->
-        <div id="gen-placeholder" class="tc pv5 br3" style="border:2px dashed var(--br-border);grid-column:1/-1;">
-          <div class="f1 mb3" style="font-size:48px;opacity:0.3;">⚡</div>
-          <p class="br-muted f4 fw6">Your generated iterations will appear here</p>
-          <p class="br-muted f6 mt2">Describe your project above and click Generate</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Templates Catalog -->
-  <section id="templates" class="pv6" style="background:var(--br-surface);">
-    <div class="mw9 center ph4">
-      <div class="tc mb5">
-        <span class="section-label" style="color:var(--accent)">TEMPLATE LIBRARY</span>
-        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">Pre-built B2B architectures</h2>
-        <p class="br-muted f4 mw6 center lh-copy">Production-ready templates trained into our AI. Generate variations or use as-is.</p>
-      </div>
-
-      <div class="grid gap4" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));" id="template-grid">
-        <!-- Populated by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Process Section -->
-  <section id="process" class="pv6">
-    <div class="mw8 center ph4">
-      <div class="tc mb5">
-        <span class="section-label" style="color:var(--accent)">PROCESS</span>
-        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">From brief to live in 24 hours</h2>
-        <p class="br-muted f4 mw6 center lh-copy">Our JIT pipeline is deterministic. No ambiguity. No scope creep. Just shipping.</p>
-      </div>
-
-      <div class="flex flex-column gap4 mt5" style="position:relative;">
-        <!-- Vertical line -->
-        <div class="absolute" style="left:19px;top:0;bottom:0;width:1px;background:var(--br-line);"></div>
-
-        <!-- Step 1 -->
-        <div class="flex gap4 items-start" style="position:relative;">
-          <div class="br-ink fw6 f5 flex items-center justify-center shrink-0" style="width:40px;height:40px;border-radius:50%;z-index:1;border:1px solid var(--br-line);background:var(--br-paper);font-family:var(--font-mono);">1</div>
-          <div class="pl2">
-            <h3 class="f4 fw6 br-ink mb1">You describe it</h3>
-            <p class="br-muted f6 lh-copy">Prompt your vision in plain language. Industry, audience, tone, key sections. The more specific, the better the output.</p>
-          </div>
-        </div>
-        <!-- Step 2 -->
-        <div class="flex gap4 items-start" style="position:relative;">
-          <div class="br-ink fw6 f5 flex items-center justify-center shrink-0" style="width:40px;height:40px;border-radius:50%;z-index:1;border:1px solid var(--br-line);background:var(--br-paper);font-family:var(--font-mono);">2</div>
-          <div class="pl2">
-            <h3 class="f4 fw6 br-ink mb1">AI generates iterations</h3>
-            <p class="br-muted f6 lh-copy">Our engine produces multiple complete visual directions. Each is a fully-formed, responsive HTML document with inline CSS.</p>
-          </div>
-        </div>
-        <!-- Step 3 -->
-        <div class="flex gap4 items-start" style="position:relative;">
-          <div class="br-ink fw6 f5 flex items-center justify-center shrink-0" style="width:40px;height:40px;border-radius:50%;z-index:1;border:1px solid var(--br-line);background:var(--br-paper);font-family:var(--font-mono);">3</div>
-          <div class="pl2">
-            <h3 class="f4 fw6 br-ink mb1">You choose & refine</h3>
-            <p class="br-muted f6 lh-copy">Pick your favorite direction. Request tweaks — colors, layout, copy. Iterate until it's exactly right. Unlimited rounds included.</p>
-          </div>
-        </div>
-        <!-- Step 4 -->
-        <div class="flex gap4 items-start" style="position:relative;">
-          <div class="br-ink fw6 f5 flex items-center justify-center shrink-0" style="width:40px;height:40px;border-radius:50%;z-index:1;border:1px solid var(--br-line);background:var(--br-paper);font-family:var(--font-mono);">4</div>
-          <div class="pl2">
-            <h3 class="f4 fw6 br-ink mb1">Deploy & handoff</h3>
-            <p class="br-muted f6 lh-copy">One click to Vercel edge. Live URL in seconds. Clean source code for your team. Design tokens documented. You own everything.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Section -->
-  <section id="pricing" class="pv6" style="background:var(--br-surface);">
-    <div class="mw9 center ph4">
-      <div class="tc mb5">
-        <span class="section-label" style="color:var(--accent)">PRICING</span>
-        <h2 class="f2 fw3 br-ink lh-title mt2 mb3" style="font-weight:300">Simple, transparent, B2B-ready</h2>
-        <p class="br-muted f4 mw6 center lh-copy">No subscriptions. Pay per project or engage our retainer for continuous delivery.</p>
-      </div>
-
-      <div class="grid gap4 mw8 center" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <!-- Single Project -->
-        <div class="card-lift br3 p4" style="background:var(--br-paper); border:1px solid var(--br-line);">
-          <h3 class="f5 fw6 br-ink mb1">Single Project</h3>
-          <p class="br-muted f7 mb3">One landing page or frontend</p>
-          <div class="mb4">
-            <span class="f2 fw4 br-ink">$1,500</span>
-            <span class="br-muted f6">/project</span>
-          </div>
-          <ul class="list pl0 mb4">
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ 4 visual iterations</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Unlimited refinement rounds</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Production HTML/CSS/JS</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Vercel edge deployment</li>
-            <li class="br-muted f7 pv2">✓ 24h delivery</li>
-          </ul>
-          <a href="#generator" class="db tc br3 pv3 f6 fw6 br-ink no-underline" style="background:transparent;border:1px solid var(--br-line);">Get Started <span class="icon icon-xs" data-svg="right"></span></a>
-        </div>
-
-        <!-- Retainer (Highlighted) -->
-        <div class="card-lift br3 p4 relative" style="background:var(--br-paper); border:1px solid var(--accent);">
-          <div class="absolute top-0 right-0 ph3 pv1 br-bl3 br-br3 f7 fw6" style="background:var(--accent);color:var(--paper);font-size:11px;">POPULAR</div>
-          <h3 class="f5 fw6 br-ink mb1">Monthly Retainer</h3>
-          <p class="br-muted f7 mb3">Continuous frontend delivery</p>
-          <div class="mb4">
-            <span class="f2 fw4 br-ink">$5,000</span>
-            <span class="br-muted f6">/month</span>
-          </div>
-          <ul class="list pl0 mb4">
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ 8 projects per month</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Priority queue & same-day delivery</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Custom template training</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Dedicated pipeline</li>
-            <li class="br-muted f7 pv2">✓ White-label capable</li>
-          </ul>
-          <a href="#generator" class="db tc br3 pv3 f6 fw6 no-underline cta-button">Start Retainer <span class="icon icon-xs" data-svg="right"></span></a>
-        </div>
-
-        <!-- Enterprise -->
-        <div class="card-lift br3 p4" style="background:var(--br-paper); border:1px solid var(--br-line);">
-          <h3 class="f5 fw6 br-ink mb1">Enterprise</h3>
-          <p class="br-muted f7 mb3">Custom SOW & team integration</p>
-          <div class="mb4">
-            <span class="f2 fw4 br-ink">Custom</span>
-          </div>
-          <ul class="list pl0 mb4">
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Unlimited projects</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Custom design system training</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ NDA & SOW contracts</li>
-            <li class="br-muted f7 pv2" style="border-bottom:1px solid var(--br-line);">✓ Slack/Teams integration</li>
-            <li class="br-muted f7 pv2">✓ Dedicated account lead</li>
-          </ul>
-          <a href="mailto:hello@blueredandpurple.world" class="db tc br3 pv3 f6 fw6 br-ink no-underline" style="background:transparent;border:1px solid var(--br-line);">Contact Sales <span class="icon icon-xs" data-svg="right"></span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Section -->
-  <section class="pv6 tc">
-    <div class="mw7 center ph4">
-      <h2 class="f1 fw3 br-ink lh-title mb3" style="letter-spacing:-0.02em;font-weight:300">Ready to ship?</h2>
-      <p class="br-muted f4 lh-copy mb4">Stop briefing agencies. Stop waiting weeks. Describe what you need and get a production frontend by tomorrow.</p>
-      <a href="#generator" class="cta-button f3 no-underline dib">
-        <span class="icon icon-sm" data-svg="spark"></span> Start Generating Now
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="pv4">
-    <div class="mw9 center ph4 flex flex-wrap justify-between items-center gap3">
-      <div class="flex items-center gap2">
-        <span class="br-ink fw6 f5">BlueWorldAndRed</span>
-        <span class="br-muted f7">— Frontend JIT Agency</span>
-      </div>
-      <div class="flex gap4">
-        <a href="mailto:hello@blueredandpurple.world" class="br-muted hover-br-ink f7 no-underline">hello@blueredandpurple.world</a>
-        <span class="br-muted f7">© 2026</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Iteration Selection Modal -->
-  <div id="iteration-modal" class="fixed inset-0 z-50 dn flex items-center justify-center ph4" style="background:rgba(9,10,15,0.9); backdrop-filter:blur(8px);">
-    <div class="br3 p5 mw6 w-100" style="background:var(--br-surface-2); border:1px solid var(--br-border);">
-      <div class="flex justify-between items-center mb4">
-        <h3 class="f4 fw7 white m0">Iteration Selected</h3>
-        <button id="close-modal" class="br-muted hover-white f4 pointer" style="background:none;border:none;cursor:pointer;">✕</button>
-      </div>
-      <div id="modal-content" class="mb4"></div>
-      <div class="flex gap3">
-        <button id="btn-deploy" class="gradient-bg white fw6 f6 ph4 pv3 br3 flex-1" style="border:none;cursor:pointer;">▲ Deploy to Vercel</button>
-        <button id="btn-download" class="br-muted hover-white f6 ph4 pv3 br3 flex-1" style="background:var(--br-surface);border:1px solid var(--br-border);cursor:pointer;">⬇ Download HTML</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Scripts -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="src/icons.js"></script>
-  <script src="src/store.js"></script>
-  <script>
-    $(document).ready(function() {
-      // Render SVG icons
-      $("[data-svg]").each(function () {
-        const name = $(this).data("svg");
-        const iconHtml = (typeof svg === "function" && svg(name)) || '';
-        if (iconHtml) {
-          $(this).html(iconHtml);
-        }
-      });
-      StoreApp.init();
-    });
-  </script>
-</body>
+    <!-- ════════════════════════════════════════════════════════════════════
+         Scripts — load order matters:
+         1. jQuery (legacy DOM helpers, scroll spy)
+         2. HTMX (server-rendered partials) — before Alpine so it inits first
+         3. icons.js (SVG sprite renderer)
+         4. store.js (defines window.storeApp Alpine component)
+         5. Alpine.js (deferred; boots the x-data tree)
+         ════════════════════════════════════════════════════════════════════ -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js"></script>
+    <script src="src/icons.js"></script>
+    <script src="src/theme.js"></script>
+    <script src="src/store.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  </body>
 </html>

@@ -7,11 +7,35 @@ const Canvas = {
   currentDevice: "desktop",
   zoomLevel: 1,
 
-  render(doc) {
-    if (!doc) return;
+  render(doc, event) {
+    if (!doc) {
+      return;
+    }
     const $canvas = $("#canvas");
-    if (!$canvas.length) return;
-    
+    if (!$canvas.length) {
+      return;
+    }
+
+    // Content-only changes (text / prop set): patch the affected node in
+    // place. A full teardown would destroy a contenteditable mid-edit and
+    // drop focus on every keystroke — so we avoid it for these.
+    if (event && (event.type === "text" || event.type === "set") && event.id) {
+      const $node = $canvas.find("[data-id='" + event.id + "']");
+      if ($node.length) {
+        const fresh = Doc.findNode(event.id);
+        if (fresh) {
+          if (event.type === "text") {
+            $node.text(fresh.text || "");
+          } else {
+            // Re-apply token styles to the existing element.
+            _applyTokens($node[0], fresh);
+          }
+        }
+        return;
+      }
+      // Node not found in DOM (shouldn't happen) — fall through to rebuild.
+    }
+
     const el = fold(doc);
     $canvas.empty().append(el);
 
@@ -50,7 +74,7 @@ const Canvas = {
     const path = [];
     let curr = node;
     while (curr) {
-      path.unshift(`${curr.kind}#${curr.id.split('-')[0]}`);
+      path.unshift(`${curr.kind}#${curr.id.split("-")[0]}`);
       const parent = Doc.findParent(curr.id);
       curr = parent;
     }
@@ -70,7 +94,7 @@ const Canvas = {
       e.stopPropagation();
       const $this = $(this);
       $this.attr("contenteditable", "true").focus();
-      
+
       // Select all text inside
       const range = document.createRange();
       range.selectNodeContents(this);
@@ -124,8 +148,8 @@ const Canvas = {
       desktop: "1200px (Desktop)",
       laptop: "1024px (Laptop)",
       tablet: "768px (Tablet)",
-      mobile: "375px (Mobile)"
+      mobile: "375px (Mobile)",
     };
     $("#status-viewport").text(dimensionMap[device] || "1200px");
-  }
+  },
 };

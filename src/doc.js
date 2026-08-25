@@ -19,36 +19,48 @@ Doc.load = function (json, skipSave) {
   Doc.current = _deepClone(json);
   Doc.log = [{ type: "load", id: json.id, ts: Date.now(), data: _deepClone(json) }];
   Doc.pointer = 0;
-  if (!skipSave) Doc.saveToStorage();
-  Doc._emit();
+  if (!skipSave) {
+    Doc.saveToStorage();
+  }
+  // Load is a structural reset — listeners should fully re-render.
+  Doc._emit({ type: "load", id: json.id });
 };
 
 Doc.apply = function (event) {
-  if (!Doc.current) return;
+  if (!Doc.current) {
+    return;
+  }
   Doc.log = Doc.log.slice(0, Doc.pointer + 1);
   event.ts = Date.now();
   Doc.log.push(event);
   Doc.pointer++;
   Doc.current = _foldEvent(Doc.current, event);
   Doc.saveToStorage();
-  Doc._emit();
+  // Pass the event so listeners can choose an in-place patch for
+  // content-only changes (text/set) vs. a full rebuild for structural ones.
+  Doc._emit(event);
 };
 
 Doc.undo = function () {
-  if (Doc.pointer <= 0) return false;
+  if (Doc.pointer <= 0) {
+    return false;
+  }
   Doc.pointer--;
   Doc.current = _replay(Doc.log.slice(0, Doc.pointer + 1));
   Doc.saveToStorage();
-  Doc._emit();
+  // Undo/redo can change structure arbitrarily — full rebuild.
+  Doc._emit({ type: "load" });
   return true;
 };
 
 Doc.redo = function () {
-  if (Doc.pointer >= Doc.log.length - 1) return false;
+  if (Doc.pointer >= Doc.log.length - 1) {
+    return false;
+  }
   Doc.pointer++;
   Doc.current = _replay(Doc.log.slice(0, Doc.pointer + 1));
   Doc.saveToStorage();
-  Doc._emit();
+  Doc._emit({ type: "load" });
   return true;
 };
 
@@ -68,7 +80,9 @@ Doc.loadFromStorage = function () {
       const raw = localStorage.getItem(Doc.STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.id && parsed.kind) return parsed;
+        if (parsed && parsed.id && parsed.kind) {
+          return parsed;
+        }
       }
     }
   } catch (e) {
@@ -78,12 +92,16 @@ Doc.loadFromStorage = function () {
 };
 
 Doc.findNode = function (id) {
-  if (!Doc.current) return null;
+  if (!Doc.current) {
+    return null;
+  }
   return _findNode(Doc.current, id);
 };
 
 Doc.findParent = function (id) {
-  if (!Doc.current) return null;
+  if (!Doc.current) {
+    return null;
+  }
   return _findParent(Doc.current, id);
 };
 
@@ -91,15 +109,21 @@ Doc.onChange = function (fn) {
   Doc._listeners.push(fn);
 };
 
-Doc._emit = function () {
-  Doc._listeners.forEach(fn => {
-    try { fn(Doc.current); } catch (e) { console.error("Doc listener error:", e); }
+Doc._emit = function (event) {
+  Doc._listeners.forEach((fn) => {
+    try {
+      fn(Doc.current, event);
+    } catch (e) {
+      console.error("Doc listener error:", e);
+    }
   });
 };
 
 /* Internal Event Folders & Reducers */
 function _foldEvent(state, event) {
-  if (!state && event.type === "load") return _deepClone(event.data);
+  if (!state && event.type === "load") {
+    return _deepClone(event.data);
+  }
   const next = _deepClone(state);
 
   switch (event.type) {
@@ -147,14 +171,16 @@ function _setProp(node, id, key, val) {
     return node;
   }
   if (node.children) {
-    node.children = node.children.map(c => _setProp(c, id, key, val));
+    node.children = node.children.map((c) => _setProp(c, id, key, val));
   }
   return node;
 }
 
 function _setNodeProp(node, id, key, val) {
   if (node.id === id) {
-    if (!node.props) node.props = {};
+    if (!node.props) {
+      node.props = {};
+    }
     if (val === "" || val === null || val === undefined) {
       delete node.props[key];
     } else {
@@ -163,14 +189,16 @@ function _setNodeProp(node, id, key, val) {
     return node;
   }
   if (node.children) {
-    node.children = node.children.map(c => _setNodeProp(c, id, key, val));
+    node.children = node.children.map((c) => _setNodeProp(c, id, key, val));
   }
   return node;
 }
 
 function _addChild(node, parentId, kind, preset) {
   if (node.id === parentId) {
-    if (!node.children) node.children = [];
+    if (!node.children) {
+      node.children = [];
+    }
     if (preset) {
       const copy = _deepClone(preset);
       _regenerateIds(copy);
@@ -180,32 +208,43 @@ function _addChild(node, parentId, kind, preset) {
         id: kind + "-" + Date.now().toString(36) + Math.random().toString(36).substr(2, 4),
         kind: kind,
         props: {},
-        text: kind === "text" ? "Click to edit text" : (kind === "button" ? "New Action" : "")
+        text: kind === "text" ? "Click to edit text" : kind === "button" ? "New Action" : "",
       };
-      if (kind === "button") newNode.props.variant = "primary";
-      if (kind === "section") newNode.props.pad = "md";
-      if (kind === "grid") { newNode.props.cols = 2; newNode.props.gap = "md"; }
+      if (kind === "button") {
+        newNode.props.variant = "primary";
+      }
+      if (kind === "section") {
+        newNode.props.pad = "md";
+      }
+      if (kind === "grid") {
+        newNode.props.cols = 2;
+        newNode.props.gap = "md";
+      }
       node.children.push(newNode);
     }
     return node;
   }
   if (node.children) {
-    node.children = node.children.map(c => _addChild(c, parentId, kind, preset));
+    node.children = node.children.map((c) => _addChild(c, parentId, kind, preset));
   }
   return node;
 }
 
 function _removeNode(node, id) {
-  if (!node.children) return node;
-  node.children = node.children.filter(c => c.id !== id);
-  node.children = node.children.map(c => _removeNode(c, id));
+  if (!node.children) {
+    return node;
+  }
+  node.children = node.children.filter((c) => c.id !== id);
+  node.children = node.children.map((c) => _removeNode(c, id));
   return node;
 }
 
 function _duplicateNode(root, id) {
   const parent = _findParent(root, id);
-  if (!parent || !parent.children) return root;
-  const idx = parent.children.findIndex(c => c.id === id);
+  if (!parent || !parent.children) {
+    return root;
+  }
+  const idx = parent.children.findIndex((c) => c.id === id);
   if (idx !== -1) {
     const copy = _deepClone(parent.children[idx]);
     _regenerateIds(copy);
@@ -216,8 +255,10 @@ function _duplicateNode(root, id) {
 
 function _moveNode(root, id, direction) {
   const parent = _findParent(root, id);
-  if (!parent || !parent.children) return root;
-  const idx = parent.children.findIndex(c => c.id === id);
+  if (!parent || !parent.children) {
+    return root;
+  }
+  const idx = parent.children.findIndex((c) => c.id === id);
   if (idx !== -1) {
     const targetIdx = direction === "up" ? idx - 1 : idx + 1;
     if (targetIdx >= 0 && targetIdx < parent.children.length) {
@@ -229,23 +270,35 @@ function _moveNode(root, id, direction) {
 }
 
 function _findNode(node, id) {
-  if (!node) return null;
-  if (node.id === id) return node;
+  if (!node) {
+    return null;
+  }
+  if (node.id === id) {
+    return node;
+  }
   if (node.children) {
     for (const c of node.children) {
       const found = _findNode(c, id);
-      if (found) return found;
+      if (found) {
+        return found;
+      }
     }
   }
   return null;
 }
 
 function _findParent(node, id) {
-  if (!node || !node.children) return null;
+  if (!node || !node.children) {
+    return null;
+  }
   for (const c of node.children) {
-    if (c.id === id) return node;
+    if (c.id === id) {
+      return node;
+    }
     const found = _findParent(c, id);
-    if (found) return found;
+    if (found) {
+      return found;
+    }
   }
   return null;
 }

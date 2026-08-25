@@ -91,8 +91,8 @@ const ICONS = {
 
 // Render all [data-svg] elements
 function renderIcons() {
-  document.querySelectorAll('[data-svg]').forEach(el => {
-    const name = el.getAttribute('data-svg');
+  document.querySelectorAll("[data-svg]").forEach((el) => {
+    const name = el.getAttribute("data-svg");
     if (ICONS[name]) {
       el.innerHTML = ICONS[name];
     }
@@ -100,9 +100,9 @@ function renderIcons() {
 }
 
 // Auto-render on DOM ready
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderIcons);
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderIcons);
   } else {
     renderIcons();
   }
@@ -110,8 +110,10 @@ if (typeof document !== 'undefined') {
 
 // Global svg() function — returns SVG markup for a given name
 function svg(name) {
-  return ICONS[name] || '';
+  return ICONS[name] || "";
 }
 
 // Export for module usage
-if (typeof module !== 'undefined') module.exports = { ICONS, renderIcons, svg };
+if (typeof module !== "undefined") {
+  module.exports = { ICONS, renderIcons, svg };
+}

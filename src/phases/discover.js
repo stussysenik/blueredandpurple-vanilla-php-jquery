@@ -27,15 +27,15 @@ const DiscoverPhase = {
         targetAudience: formData.targetAudience || "Developers, Founders, and Engineering Leaders",
         callToAction: ctaText,
         theme: theme,
-        tone: tone
+        tone: tone,
       },
       contentArchitecture: [
         { section: "navigation", role: "brand-identity", title: brandName },
         { section: "hero", role: "conversion-hook", headline: `${brandName} — ${valueProp}`, cta: ctaText },
         { section: "features", role: "social-proof-and-pillars", count: 3 },
         { section: "lead-capture", role: "closing-call-to-action", cta: ctaText },
-        { section: "footer", role: "legal-and-links" }
-      ]
+        { section: "footer", role: "legal-and-links" },
+      ],
     };
 
     DiscoverPhase.currentSpec = spec;
@@ -56,7 +56,7 @@ const DiscoverPhase = {
         targetAudience: $("#brief-target").val(),
         ctaText: $("#brief-cta").val(),
         theme: $("#brief-theme").val(),
-        tone: $("#brief-tone").val()
+        tone: $("#brief-tone").val(),
       };
 
       const spec = DiscoverPhase.synthesizeSpec(formData);
@@ -73,5 +73,5 @@ const DiscoverPhase = {
         App.switchPhaseStep("design");
       }
     });
-  }
+  },
 };

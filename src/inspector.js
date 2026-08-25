@@ -19,12 +19,14 @@ const Inspector = {
   },
 
   refresh() {
-    if (!Doc.current) return;
+    if (!Doc.current) {
+      return;
+    }
     const $jsonArea = $("#inspector-json-area");
     if ($jsonArea.length) {
       $jsonArea.val(JSON.stringify(Doc.current, null, 2));
     }
-    
+
     const $htmlArea = $("#inspector-html-area");
     if ($htmlArea.length && typeof BuildPhase !== "undefined" && BuildPhase.compileToHtml) {
       const htmlCode = BuildPhase.compileToHtml(Doc.current);
@@ -100,5 +102,5 @@ const Inspector = {
       }
       Inspector.refresh();
     });
-  }
+  },
 };

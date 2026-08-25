@@ -1,1 +1,8 @@
 .vercel
+.env.local
+node_modules/
+*.log
+.DS_Store
+data/pages/*.json
+!data/pages/sample.json
+data/projects/*.json

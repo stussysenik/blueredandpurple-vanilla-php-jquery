@@ -1,0 +1,21 @@
+{
+  "semi": true,
+  "singleQuote": false,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 110,
+  "overrides": [
+    {
+      "files": "*.html",
+      "options": {
+        "printWidth": 110
+      }
+    },
+    {
+      "files": "*.css",
+      "options": {
+        "printWidth": 110
+      }
+    }
+  ]
+}

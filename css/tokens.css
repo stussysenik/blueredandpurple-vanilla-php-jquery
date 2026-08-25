@@ -1,71 +1,81 @@
 /* ═══════════════════════════════════════════════════════════
-   Essentialist Design System — Tokens
-   Color Law: No blue, red, or purple in chrome.
-   The founding joke of the name.
+   Scandinavian Design System — Tokens
+   Neutral black-and-white foundation. Pure white canvas,
+   pure black ink. Every intermediate tone is alpha-black
+   over white — no beige, cream, or warm/cool gray cast.
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── Color Palette ─────────────────────────────────── */
-  --paper:       #F7F3EC;
-  --ink:         #16130F;
-  --green:       #00A95C;
-  --green-bright:#00C96A;
-  --green-mute:  #4DAF7C;
-  --highlight:   #FFE800;
-  
-  /* ── Derived Tokens ────────────────────────────────── */
-  --ground:      var(--paper);
-  --surface:     #EDE8DF;
-  --surface-2:   #E2DDD3;
-  --border:      rgba(22, 19, 15, 0.12);
-  --border-strong: rgba(22, 19, 15, 0.24);
-  --text:        var(--ink);
-  --text-mute:   rgba(22, 19, 15, 0.56);
-  --text-faint:  rgba(22, 19, 15, 0.36);
-  --accent:      var(--green);
-  --accent-hover:#008C4C;
-  --selection:   var(--highlight);
-  
+  /* ── Neutral Foundation ─────────────────────────────── */
+  --paper: #ffffff;
+  --ink: #000000;
+
+  /* ── Ink ladder (alpha-black) ───────────────────────── */
+  --text: var(--ink); /* 100% — primary */
+  --text-mute: rgb(0 0 0 / 64%); /* secondary */
+  --text-faint: rgb(0 0 0 / 44%); /* tertiary */
+
+  /* ── Surfaces (alpha-black over white) ──────────────── */
+  --ground: var(--paper);
+  --surface: rgb(0 0 0 / 4%);
+  --surface-2: rgb(0 0 0 / 7%);
+
+  /* ── Borders ────────────────────────────────────────── */
+  --border: rgb(0 0 0 / 10%);
+  --border-strong: rgb(0 0 0 / 18%);
+
+  /* ── Interaction fills ──────────────────────────────── */
+  --hover-fill: rgb(0 0 0 / 5%);
+  --pressed-fill: rgb(0 0 0 / 9%);
+
+  /* ── Single brand accent (used sparingly) ───────────── */
+  --green: #00a95c;
+  --green-bright: #00c96a;
+  --accent: var(--green);
+  --accent-hover: #008c4c;
+  --accent-faint: rgb(0 169 92 / 8%);
+  --accent-subtle: rgb(0 169 92 / 16%);
+  --highlight: #ffe800;
+
   /* ── Typography ────────────────────────────────────── */
-  --font-sans:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono:   "JetBrains Mono", "SF Mono", "Fira Code", monospace;
-  --font-size-xs:  11px;
-  --font-size-sm:  12px;
-  --font-size-md:  14px;
-  --font-size-lg:  16px;
-  --font-size-xl:  20px;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
   --font-size-2xl: 28px;
   --font-size-3xl: 36px;
   --line-height: 1.5;
   --line-height-tight: 1.2;
-  
-  /* ── Spacing ───────────────────────────────────────── */
-  --space-1:  4px;
-  --space-2:  8px;
-  --space-3:  12px;
-  --space-4:  16px;
-  --space-5:  20px;
-  --space-6:  24px;
-  --space-8:  32px;
+
+  /* ── Spacing (8px rhythm) ──────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
   --space-20: 80px;
   --space-24: 96px;
-  
+
   /* ── Layout ────────────────────────────────────────── */
   --topbar-h: 48px;
   --sidebar-w: 220px;
-  --panel-w:  280px;
+  --panel-w: 280px;
   --canvas-pad: 32px;
   --max-w: 1200px;
-  
-  /* ── Radii ─────────────────────────────────────────── */
-  --radius-sm: 4px;
+
+  /* ── Radii (restrained 6–12px) ─────────────────────── */
+  --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --radius-xl: 16px;
-  
+
   /* ── Transitions ───────────────────────────────────── */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
@@ -73,139 +83,122 @@
   --duration-fast: 150ms;
   --duration: 250ms;
   --duration-slow: 400ms;
-  
-  /* ── Shadows (minimal) ─────────────────────────────── */
-  --shadow-sm: 0 1px 2px rgba(22, 19, 15, 0.04);
-  --shadow-md: 0 2px 8px rgba(22, 19, 15, 0.06);
-  --shadow-lg: 0 4px 16px rgba(22, 19, 15, 0.08);
-  --shadow-xl: 0 8px 32px rgba(22, 19, 15, 0.12);
-  
+
+  /* ── Shadows (barely visible, neutral) ──────────────── */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 4%);
+  --shadow-md: 0 2px 8px rgb(0 0 0 / 6%);
+  --shadow-lg: 0 4px 16px rgb(0 0 0 / 8%);
+
   /* ── Focus ─────────────────────────────────────────── */
   --focus-ring: 0 0 0 2px var(--ground), 0 0 0 4px var(--accent);
 }
 
-/* ── Dark Theme ──────────────────────────────────────── */
+/* ── Dark Theme (neutral near-black) ──────────────────── */
 [data-theme="dark"] {
-  --ground:      #16130F;
-  --surface:     #211E1A;
-  --surface-2:   #2C2824;
-  --border:      rgba(247, 243, 236, 0.10);
-  --border-strong: rgba(247, 243, 236, 0.20);
-  --text:        #F7F3EC;
-  --text-mute:   rgba(247, 243, 236, 0.52);
-  --text-faint:  rgba(247, 243, 236, 0.32);
-  --accent:      #00C96A;
-  --accent-hover:#00E078;
-  --selection:   #FFE800;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --paper: #0a0a0a;
+  --ink: #ffffff;
+
+  /* Inked ladder inverted: re-measured to match light hierarchy */
+  --text: rgb(255 255 255 / 96%);
+  --text-mute: rgb(255 255 255 / 56%);
+  --text-faint: rgb(255 255 255 / 36%);
+
+  --ground: var(--paper);
+  --surface: rgb(255 255 255 / 5%);
+  --surface-2: rgb(255 255 255 / 8%);
+
+  --border: rgb(255 255 255 / 12%);
+  --border-strong: rgb(255 255 255 / 22%);
+
+  --hover-fill: rgb(255 255 255 / 9%);
+  --pressed-fill: rgb(255 255 255 / 14%);
+
+  --accent: #00c96a;
+  --accent-hover: #00e078;
+  --accent-faint: rgb(0 201 106 / 10%);
+  --accent-subtle: rgb(0 201 106 / 20%);
+  --highlight: #ffe800;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-md: 0 2px 8px rgb(0 0 0 / 40%);
+  --shadow-lg: 0 4px 16px rgb(0 0 0 / 50%);
 }
 
-/* ── Bridge: Essentialist → Existing variable names ──────
-   The existing chrome.css/store.css use names like --bg-app,
-   --fg, --primary, --success, etc. This layer maps them
-   to the Essentialist palette so everything is consistent.
+/* ── Bridge: Scandinavian → existing variable names ──────
+   chrome.css / store.css consume names like --bg-app, --fg,
+   --primary, --success. This layer maps them to the neutral
+   palette so the whole system stays consistent.
    ════════════════════════════════════════════════════════ */
 :root,
 [data-theme="dark"] {
-  /* Surface mappings (existing → essentialist) */
-  --bg-app:             var(--ground);
-  --bg-surface-subtle:  var(--surface);
-  --bg-surface:         var(--surface);
+  --bg-app: var(--ground);
+  --bg-surface-subtle: var(--surface);
+  --bg-surface: var(--surface);
   --bg-surface-elevated: var(--surface-2);
-  --bg-canvas-wrap:     var(--surface);
-  --bg-canvas-doc:      var(--ground);
-  
-  /* Foreground mappings */
-  --fg:                 var(--text);
-  --fg-muted:           var(--text-mute);
-  --fg-secondary:       var(--text-mute);
-  --fg-faint:           var(--text-faint);
-  
-  /* Typography extensions (for fold.js) */
-  --t8:                 48px;
-  --w5:                 800;
-  
-  /* Border mappings */
-  --border-subtle:      var(--border);
-  
-  /* Accent mappings */
-  --primary:            var(--accent);
-  --primary-fg:         var(--ground);
-  --accent-faint:       rgba(0, 169, 92, 0.08);
-  --accent-subtle:      rgba(0, 169, 92, 0.16);
-  
-  /* Semantic status (all green-derived, no blue/red/purple) */
-  --success:            var(--accent);
-  --warning:            #E5A100;
-  --danger:             #D97706;
-  
-  /* Paper (same in both themes for specific use cases) */
-  --paper:              #F7F3EC;
-  --paper-1:            #EDE8DF;
-  
-  /* Ink */
-  --ink:                #16130F;
-  --ink-1:              rgba(22, 19, 15, 0.72);
-  --ink-2:              rgba(22, 19, 15, 0.56);
-  --ink-3:              rgba(22, 19, 15, 0.36);
-  
-  /* Line (for store page) */
-  --line:               var(--border);
-  
-  /* Spacing (existing scale) */
-  --s-xs:               2px;
-  --s1:                 var(--space-1);
-  --s2:                 var(--space-2);
-  --s3:                 var(--space-3);
-  --s4:                 var(--space-4);
-  --s5:                 var(--space-6);
-  --s6:                 var(--space-8);
-  --s7:                 var(--space-10);
-  --s8:                 var(--space-16);
-  
-  /* Typography (existing scale) */
-  --t1:                 var(--font-size-xs);
-  --t2:                 var(--font-size-sm);
-  --t3:                 var(--font-size-md);
-  --t4:                 var(--font-size-lg);
-  --t5:                 var(--font-size-xl);
-  --t6:                 var(--font-size-2xl);
-  --t7:                 var(--font-size-3xl);
-  
-  /* Font weights */
-  --w1:                 400;
-  --w2:                 500;
-  --w3:                 600;
-  --w4:                 700;
-  
-  /* Radii */
-  --r1:                 var(--radius-sm);
-  --r2:                 var(--radius-md);
-  --r3:                 var(--radius-lg);
-  --r-full:             9999px;
-  
-  /* Durations */
-  --dur-fast:           var(--duration-fast);
-  --dur-normal:         var(--duration);
-  --dur-smooth:         var(--duration-slow);
-  
-  /* Shadows (existing names) */
-  --shadow-sm:          var(--shadow-sm);
-  --shadow-md:          var(--shadow-md);
-  --shadow-lg:          var(--shadow-lg);
+  --bg-canvas-wrap: var(--surface);
+  --bg-canvas-doc: var(--ground);
+
+  --fg: var(--text);
+  --fg-muted: var(--text-mute);
+  --fg-secondary: var(--text-mute);
+  --fg-faint: var(--text-faint);
+
+  --t8: 48px;
+  --w5: 800;
+
+  --border-subtle: var(--border);
+
+  --primary: var(--accent);
+  --primary-fg: var(--paper);
+
+  --success: var(--accent);
+  --warning: #d97706;
+  --danger: #d97706;
+
+  --paper-1: var(--surface);
+
+  --ink-1: var(--text-mute);
+  --ink-2: var(--text-faint);
+  --ink-3: rgb(0 0 0 / 24%);
+
+  --line: var(--border);
+
+  --s-xs: 2px;
+  --s1: var(--space-1);
+  --s2: var(--space-2);
+  --s3: var(--space-3);
+  --s4: var(--space-4);
+  --s5: var(--space-6);
+  --s6: var(--space-8);
+  --s7: var(--space-10);
+  --s8: var(--space-16);
+
+  --t1: var(--font-size-xs);
+  --t2: var(--font-size-sm);
+  --t3: var(--font-size-md);
+  --t4: var(--font-size-lg);
+  --t5: var(--font-size-xl);
+  --t6: var(--font-size-2xl);
+  --t7: var(--font-size-3xl);
+
+  --w1: 400;
+  --w2: 500;
+  --w3: 600;
+  --w4: 700;
+
+  --r1: var(--radius-sm);
+  --r2: var(--radius-md);
+  --r3: var(--radius-lg);
+  --r-full: 9999px;
+
+  --dur-fast: var(--duration-fast);
+  --dur-normal: var(--duration);
+  --dur-smooth: var(--duration-slow);
 }
 
-/* Dark theme overrides for bridge variables */
+/* Dark theme bridge overrides */
 [data-theme="dark"] {
-  --accent-faint:       rgba(0, 201, 106, 0.10);
-  --accent-subtle:      rgba(0, 201, 106, 0.20);
-  --paper:              #F7F3EC;
-  --paper-1:            #EDE8DF;
-  --ink:                #F7F3EC;
-  --ink-1:              rgba(247, 243, 236, 0.72);
-  --ink-2:              rgba(247, 243, 236, 0.56);
-  --ink-3:              rgba(247, 243, 236, 0.36);
+  --ink-1: rgb(255 255 255 / 56%);
+  --ink-2: rgb(255 255 255 / 36%);
+  --ink-3: rgb(255 255 255 / 22%);
 }

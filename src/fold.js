@@ -3,7 +3,9 @@
  * The Pure Fold Function (IR -> Semantic DOM Compiler)
  */
 function fold(node) {
-  if (!node) return document.createTextNode("");
+  if (!node) {
+    return document.createTextNode("");
+  }
 
   const tag = _tagFor(node.kind);
   const el = document.createElement(tag);
@@ -14,7 +16,7 @@ function fold(node) {
   _applyContent(el, node);
 
   if (node.children && node.children.length) {
-    node.children.forEach(child => {
+    node.children.forEach((child) => {
       const childEl = fold(child);
       el.appendChild(childEl);
     });
@@ -32,7 +34,7 @@ function _tagFor(kind) {
     button: "button",
     list: "ul",
     form: "form",
-    grid: "div"
+    grid: "div",
   };
   return map[kind] || "div";
 }
@@ -43,18 +45,38 @@ function _applyTokens(el, node) {
 
   // Typography tokens
   if (props.size) {
-    const sizeMap = { xs: "var(--t1)", sm: "var(--t2)", md: "var(--t3)", lg: "var(--t5)", xl: "var(--t7)", "2xl": "var(--t8)" };
+    const sizeMap = {
+      xs: "var(--t1)",
+      sm: "var(--t2)",
+      md: "var(--t3)",
+      lg: "var(--t5)",
+      xl: "var(--t7)",
+      "2xl": "var(--t8)",
+    };
     style.fontSize = sizeMap[props.size] || "var(--t3)";
   }
 
   if (props.weight) {
-    const weightMap = { normal: "var(--w1)", medium: "var(--w2)", semibold: "var(--w3)", bold: "var(--w4)", heavy: "var(--w5)" };
+    const weightMap = {
+      normal: "var(--w1)",
+      medium: "var(--w2)",
+      semibold: "var(--w3)",
+      bold: "var(--w4)",
+      heavy: "var(--w5)",
+    };
     style.fontWeight = weightMap[props.weight] || "var(--w1)";
   }
 
   if (props.align) {
     if (node.kind === "section" && props.direction === "row") {
-      style.justifyContent = props.align === "center" ? "center" : (props.align === "right" ? "flex-end" : (props.align === "space-between" ? "space-between" : "flex-start"));
+      style.justifyContent =
+        props.align === "center"
+          ? "center"
+          : props.align === "right"
+            ? "flex-end"
+            : props.align === "space-between"
+              ? "space-between"
+              : "flex-start";
     } else {
       style.textAlign = props.align;
     }
@@ -68,7 +90,7 @@ function _applyTokens(el, node) {
       muted: "var(--fg-muted)",
       accent: "var(--accent)",
       danger: "var(--warning)",
-      inverse: "var(--paper)"
+      inverse: "var(--paper)",
     };
     style.color = colorMap[props.color] || props.color;
   }
@@ -87,7 +109,13 @@ function _applyTokens(el, node) {
 
   // Radius tokens
   if (props.radius) {
-    const radiusMap = { none: "var(--r1)", sm: "var(--r2)", md: "var(--r3)", lg: "var(--r4)", full: "var(--r-full)" };
+    const radiusMap = {
+      none: "var(--r1)",
+      sm: "var(--r2)",
+      md: "var(--r3)",
+      lg: "var(--r4)",
+      full: "var(--r-full)",
+    };
     style.borderRadius = radiusMap[props.radius] || "var(--r2)";
   }
 
@@ -96,7 +124,9 @@ function _applyTokens(el, node) {
     style.display = "flex";
     style.flexDirection = "row";
     style.alignItems = "center";
-    if (!props.gap) style.gap = "var(--s2)";
+    if (!props.gap) {
+      style.gap = "var(--s2)";
+    }
   } else if (props.direction === "column") {
     style.display = "flex";
     style.flexDirection = "column";
@@ -116,11 +146,15 @@ function _applyTokens(el, node) {
 
   if (node.kind === "button") {
     el.type = "button";
-    if (!props.variant) el.dataset.variant = "primary";
+    if (!props.variant) {
+      el.dataset.variant = "primary";
+    }
   }
 
   if (node.kind === "image") {
-    el.src = props.src || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=60";
+    el.src =
+      props.src ||
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=60";
     el.alt = props.alt || "Design OS Graphic Asset";
     if (props.radius) {
       style.borderRadius = "var(--r" + _radiusToNum(props.radius) + ")";
@@ -128,8 +162,12 @@ function _applyTokens(el, node) {
   }
 
   if (node.kind === "form") {
-    if (props.action) el.action = props.action;
-    if (props.method) el.method = props.method;
+    if (props.action) {
+      el.action = props.action;
+    }
+    if (props.method) {
+      el.method = props.method;
+    }
   }
 }
 

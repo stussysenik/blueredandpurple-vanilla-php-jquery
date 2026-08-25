@@ -3,7 +3,11 @@
    Essentialist · Hairlines · Riso spot · Light/Dark aware
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* Import tokens */
+/* ── Token bridge (light) ─────────────────────────────────────────
+   Maps the Scandinavian tokens (tokens.css) to the store's --br-*
+   variable namespace. Dark overrides live in [data-theme="dark"]
+   below. The custom color vars (blue/green/amber/red) carry their
+   own light + dark values — they don't exist in tokens.css. */
 :root {
   --br-paper: var(--paper);
   --br-paper-1: var(--paper-1);
@@ -17,11 +21,37 @@
   --br-faint: var(--fg-faint);
   --br-accent: var(--accent);
   --br-accent-hover: var(--accent-hover);
+
+  /* Surfaces / structure */
+  --br-surface: var(--surface);
+  --br-surface2: var(--surface-2);
+  --br-surface-2: var(--surface-2);
+  --br-border: var(--border);
+  --br-dark: #0a0a0a;
+
+  /* Functional accents (restrained, on-brand) */
+  --br-blue: #2563eb;
+  --br-green: #00a95c;
+  --br-amber: #d97706;
+  --br-red: #dc2626;
 }
 
-* { box-sizing: border-box; }
+/* ── Token bridge (dark) ─────────────────────────────────────────── */
+[data-theme="dark"] {
+  --br-dark: #000000;
+  --br-blue: #60a5fa;
+  --br-green: #00c96a;
+  --br-amber: #f59e0b;
+  --br-red: #f87171;
+}
 
-html { scroll-behavior: smooth; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--font-sans);
@@ -31,8 +61,9 @@ body {
   font-weight: var(--w2);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--dur-smooth) var(--ease),
-              color var(--dur-smooth) var(--ease);
+  transition:
+    background-color var(--dur-smooth) var(--ease),
+    color var(--dur-smooth) var(--ease);
 }
 
 /* ── Gradient text (uses accent, not forbidden hues) ────────────────────── */
@@ -47,8 +78,9 @@ body {
 
 /* ── Card hover ─────────────────────────────────────────────────────────── */
 .card-lift {
-  transition: transform var(--dur-normal) var(--ease),
-              border-color var(--dur-normal) var(--ease);
+  transition:
+    transform var(--dur-normal) var(--ease),
+    border-color var(--dur-normal) var(--ease);
 }
 .card-lift:hover {
   transform: translateY(-2px);
@@ -57,24 +89,29 @@ body {
 
 /* ── Navigation ─────────────────────────────────────────────────────────── */
 nav.fixed {
-  background: rgba(247, 243, 236, 0.92);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
 [data-theme="dark"] nav.fixed {
-  background: rgba(22, 19, 15, 0.92);
+  background: rgba(10, 10, 10, 0.82);
 }
 
-nav a { transition: color var(--dur-fast) var(--ease); }
-nav .gradient-bg { background: var(--accent); color: var(--paper); }
+nav a {
+  transition: color var(--dur-fast) var(--ease);
+}
+nav .gradient-bg {
+  background: var(--accent);
+  color: var(--paper);
+}
 
 /* ── Hero ───────────────────────────────────────────────────────────────── */
 .noise-overlay {
   position: relative;
 }
 .noise-overlay::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   opacity: 0.02;
@@ -84,8 +121,13 @@ nav .gradient-bg { background: var(--accent); color: var(--paper); }
 
 /* ── Pulse dot ──────────────────────────────────────────────────────────── */
 @keyframes pulse-glow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
 }
 .pulse-dot {
   animation: pulse-glow 2s ease-in-out infinite;
@@ -102,7 +144,7 @@ nav .gradient-bg { background: var(--accent); color: var(--paper); }
 }
 
 .gen-canvas::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at 50% 0%, var(--accent-faint) 0%, transparent 60%);
@@ -150,17 +192,41 @@ nav .gradient-bg { background: var(--accent); color: var(--paper); }
 
 /* ── Marquee ────────────────────────────────────────────────────────────── */
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 .marquee-track {
   animation: marquee 30s linear infinite;
 }
 
+/* ── Shake (empty-prompt validation) ────────────────────────────────────── */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
 /* ── Fade in ────────────────────────────────────────────────────────────── */
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .fade-in-up {
   animation: fadeInUp 0.4s var(--ease-out) forwards;
@@ -171,12 +237,24 @@ nav .gradient-bg { background: var(--accent); color: var(--paper); }
   opacity: 0;
   animation: fadeInUp 0.35s var(--ease-out) forwards;
 }
-.stagger-children > *:nth-child(1) { animation-delay: 0.03s; }
-.stagger-children > *:nth-child(2) { animation-delay: 0.06s; }
-.stagger-children > *:nth-child(3) { animation-delay: 0.09s; }
-.stagger-children > *:nth-child(4) { animation-delay: 0.12s; }
-.stagger-children > *:nth-child(5) { animation-delay: 0.15s; }
-.stagger-children > *:nth-child(6) { animation-delay: 0.18s; }
+.stagger-children > *:nth-child(1) {
+  animation-delay: 0.03s;
+}
+.stagger-children > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.stagger-children > *:nth-child(3) {
+  animation-delay: 0.09s;
+}
+.stagger-children > *:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.stagger-children > *:nth-child(5) {
+  animation-delay: 0.15s;
+}
+.stagger-children > *:nth-child(6) {
+  animation-delay: 0.18s;
+}
 
 /* ── Template cards ─────────────────────────────────────────────────────── */
 .template-card {
@@ -208,12 +286,11 @@ nav .gradient-bg { background: var(--accent); color: var(--paper); }
   border-color: var(--accent);
 }
 
-/* ── Section labels (mono uppercase) ────────────────────────────────────── */
+/* ── Section labels (sentence case, restrained) ─────────────────────────── */
 .section-label {
-  font-family: var(--font-mono);
-  font-size: var(--t1);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--t2);
+  font-weight: var(--w3);
+  letter-spacing: 0;
   color: var(--ink-3);
 }
 
@@ -238,7 +315,7 @@ nav .gradient-bg { background: var(--accent); color: var(--paper); }
   position: relative;
 }
 .process-step::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 24px;
   top: 50px;
@@ -296,6 +373,10 @@ footer {
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .hero h1 { font-size: var(--t7); }
-  .process-step::before { display: none; }
+  .hero h1 {
+    font-size: var(--t7);
+  }
+  .process-step::before {
+    display: none;
+  }
 }
